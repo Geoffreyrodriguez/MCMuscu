@@ -3834,6 +3834,7 @@
     }
 
     function renderGearAndChestPage() {
+      // 1. Coffre aux 64 Blocs Minecraft (grille 8x8 + filtres + barre 3 mois)
       safeRender("Chest64", () => {
         const unlockedMap = {};
         (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
@@ -3853,6 +3854,88 @@
           etaEl.textContent = lockedCount === 0
             ? "👑 Stack complet !"
             : `${lockedCount} restants (~${weeksLeft} sem.)`;
+        }
+
+        const fMode = state.chestFilter || "all";
+        const btnAll = document.getElementById("chestFilterAll");
+        const btnUn = document.getElementById("chestFilterUnlocked");
+        const btnLo = document.getElementById("chestFilterLocked");
+        if (btnAll) { btnAll.textContent = `Tous (64)`; btnAll.classList.toggle("mc-btn-gold", fMode === "all"); }
+        if (btnUn) { btnUn.textContent = `Débloqués (${unlockedCount})`; btnUn.classList.toggle("mc-btn-gold", fMode === "unlocked"); }
+        if (btnLo) { btnLo.textContent = `À découvrir (${lockedCount})`; btnLo.classList.toggle("mc-btn-gold", fMode === "locked"); }
+
+        const filteredBlocks = MC_BLOCKS_64.filter(b => {
+          const isUn = Boolean(unlockedMap[b.id]);
+          if (fMode === "unlocked") return isUn;
+          if (fMode === "locked") return !isUn;
+          return true;
+        });
+
+        const gridEl = document.getElementById("chestGrid8x8");
+        if (gridEl) {
+          gridEl.innerHTML = filteredBlocks.map(b => {
+            const isUn = Boolean(unlockedMap[b.id]);
+            return `
+              <div class="chest-cell ${isUn ? "unlocked" : "locked"}" onclick="inspectChestBlock(${b.id})" title="${isUn ? b.name : "Bloc #" + b.id + " verrouillé"}">
+                ${renderBlockPixelSVG(b)}
+              </div>
+            `;
+          }).join("");
+        }
+      });
+
+      // 2. Simulateur Kit 9 kg & Banc 0° -> 100°
+      safeRender("KitSimulator", () => {
+        const simEl = document.getElementById("kitSimulatorCard");
+        if (!simEl) return;
+        const curW = Number(state.selectedKitW) ?? 4.5;
+        const curDeg = Number(state.selectedBenchDeg) ?? 35;
+        const benchAngles = [
+          { deg: 0, label: "0° · Banc plat (Couché / Rowing)" },
+          { deg: 35, label: "35° · Incliné (Haut Pecs)" },
+          { deg: 60, label: "60° · Incliné haut (Curl incliné)" },
+          { deg: 85, label: "85° · Assis (Développé Épaules)" },
+          { deg: 100, label: "100° · Quasi vertical (Triceps)" }
+        ];
+
+        simEl.innerHTML = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
+              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-gold); text-align:center;">🔩 MONTAGE DISQUES</div>
+              ${renderDumbbellKitSVG(curW)}
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;"
+                onchange="state.selectedKitW = Number(this.value); persistState(); renderGearAndChestPage();">
+                ${KIT_WEIGHTS.map(w => `<option value="${w}" ${curW === w ? "selected" : ""}>${w === 0 ? "0 kg (PDC)" : w + " kg / axe"}</option>`).join("")}
+              </select>
+              <div style="font-size:0.68rem; color:var(--mc-diamond); margin-top:4px; line-height:1.25;">
+                ${KIT_MONTAGES[curW] || ""}
+              </div>
+            </div>
+
+            <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
+              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-emerald); text-align:center;">📐 ANGLE BANC (0°→100°)</div>
+              ${renderAdjustableBenchSVG(curDeg)}
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;"
+                onchange="state.selectedBenchDeg = Number(this.value); persistState(); renderGearAndChestPage();">
+                ${benchAngles.map(a => `<option value="${a.deg}" ${curDeg === a.deg ? "selected" : ""}>${a.label}</option>`).join("")}
+              </select>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px; line-height:1.25;">
+                Kit : 4 × 1,25 kg (bleus) + 4 × 1,0 kg (gris)
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 3. Synchronisation Google Sheet & Stats IndexedDB
+      safeRender("SheetAndBackup", () => {
+        const urlInput = document.getElementById("sheetUrlField");
+        const fbText = document.getElementById("sheetFeedbackText");
+        if (urlInput) urlInput.value = state.sheetUrl || "";
+        if (fbText && !fbText.textContent) {
+          fbText.textContent = state.sheetUrl
+            ? "✅ URL Google Sheet enregistrée — synchronisation automatique active."
+            : "ℹ️ Mode local actif — colle ton URL Apps Script (.../exec) pour synchroniser.";
         }
         updateGifDbStats();
       });
