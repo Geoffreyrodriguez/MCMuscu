@@ -672,8 +672,8 @@
 
       <button id="xpHudBtn" class="xp-hud-btn" type="button" onclick="switchTab('tab-gear')">
         <div class="xp-hud-labels">
-          <span id="xpRankText">⛏️ NIV. 11 · FORGERON</span>
-          <span id="xpBlocksText">📦 5 / 64 BLOCS ▸</span>
+          <span id="xpRankText">⛏️ NIV. 14 · FORGERON</span>
+          <span id="xpBlocksText">📦 8 / 64 BLOCS ▸</span>
         </div>
         <div class="xp-bar-bg">
           <div id="xpBarFill" class="xp-bar-fill" style="width: 55%;"></div>
@@ -691,7 +691,7 @@
           <div id="nextSessionCard" class="mc-card liseret-diamond"></div>
 
           <div id="programHeaderStrip" class="section-strip">
-            <span id="programTitleLabel" onclick="openRenameProgramModal()" style="cursor:pointer;" title="Toucher pour renommer le programme">📋 Mon Programme ✏️</span>
+            <span id="programTitleLabel" onclick="openRenameProgramModal()" style="cursor:pointer;" title="Toucher pour renommer le programme">📋 PPL 3 mois ✏️</span>
             <div style="display:flex; gap:5px;">
               <button class="mc-btn mc-btn-gold mc-btn-sm" type="button" onclick="openCoachProgramModal()">🧠 Conseiller</button>
               <button class="mc-btn mc-btn-emerald mc-btn-sm" type="button" onclick="openCreateRoutineModal()">+ Séance</button>
@@ -753,7 +753,7 @@
       </section>
 
       <!-- ================================================================
-           ONGLET 2 : EXERCICES (RECHERCHE RAPIDE + PILULES + TIROIR GOLEM)
+           ONGLET 2 : EXERCICES (RECHERCHE + PILULES PUSH/PULL/LEG + GOLEM)
            ================================================================ -->
       <section id="tab-exercises" class="tab-page">
         <div class="section-strip" style="margin-top:2px;">
@@ -765,7 +765,16 @@
 
         <!-- Recherche instantanée -->
         <div style="margin-bottom:7px;">
-          <input id="catalogSearchInput" class="form-input" type="search" placeholder="🔍 Rechercher un exercice (ex: développé, curl, squat)..." oninput="renderCatalogPage()" />
+          <input id="catalogSearchInput" class="form-input" type="search" placeholder="🔍 Rechercher un exo, muscle ou push / pull / leg..." oninput="renderCatalogPage()" />
+        </div>
+
+        <!-- Pilules rapides par TYPE PPL (PUSH / PULL / LEG / CORE) -->
+        <div id="pplPillsRow" class="pill-row">
+          <button class="mc-pill active" data-ppl="ALL" type="button" onclick="selectPplPill('ALL')">⚡ Tout PPL</button>
+          <button class="mc-pill" data-ppl="PUSH" type="button" onclick="selectPplPill('PUSH')">🔴 PUSH</button>
+          <button class="mc-pill" data-ppl="PULL" type="button" onclick="selectPplPill('PULL')">🔵 PULL</button>
+          <button class="mc-pill" data-ppl="LEG" type="button" onclick="selectPplPill('LEG')">🟢 LEG</button>
+          <button class="mc-pill" data-ppl="CORE" type="button" onclick="selectPplPill('CORE')">🟡 CORE</button>
         </div>
 
         <!-- Pilules rapides par muscle -->
@@ -865,7 +874,7 @@
 
         <details class="mc-drawer liseret-amethyst">
           <summary>
-            <span id="historyDrawerSummaryTitle">📜 Historique des Séances (5)</span>
+            <span id="historyDrawerSummaryTitle">📜 Historique des Séances (8)</span>
             <span class="drawer-arrow">▼</span>
           </summary>
           <div class="drawer-body" id="sessionHistoryContainer"></div>
@@ -882,23 +891,23 @@
 
         <details class="mc-drawer liseret-gold">
           <summary>
-            <span id="chestHeaderCounter">📦 Coffre aux 64 Blocs Minecraft (5/64)</span>
+            <span id="chestHeaderCounter">📦 Coffre aux 64 Blocs Minecraft (8/64)</span>
             <span class="drawer-arrow">▼</span>
           </summary>
           <div class="drawer-body">
             <div style="background:#14161D; border:1px solid #353945; border-radius:4px; padding:7px 9px; margin-bottom:8px;">
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; margin-bottom:4px;">
                 <span style="color:var(--mc-emerald);" id="chestPaceLabel">🎯 Objectif 3 mois (5 séa./sem.)</span>
-                <span style="color:var(--mc-gold);" id="chestEtaLabel">59 blocs restants (~12 sem.)</span>
+                <span style="color:var(--mc-gold);" id="chestEtaLabel">56 restants (~12 sem.)</span>
               </div>
               <div class="xp-bar-bg" style="height:6px;">
-                <div id="chestProgressFill" class="xp-bar-fill" style="width:8%;"></div>
+                <div id="chestProgressFill" class="xp-bar-fill" style="width:13%;"></div>
               </div>
             </div>
             <div style="display:flex; gap:4px; margin-bottom:8px;">
               <button id="chestFilterAll" class="mc-btn mc-btn-sm mc-btn-gold" type="button" onclick="setChestFilter('all')">Tous (64)</button>
-              <button id="chestFilterUnlocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('unlocked')">Débloqués (5)</button>
-              <button id="chestFilterLocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('locked')">À découvrir (59)</button>
+              <button id="chestFilterUnlocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('unlocked')">Débloqués (8)</button>
+              <button id="chestFilterLocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('locked')">À découvrir (56)</button>
             </div>
             <div id="chestGrid8x8" class="chest-8x8"></div>
             <div id="chestTooltipBox" class="mc-tooltip">
@@ -926,7 +935,7 @@
               <div style="font-size:0.73rem; color:var(--text-muted); line-height:1.3;">
                 <strong style="color:#FFF; display:block;">Icône d'accueil Android / Pixel 9</strong>
                 1. Importe ton image (Canva, PNG, JPG).<br/>
-                2. Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et place-les dans ton dossier Netlify à côté de <code>index.html</code>.
+                2. Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et place-les dans ton dépôt GitHub à côté de <code>index.html</code>.
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
@@ -949,7 +958,7 @@
             <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:5px;">
               URL Web App Google Apps Script (<code>.../exec</code>) :
             </div>
-            <input id="sheetUrlField" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:7px;" />
+            <input id="sheetUrlField" class="form-input" type="url" value="https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:7px;" />
             <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="saveAndTestSheetUrl()">
               💾 Connecter &amp; Synchroniser le Sheet
             </button>
@@ -1097,6 +1106,7 @@
     const STORAGE_KEY = "lyfta_minecraft_v3_state";
     const APP_IDB_NAME = "LyftaPersonalMcEditionDB_v5";
     const APP_STATE_STORE = "app_state";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec";
     const KIT_WEIGHTS = [0, 2, 2.5, 4, 4.5, 5, 6.5, 7, 9];
 
     const KIT_MONTAGES = {
@@ -1121,61 +1131,61 @@
 
     const CATALOG = [
       // ==================== PECTORAUX (9) ====================
-      { id: "dc-hal", name: "Développé couché haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères.gif", gifFile: "gifs/Développé couché haltères.gif" },
-      { id: "di-hal", name: "Développé incliné haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Incliné (30–45°)", sensitive: true, gifRef: "Développé incliné haltères.gif", gifFile: "gifs/Développé incliné haltères.gif" },
-      { id: "dc-barre", name: "Développé couché à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché à la barre.gif", gifFile: "gifs/Développé couché à la barre.gif" },
-      { id: "di-barre", name: "Développé incliné à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30–45°)", sensitive: false, gifRef: "Développé incliné à la barre.gif", gifFile: "gifs/Développé incliné à la barre.gif" },
-      { id: "dc-neutre", name: "Développé couché haltères prise neutre", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["triceps", "shoulders_front"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères prise neutre.gif", gifFile: "gifs/Développé couché haltères prise neutre.gif" },
-      { id: "floor-press-barre", name: "Floor Press à la barre", muscle: "Pectoraux", equip: "Barre", primary: ["pecs", "triceps"], synergists: ["shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Floor Press à la barre.gif", gifFile: "gifs/Floor Press à la barre.gif" },
-      { id: "pullover-barre", name: "Pull-over à la barre sur banc plat", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over à la barre sur banc plat.gif", gifFile: "gifs/Pull-over à la barre sur banc plat.gif" },
-      { id: "pullover-hal", name: "Pull-over haltère sur banc plat", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over haltère sur banc plat.gif", gifFile: "gifs/Pull-over haltère sur banc plat.gif" },
-      { id: "pompes-neutre", name: "Pompes prise neutre (sur haltères)", muscle: "Pectoraux", equip: "Poids du corps", primary: ["pecs"], synergists: ["triceps", "shoulders_front", "abs"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise neutre (sur haltères).gif", gifFile: "gifs/Pompes prise neutre (sur haltères).gif" },
+      { id: "dc-hal", name: "Développé couché haltères", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères.gif", gifFile: "gifs/Développé couché haltères.gif" },
+      { id: "di-hal", name: "Développé incliné haltères", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Incliné (30–45°)", sensitive: true, gifRef: "Développé incliné haltères.gif", gifFile: "gifs/Développé incliné haltères.gif" },
+      { id: "dc-barre", name: "Développé couché à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché à la barre.gif", gifFile: "gifs/Développé couché à la barre.gif" },
+      { id: "di-barre", name: "Développé incliné à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30–45°)", sensitive: false, gifRef: "Développé incliné à la barre.gif", gifFile: "gifs/Développé incliné à la barre.gif" },
+      { id: "dc-neutre", name: "Développé couché haltères prise neutre", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["triceps", "shoulders_front"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères prise neutre.gif", gifFile: "gifs/Développé couché haltères prise neutre.gif" },
+      { id: "floor-press-barre", name: "Floor Press à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre", primary: ["pecs", "triceps"], synergists: ["shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Floor Press à la barre.gif", gifFile: "gifs/Floor Press à la barre.gif" },
+      { id: "pullover-barre", name: "Pull-over à la barre sur banc plat", muscle: "Pectoraux", ppl: "PULL", equip: "Barre + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over à la barre sur banc plat.gif", gifFile: "gifs/Pull-over à la barre sur banc plat.gif" },
+      { id: "pullover-hal", name: "Pull-over haltère sur banc plat", muscle: "Pectoraux", ppl: "PULL", equip: "Haltères + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over haltère sur banc plat.gif", gifFile: "gifs/Pull-over haltère sur banc plat.gif" },
+      { id: "pompes-neutre", name: "Pompes prise neutre (sur haltères)", muscle: "Pectoraux", ppl: "PUSH", equip: "Poids du corps", primary: ["pecs"], synergists: ["triceps", "shoulders_front", "abs"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise neutre (sur haltères).gif", gifFile: "gifs/Pompes prise neutre (sur haltères).gif" },
 
       // ==================== DOS & TRAPÈZES (5) ====================
-      { id: "row-1b", name: "Rowing haltère 1 bras en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["lats"], synergists: ["biceps", "shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing haltère 1 bras en appui.gif", gifFile: "gifs/Rowing haltère 1 bras en appui.gif" },
-      { id: "row-1b-ouv", name: "Rowing 1 bras coude ouvert en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["shoulders_rear", "lats"], synergists: ["biceps"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing 1 bras coude ouvert en appui.gif", gifFile: "gifs/Rowing 1 bras coude ouvert en appui.gif" },
-      { id: "row-barre", name: "Rowing barre buste penché", muscle: "Dos", equip: "Barre", primary: ["lats"], synergists: ["biceps", "shoulders_rear", "forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Rowing barre buste penché.gif", gifFile: "gifs/Rowing barre buste penché.gif" },
-      { id: "seal-row-barre", name: "Rowing Seal à la barre sur banc incliné", muscle: "Dos", equip: "Barre + Banc", primary: ["lats", "shoulders_rear"], synergists: ["biceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30°)", sensitive: false, gifRef: "Rowing Seal à la barre sur banc incliné.gif", gifFile: "gifs/Rowing Seal à la barre sur banc incliné.gif" },
-      { id: "shrugs-hal", name: "Shrugs haltères", muscle: "Dos", equip: "Haltères", primary: ["lats"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Debout", sensitive: false, gifRef: "Shrugs haltères.gif", gifFile: "gifs/Shrugs haltères.gif" },
+      { id: "row-1b", name: "Rowing haltère 1 bras en appui", muscle: "Dos", ppl: "PULL", equip: "Haltères + Banc", primary: ["lats"], synergists: ["biceps", "shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing haltère 1 bras en appui.gif", gifFile: "gifs/Rowing haltère 1 bras en appui.gif" },
+      { id: "row-1b-ouv", name: "Rowing 1 bras coude ouvert en appui", muscle: "Dos", ppl: "PULL", equip: "Haltères + Banc", primary: ["shoulders_rear", "lats"], synergists: ["biceps"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing 1 bras coude ouvert en appui.gif", gifFile: "gifs/Rowing 1 bras coude ouvert en appui.gif" },
+      { id: "row-barre", name: "Rowing barre buste penché", muscle: "Dos", ppl: "PULL", equip: "Barre", primary: ["lats"], synergists: ["biceps", "shoulders_rear", "forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Rowing barre buste penché.gif", gifFile: "gifs/Rowing barre buste penché.gif" },
+      { id: "seal-row-barre", name: "Rowing Seal à la barre sur banc incliné", muscle: "Dos", ppl: "PULL", equip: "Barre + Banc", primary: ["lats", "shoulders_rear"], synergists: ["biceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30°)", sensitive: false, gifRef: "Rowing Seal à la barre sur banc incliné.gif", gifFile: "gifs/Rowing Seal à la barre sur banc incliné.gif" },
+      { id: "shrugs-hal", name: "Shrugs haltères", muscle: "Dos", ppl: "PULL", equip: "Haltères", primary: ["lats"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Debout", sensitive: false, gifRef: "Shrugs haltères.gif", gifFile: "gifs/Shrugs haltères.gif" },
 
       // ==================== ÉPAULES (5) ====================
-      { id: "arnold", name: "Développé Arnold assis", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: true, gifRef: "Développé Arnold assis.gif", gifFile: "gifs/Développé Arnold assis.gif" },
-      { id: "ohp-barre-assis", name: "Développé militaire à la barre assis sur banc", muscle: "Épaules", equip: "Barre + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 8, max: 12, defaultW: 5.0, rest: 90, bench: "Assis (85–90°)", sensitive: false, gifRef: "Développé militaire à la barre assis sur banc.gif", gifFile: "gifs/Développé militaire à la barre assis sur banc.gif" },
-      { id: "ohp-hal-neutre", name: "Développé épaules haltères assis prise neutre", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: false, gifRef: "Développé épaules haltères assis prise neutre.gif", gifFile: "gifs/Développé épaules haltères assis prise neutre.gif" },
-      { id: "elev-lat-hal", name: "Élévations latérales haltères", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.0, rest: 60, bench: "Assis (85°)", sensitive: true, gifRef: "Élévations latérales haltères.gif", gifFile: "gifs/Élévations latérales haltères.gif" },
-      { id: "upright-row-barre", name: "Rowing menton prise large à la barre", muscle: "Épaules", equip: "Barre", primary: ["shoulders_front", "shoulders_rear"], synergists: ["biceps", "lats"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: true, gifRef: "Rowing menton prise large à la barre.gif", gifFile: "gifs/Rowing menton prise large à la barre.gif" },
+      { id: "arnold", name: "Développé Arnold assis", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: true, gifRef: "Développé Arnold assis.gif", gifFile: "gifs/Développé Arnold assis.gif" },
+      { id: "ohp-barre-assis", name: "Développé militaire à la barre assis sur banc", muscle: "Épaules", ppl: "PUSH", equip: "Barre + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 8, max: 12, defaultW: 5.0, rest: 90, bench: "Assis (85–90°)", sensitive: false, gifRef: "Développé militaire à la barre assis sur banc.gif", gifFile: "gifs/Développé militaire à la barre assis sur banc.gif" },
+      { id: "ohp-hal-neutre", name: "Développé épaules haltères assis prise neutre", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: false, gifRef: "Développé épaules haltères assis prise neutre.gif", gifFile: "gifs/Développé épaules haltères assis prise neutre.gif" },
+      { id: "elev-lat-hal", name: "Élévations latérales haltères", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.0, rest: 60, bench: "Assis (85°)", sensitive: true, gifRef: "Élévations latérales haltères.gif", gifFile: "gifs/Élévations latérales haltères.gif" },
+      { id: "upright-row-barre", name: "Rowing menton prise large à la barre", muscle: "Épaules", ppl: "PULL", equip: "Barre", primary: ["shoulders_front", "shoulders_rear"], synergists: ["biceps", "lats"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: true, gifRef: "Rowing menton prise large à la barre.gif", gifFile: "gifs/Rowing menton prise large à la barre.gif" },
 
       // ==================== BICEPS & AVANT-BRAS (10) ====================
-      { id: "curl-inc", name: "Curl incliné sur banc", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Incliné (60°)", sensitive: true, gifRef: "Curl incliné sur banc.gif", gifFile: "gifs/Curl incliné sur banc.gif" },
-      { id: "curl-mart", name: "Curl assis prise marteau", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Curl assis prise marteau.gif", gifFile: "gifs/Curl assis prise marteau.gif" },
-      { id: "curl-croise", name: "Curl marteau croisé", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl marteau croisé.gif", gifFile: "gifs/Curl marteau croisé.gif" },
-      { id: "curl-conc", name: "Curl concentration unilatéral", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 4.0, rest: 75, bench: "Assis (90°)", sensitive: false, gifRef: "Curl concentration unilatéral.gif", gifFile: "gifs/Curl concentration unilatéral.gif" },
-      { id: "curl-barre", name: "Curl biceps à la barre droite", muscle: "Biceps", equip: "Barre", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl biceps à la barre droite.gif", gifFile: "gifs/Curl biceps à la barre droite.gif" },
-      { id: "spider-curl-barre", name: "Curl pupitre / Spider Curl à la barre sur banc incliné", muscle: "Biceps", equip: "Barre + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Incliné (45–60°)", sensitive: false, gifRef: "Curl pupitre / Spider Curl à la barre sur banc incliné.gif", gifFile: "gifs/Curl pupitre / Spider Curl à la barre sur banc incliné.gif" },
-      { id: "reverse-curl-barre", name: "Curl inversé à la barre", muscle: "Biceps", equip: "Barre", primary: ["forearms", "biceps"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 60, bench: "Debout", sensitive: false, gifRef: "Curl inversé à la barre.gif", gifFile: "gifs/Curl inversé à la barre.gif" },
-      { id: "curl-alt-hal", name: "Curl alterné supination haltères", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 2.5, rest: 75, bench: "Assis (85°)", sensitive: false, gifRef: "Curl alterné supination haltères.gif", gifFile: "gifs/Curl alterné supination haltères.gif" },
-      { id: "curl-zottman", name: "Curl Zottman haltères", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl Zottman haltères.gif", gifFile: "gifs/Curl Zottman haltères.gif" },
-      { id: "wrist-curl-barre", name: "Extensions poignets à la barre sur banc", muscle: "Biceps", equip: "Barre + Banc", primary: ["forearms"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 15, max: 20, defaultW: 5.0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Extensions poignets à la barre sur banc.gif", gifFile: "gifs/Extensions poignets à la barre sur banc.gif" },
+      { id: "curl-inc", name: "Curl incliné sur banc", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Incliné (60°)", sensitive: true, gifRef: "Curl incliné sur banc.gif", gifFile: "gifs/Curl incliné sur banc.gif" },
+      { id: "curl-mart", name: "Curl assis prise marteau", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Curl assis prise marteau.gif", gifFile: "gifs/Curl assis prise marteau.gif" },
+      { id: "curl-croise", name: "Curl marteau croisé", muscle: "Biceps", ppl: "PULL", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl marteau croisé.gif", gifFile: "gifs/Curl marteau croisé.gif" },
+      { id: "curl-conc", name: "Curl concentration unilatéral", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 4.0, rest: 75, bench: "Assis (90°)", sensitive: false, gifRef: "Curl concentration unilatéral.gif", gifFile: "gifs/Curl concentration unilatéral.gif" },
+      { id: "curl-barre", name: "Curl biceps à la barre droite", muscle: "Biceps", ppl: "PULL", equip: "Barre", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl biceps à la barre droite.gif", gifFile: "gifs/Curl biceps à la barre droite.gif" },
+      { id: "spider-curl-barre", name: "Curl pupitre / Spider Curl à la barre sur banc incliné", muscle: "Biceps", ppl: "PULL", equip: "Barre + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Incliné (45–60°)", sensitive: false, gifRef: "Curl pupitre / Spider Curl à la barre sur banc incliné.gif", gifFile: "gifs/Curl pupitre / Spider Curl à la barre sur banc incliné.gif" },
+      { id: "reverse-curl-barre", name: "Curl inversé à la barre", muscle: "Biceps", ppl: "PULL", equip: "Barre", primary: ["forearms", "biceps"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 60, bench: "Debout", sensitive: false, gifRef: "Curl inversé à la barre.gif", gifFile: "gifs/Curl inversé à la barre.gif" },
+      { id: "curl-alt-hal", name: "Curl alterné supination haltères", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 2.5, rest: 75, bench: "Assis (85°)", sensitive: false, gifRef: "Curl alterné supination haltères.gif", gifFile: "gifs/Curl alterné supination haltères.gif" },
+      { id: "curl-zottman", name: "Curl Zottman haltères", muscle: "Biceps", ppl: "PULL", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl Zottman haltères.gif", gifFile: "gifs/Curl Zottman haltères.gif" },
+      { id: "wrist-curl-barre", name: "Extensions poignets à la barre sur banc", muscle: "Biceps", ppl: "PULL", equip: "Barre + Banc", primary: ["forearms"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 15, max: 20, defaultW: 5.0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Extensions poignets à la barre sur banc.gif", gifFile: "gifs/Extensions poignets à la barre sur banc.gif" },
 
       // ==================== TRICEPS (6) ====================
-      { id: "ext-tri-1b", name: "Extension triceps nuque unilatérale", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: true, gifRef: "Extension triceps nuque unilatérale.gif", gifFile: "gifs/Extension triceps nuque unilatérale.gif" },
-      { id: "ext-tri-2m", name: "Extension triceps nuque (2 mains)", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 4.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Extension triceps nuque (2 mains).gif", gifFile: "gifs/Extension triceps nuque (2 mains).gif" },
-      { id: "dc-serre-barre", name: "Développé couché prise serrée à la barre", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché prise serrée à la barre.gif", gifFile: "gifs/Développé couché prise serrée à la barre.gif" },
-      { id: "barre-front", name: "Barre au front sur banc plat", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: true, gifRef: "Barre au front sur banc plat.gif", gifFile: "gifs/Barre au front sur banc plat.gif" },
-      { id: "kickback-hal", name: "Kickback triceps haltère en appui sur banc", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Kickback triceps haltère en appui sur banc.gif", gifFile: "gifs/Kickback triceps haltère en appui sur banc.gif" },
-      { id: "pompes-serree", name: "Pompes prise serrée (sur haltères)", muscle: "Triceps", equip: "Poids du corps", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise serrée (sur haltères).gif", gifFile: "gifs/Pompes prise serrée (sur haltères).gif" },
+      { id: "ext-tri-1b", name: "Extension triceps nuque unilatérale", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: true, gifRef: "Extension triceps nuque unilatérale.gif", gifFile: "gifs/Extension triceps nuque unilatérale.gif" },
+      { id: "ext-tri-2m", name: "Extension triceps nuque (2 mains)", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 4.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Extension triceps nuque (2 mains).gif", gifFile: "gifs/Extension triceps nuque (2 mains).gif" },
+      { id: "dc-serre-barre", name: "Développé couché prise serrée à la barre", muscle: "Triceps", ppl: "PUSH", equip: "Barre + Banc", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché prise serrée à la barre.gif", gifFile: "gifs/Développé couché prise serrée à la barre.gif" },
+      { id: "barre-front", name: "Barre au front sur banc plat", muscle: "Triceps", ppl: "PUSH", equip: "Barre + Banc", primary: ["triceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: true, gifRef: "Barre au front sur banc plat.gif", gifFile: "gifs/Barre au front sur banc plat.gif" },
+      { id: "kickback-hal", name: "Kickback triceps haltère en appui sur banc", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Kickback triceps haltère en appui sur banc.gif", gifFile: "gifs/Kickback triceps haltère en appui sur banc.gif" },
+      { id: "pompes-serree", name: "Pompes prise serrée (sur haltères)", muscle: "Triceps", ppl: "PUSH", equip: "Poids du corps", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise serrée (sur haltères).gif", gifFile: "gifs/Pompes prise serrée (sur haltères).gif" },
 
       // ==================== JAMBES & ABDOS (10) ====================
-      { id: "fentes-bulg", name: "Fentes bulgares (pied sur banc)", muscle: "Jambes", equip: "Haltères + Banc", primary: ["quads", "glutes"], synergists: ["hamstrings", "abs"], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 0, rest: 90, bench: "Pied sur banc", sensitive: false, gifRef: "Fentes bulgares (pied sur banc).gif", gifFile: "gifs/Fentes bulgares (pied sur banc).gif" },
-      { id: "rdl-barre", name: "Soulevé de terre roumain (RDL)", muscle: "Jambes", equip: "Barre", primary: ["hamstrings", "glutes"], synergists: ["lats"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain (RDL).gif", gifFile: "gifs/Soulevé de terre roumain (RDL).gif" },
-      { id: "hip-thrust", name: "Hip Thrust dos au banc", muscle: "Jambes", equip: "Barre + Banc", primary: ["glutes"], synergists: ["hamstrings", "abs"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 9.0, rest: 90, bench: "Dos au banc", sensitive: false, gifRef: "Hip Thrust dos au banc.gif", gifFile: "gifs/Hip Thrust dos au banc.gif" },
-      { id: "goblet-squat", name: "Squat gobelet tempo lent", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["abs"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 9.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Squat gobelet tempo lent.gif", gifFile: "gifs/Squat gobelet tempo lent.gif" },
-      { id: "rdl-1j", name: "Soulevé de terre roumain 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["hamstrings", "glutes"], synergists: ["abs"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain 1 jambe.gif", gifFile: "gifs/Soulevé de terre roumain 1 jambe.gif" },
-      { id: "fentes-arr", name: "Fentes arrière alternées", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["hamstrings"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Fentes arrière alternées.gif", gifFile: "gifs/Fentes arrière alternées.gif" },
-      { id: "mollets-1j", name: "Mollets debout 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["calves"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Marche / Livre", sensitive: false, gifRef: "Mollets debout 1 jambe.gif", gifFile: "gifs/Mollets debout 1 jambe.gif" },
-      { id: "releves-jambes", name: "Relevés de jambes assis", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["quads"], mode: "PDC (x1)", coeff: 1, min: 10, max: 15, defaultW: 0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Relevés de jambes assis.gif", gifFile: "gifs/Relevés de jambes assis.gif" },
-      { id: "crunch-leste-banc", name: "Crunch lesté sur banc plat", muscle: "Abdos", equip: "Haltères + Banc", primary: ["abs"], synergists: [], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Crunch lesté sur banc plat.gif", gifFile: "gifs/Crunch lesté sur banc plat.gif" },
-      { id: "gainage", name: "Gainage planche (secondes)", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["shoulders_front", "glutes"], mode: "PDC (x1)", coeff: 1, min: 45, max: 60, defaultW: 0, rest: 60, bench: "Au sol", sensitive: false, gifRef: "Gainage planche (secondes).gif", gifFile: "gifs/Gainage planche (secondes).gif" }
+      { id: "fentes-bulg", name: "Fentes bulgares (pied sur banc)", muscle: "Jambes", ppl: "LEG", equip: "Haltères + Banc", primary: ["quads", "glutes"], synergists: ["hamstrings", "abs"], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 0, rest: 90, bench: "Pied sur banc", sensitive: false, gifRef: "Fentes bulgares (pied sur banc).gif", gifFile: "gifs/Fentes bulgares (pied sur banc).gif" },
+      { id: "rdl-barre", name: "Soulevé de terre roumain (RDL)", muscle: "Jambes", ppl: "LEG", equip: "Barre", primary: ["hamstrings", "glutes"], synergists: ["lats"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain (RDL).gif", gifFile: "gifs/Soulevé de terre roumain (RDL).gif" },
+      { id: "hip-thrust", name: "Hip Thrust dos au banc", muscle: "Jambes", ppl: "LEG", equip: "Barre + Banc", primary: ["glutes"], synergists: ["hamstrings", "abs"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 9.0, rest: 90, bench: "Dos au banc", sensitive: false, gifRef: "Hip Thrust dos au banc.gif", gifFile: "gifs/Hip Thrust dos au banc.gif" },
+      { id: "goblet-squat", name: "Squat gobelet tempo lent", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["abs"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 9.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Squat gobelet tempo lent.gif", gifFile: "gifs/Squat gobelet tempo lent.gif" },
+      { id: "rdl-1j", name: "Soulevé de terre roumain 1 jambe", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["hamstrings", "glutes"], synergists: ["abs"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain 1 jambe.gif", gifFile: "gifs/Soulevé de terre roumain 1 jambe.gif" },
+      { id: "fentes-arr", name: "Fentes arrière alternées", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["hamstrings"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Fentes arrière alternées.gif", gifFile: "gifs/Fentes arrière alternées.gif" },
+      { id: "mollets-1j", name: "Mollets debout 1 jambe", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["calves"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Marche / Livre", sensitive: false, gifRef: "Mollets debout 1 jambe.gif", gifFile: "gifs/Mollets debout 1 jambe.gif" },
+      { id: "releves-jambes", name: "Relevés de jambes assis", muscle: "Abdos", ppl: "CORE", equip: "Poids du corps", primary: ["abs"], synergists: ["quads"], mode: "PDC (x1)", coeff: 1, min: 10, max: 15, defaultW: 0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Relevés de jambes assis.gif", gifFile: "gifs/Relevés de jambes assis.gif" },
+      { id: "crunch-leste-banc", name: "Crunch lesté sur banc plat", muscle: "Abdos", ppl: "CORE", equip: "Haltères + Banc", primary: ["abs"], synergists: [], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Crunch lesté sur banc plat.gif", gifFile: "gifs/Crunch lesté sur banc plat.gif" },
+      { id: "gainage", name: "Gainage planche (secondes)", muscle: "Abdos", ppl: "CORE", equip: "Poids du corps", primary: ["abs"], synergists: ["shoulders_front", "glutes"], mode: "PDC (x1)", coeff: 1, min: 45, max: 60, defaultW: 0, rest: 60, bench: "Au sol", sensitive: false, gifRef: "Gainage planche (secondes).gif", gifFile: "gifs/Gainage planche (secondes).gif" }
     ];
 
     const DEFAULT_ROUTINES = [
@@ -1186,10 +1196,10 @@
         type: "upper",
         accent: "liseret-emerald",
         exercises: [
-          { name: "Développé couché à la barre", sets: 4, reps: [8, 8, 8, 8], weight: 5.0 },
-          { name: "Développé incliné haltères", sets: 3, reps: [8, 8, 8], weight: 4.5 },
-          { name: "Élévations latérales haltères", sets: 3, reps: [12, 12, 12], weight: 2.0 },
-          { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 12], weight: 4.5 },
+          { name: "Développé couché à la barre", sets: 4, reps: [8, 10, 14, 15], weight: 9.0 },
+          { name: "Développé incliné haltères", sets: 4, reps: [8, 11, 11, 11], weight: 4.5 },
+          { name: "Élévations latérales haltères", sets: 3, reps: [13, 13, 13], weight: 2.0 },
+          { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 11], weight: 4.5 },
           { name: "Crunch lesté sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 }
         ]
       },
@@ -1201,10 +1211,10 @@
         accent: "liseret-diamond",
         exercises: [
           { name: "Rowing barre buste penché", sets: 4, reps: [8, 8, 8, 8], weight: 7.0 },
-          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
+          { name: "Pull-over haltère sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 },
           { name: "Rowing 1 bras coude ouvert en appui", sets: 3, reps: [12, 12, 12], weight: 2.5 },
           { name: "Curl incliné sur banc", sets: 3, reps: [10, 10, 10], weight: 2.5 },
-          { name: "Gainage planche (secondes)", sets: 3, reps: [35, 35, 35], weight: 0 }
+          { name: "Gainage planche (secondes)", sets: 3, reps: [45, 45, 45], weight: 0 }
         ]
       },
       {
@@ -1243,10 +1253,10 @@
         type: "upper",
         accent: "liseret-amethyst",
         exercises: [
-          { name: "Rowing Seal à la barre sur banc incliné", sets: 3, reps: [10, 10, 10], weight: 5.0 },
-          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
+          { name: "Rowing Seal à la barre sur banc incliné", sets: 3, reps: [10, 10, 10], weight: 7.0 },
+          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 7.0 },
           { name: "Curl concentration unilatéral", sets: 3, reps: [10, 10, 10], weight: 4.0 },
-          { name: "Curl marteau croisé", sets: 3, reps: [8, 8, 8], weight: 5.0 },
+          { name: "Curl marteau croisé", sets: 3, reps: [8, 8, 10], weight: 5.0 },
           { name: "Relevés de jambes assis", sets: 3, reps: [12, 12, 12], weight: 0 }
         ]
       }
@@ -1318,17 +1328,62 @@
           { exercise: "Curl assis prise marteau", weight: 2.5, reps: [12, 13, 15], totalReps: 40, volume: 200, jointStatus: "🟢 RAS" },
           { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" }
         ]
+      },
+      {
+        date: "17-12-2026",
+        sessionName: "Push A",
+        totalVolume: 1243,
+        totalReps: 223,
+        rows: [
+          { exercise: "Développé couché à la barre", weight: 5.0, reps: [8, 10, 14, 15], totalReps: 47, volume: 235, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 4.5, reps: [6, 8, 8, 10], totalReps: 32, volume: 288, jointStatus: "🟢 RAS" },
+          { exercise: "Élévations latérales haltères", weight: 2.0, reps: [12, 12, 12], totalReps: 36, volume: 144, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Crunch lesté sur banc plat", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Développé couché à la barre", weight: 7.0, reps: [12, 12, 12], totalReps: 36, volume: 252, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "18-12-2026",
+        sessionName: "Pull B",
+        totalVolume: 1602,
+        totalReps: 212,
+        rows: [
+          { exercise: "Rowing Seal à la barre sur banc incliné", weight: 5.0, reps: [11, 10, 10, 10], totalReps: 41, volume: 205, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing Seal à la barre sur banc incliné", weight: 9.0, reps: [10, 15], totalReps: 25, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing haltère 1 bras en appui", weight: 7.0, reps: [10, 10, 10, 10], totalReps: 40, volume: 560, jointStatus: "🟢 RAS" },
+          { exercise: "Curl concentration unilatéral", weight: 4.0, reps: [10, 10, 12, 12], totalReps: 44, volume: 352, jointStatus: "🟢 RAS" },
+          { exercise: "Curl marteau croisé", weight: 5.0, reps: [8, 8, 10], totalReps: 26, volume: 260, jointStatus: "🟢 RAS" },
+          { exercise: "Relevés de jambes assis", weight: 0.0, reps: [12, 12, 12], totalReps: 36, volume: 0, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "21-12-2026",
+        sessionName: "Push A",
+        totalVolume: 1556,
+        totalReps: 234,
+        rows: [
+          { exercise: "Développé couché à la barre", weight: 9.0, reps: [8, 10, 14, 15], totalReps: 47, volume: 423, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 4.5, reps: [8, 11, 11, 11], totalReps: 41, volume: 369, jointStatus: "🟢 RAS" },
+          { exercise: "Élévations latérales haltères", weight: 2.0, reps: [13, 13, 13], totalReps: 39, volume: 156, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 11], totalReps: 35, volume: 158, jointStatus: "🟢 RAS" },
+          { exercise: "Crunch lesté sur banc plat", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Curl assis prise marteau", weight: 4.0, reps: [12, 12, 12], totalReps: 36, volume: 288, jointStatus: "🟢 RAS" }
+        ]
       }
     ];
 
     const BASE_TARGETS = {
-      "Développé couché haltères": { weight: 5.0, reps: [8, 8, 8], note: "🚀 Plafond 4,5 kg validé (3×15) → Palier 5,0 kg" },
-      "Rowing haltère 1 bras en appui": { weight: 6.5, reps: [10, 10, 10, 10], note: "🚀 Plafond 5,0 kg validé (4×15) → Palier 6,5 kg" },
-      "Développé incliné haltères": { weight: 4.5, reps: [8, 8, 8], note: "🚀 Plafond 2,5 kg validé (3×15) → Palier 4,5 kg" },
-      "Développé Arnold assis": { weight: 2.5, reps: [11, 12, 15], note: "📈 Évolution : 11-12-15 à 2,5 kg" },
-      "Pompes prise serrée (sur haltères)": { weight: 0, reps: [5, 5, 6], note: "📈 Évolution : 5-5-6 reps (PDC)" },
-      "Curl assis prise marteau": { weight: 2.5, reps: [13, 13, 15], note: "📈 Évolution : 13-13-15 à 2,5 kg" },
-      "Extension triceps nuque (2 mains)": { weight: 4.5, reps: [13, 12, 12], note: "📈 Évolution : 13-12-12 à 4,5 kg" }
+      "Développé couché à la barre": { weight: 9.0, reps: [8, 10, 14, 15], note: "🏆 Record 423 kg à 9 kg (max kit) — viser tempo 3 s descente" },
+      "Développé incliné haltères": { weight: 4.5, reps: [9, 11, 11, 11], note: "📈 Record 369 kg à 4,5 kg (+81 kg vs 17/12)" },
+      "Élévations latérales haltères": { weight: 2.0, reps: [14, 13, 13], note: "📈 Record 156 kg (3×13 @ 2 kg)" },
+      "Extension triceps nuque (2 mains)": { weight: 4.5, reps: [12, 12, 12], note: "📈 Valider 3×12 à 4,5 kg" },
+      "Crunch lesté sur banc plat": { weight: 4.5, reps: [13, 12, 12], note: "📈 Évolution : 13-12-12 à 4,5 kg" },
+      "Curl assis prise marteau": { weight: 4.0, reps: [13, 12, 12], note: "🏆 Record 288 kg à 4 kg (unilatéral ×2)" },
+      "Rowing haltère 1 bras en appui": { weight: 7.0, reps: [11, 10, 10, 10], note: "🏆 Record charge 7,0 kg (4×10 = 560 kg)" },
+      "Rowing Seal à la barre sur banc incliné": { weight: 7.0, reps: [10, 10, 10], note: "🚀 Passer sur 3–4×10–12 à 7 kg (S5-S6 déjà à 9 kg)" },
+      "Curl concentration unilatéral": { weight: 4.0, reps: [11, 10, 12, 12], note: "📈 Consolider 4×12 à 4 kg" },
+      "Curl marteau croisé": { weight: 5.0, reps: [9, 8, 10], note: "📈 Évolution : 9-8-10 à 5 kg" }
     };
 
     const MC_BLOCKS_64 = [
@@ -1477,9 +1532,10 @@
     function initAppState() {
       const defaults = {
         programName: "PPL 3 mois",
-        sheetUrl: "",
+        sheetUrl: DEFAULT_SHEET_URL,
         autoRest: true,
         customLogoDataUrl: "",
+        selectedPplPill: "ALL",
         selectedMusclePill: "ALL",
         chestFilter: "all",
         selectedKitW: 4.5,
@@ -1494,7 +1550,10 @@
           { blockId: 2, date: "02-12-2026", sessionName: "Séance 1 (660 kg)" },
           { blockId: 3, date: "07-12-2026", sessionName: "Séance Haut A (1 014 kg)" },
           { blockId: 4, date: "14-12-2026", sessionName: "Séance Haut A (1 979 kg)" },
-          { blockId: 5, date: "15-12-2026", sessionName: "Séance Haut B (1 432 kg)" }
+          { blockId: 5, date: "15-12-2026", sessionName: "Séance Haut B (1 432 kg)" },
+          { blockId: 6, date: "17-12-2026", sessionName: "Push A (1 243 kg)" },
+          { blockId: 7, date: "18-12-2026", sessionName: "Pull B (1 602 kg)" },
+          { blockId: 8, date: "21-12-2026", sessionName: "Push A (1 556 kg)" }
         ],
         pendingSync: []
       };
@@ -1520,6 +1579,7 @@
         return {
           ...defaults,
           ...parsed,
+          sheetUrl: parsed.sheetUrl || defaults.sheetUrl,
           programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
           routines: defaults.routines,
           deletedHistoryKeys: [...deletedSet],
@@ -1721,6 +1781,7 @@
         id: "custom-" + name,
         name,
         muscle: "Biceps",
+        ppl: "PULL",
         equip: "Haltères",
         primary: ["biceps"],
         synergists: [],
@@ -1985,7 +2046,7 @@
 
       const fb = document.getElementById("logoStatusFeedback");
       if (fb) {
-        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dossier Netlify à côté de index.html.";
+        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dépôt GitHub à côté de index.html.";
       }
     }
 
@@ -1998,7 +2059,7 @@
         </div>
         <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
           <strong>Étape 1 :</strong> Choisis ton image (Canva, PNG, JPG).<br/>
-          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur Netlify avec <code>index.html</code> pour que l'icône apparaisse sur ton Pixel 9.
+          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur GitHub avec <code>index.html</code>.
         </p>
         <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="closePickerModal(); document.getElementById('customLogoInput').click();">
           📁 1. Importer mon logo
@@ -2191,7 +2252,7 @@
       }
 
       if (progStrip) progStrip.style.display = "flex";
-      const nextR = state.routines.find(r => r.id === "push-a") || state.routines[0];
+      const nextR = state.routines.find(r => r.id === "pull-a") || state.routines[0];
       const nextMuscles = getRoutineMuscles(nextR);
 
       nextCard.innerHTML = `
@@ -2751,8 +2812,6 @@
       const owned = new Set(state.unlockedBlocks.map(u => u.blockId));
       const candidates = MC_BLOCKS_64.filter(b => !owned.has(b.id));
       const newBlocks = [];
-      // Cadence 3 mois (12 sem. x 5 séa. = 60 séa.) :
-      // 1 bloc garanti par séance + 1 bloc bonus automatique en cas de record personnel / montée de palier
       const hasLevelUp = evoSummary.some(e => String(e.note || "").includes("🚀"));
       const unlockCount = (!isExpress && hasLevelUp && candidates.length >= 2) ? 2 : (candidates.length >= 1 ? 1 : 0);
 
@@ -2767,6 +2826,20 @@
       }
       const newBlock = newBlocks[0] || null;
       const bonusBlock = newBlocks[1] || null;
+
+      // Envoi automatique vers Google Apps Script (/exec)
+      const payload = {
+        action: "appendSession",
+        date: todayFR,
+        sessionName: activeSession.name,
+        totalSessionVolume: sessionVol,
+        totalSessionReps: sessionReps,
+        rows
+      };
+      if (!Array.isArray(state.pendingSync)) state.pendingSync = [];
+      state.pendingSync.push(payload);
+      persistState();
+      flushPendingQueue();
 
       lastFormattedReport = [
         `⛏️ MCMUSCU — ${todayFR} · ${activeSession.name}`,
@@ -3031,8 +3104,28 @@
     }
 
     /* ==========================================================================
-       8. ONGLET 2 : EXERCICES (RECHERCHE, PILULES, GOLEM & STUDIO GIF)
+       8. ONGLET 2 : EXERCICES (RECHERCHE, PILULES PPL, MUSCLE, GOLEM & STUDIO GIF)
        ========================================================================== */
+    function selectPplPill(pplType) {
+      state.selectedPplPill = pplType;
+      persistState();
+      document.querySelectorAll("#pplPillsRow .mc-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-ppl") === pplType);
+      });
+      renderCatalogPage();
+    }
+
+    function getPplBadgeHtml(ppl) {
+      const map = {
+        PUSH: { label: "🔴 PUSH", bg: "#7F1D1D", color: "#FCA5A5" },
+        PULL: { label: "🔵 PULL", bg: "#1E3A8A", color: "#93C5FD" },
+        LEG:  { label: "🟢 LEG",  bg: "#14532D", color: "#86EFAC" },
+        CORE: { label: "🟡 CORE", bg: "#78350F", color: "#FDE047" }
+      };
+      const cfg = map[ppl] || { label: ppl || "EXO", bg: "#1F2937", color: "#FFF" };
+      return `<span style="background:${cfg.bg}; color:${cfg.color}; font-size:0.63rem; font-weight:900; padding:2px 6px; border-radius:3px; display:inline-block;">${cfg.label}</span>`;
+    }
+
     function selectMusclePill(muscle) {
       state.selectedMusclePill = muscle;
       persistState();
@@ -3043,6 +3136,7 @@
     }
 
     function getFilteredCatalog() {
+      const pplFilter = state.selectedPplPill || "ALL";
       const mFilter = state.selectedMusclePill || "ALL";
       const eFilter = document.getElementById("filterEquipSel")?.value || "ALL";
       const rFilter = document.getElementById("filterRoutineSel")?.value || "ALL";
@@ -3052,9 +3146,15 @@
       state.routines.forEach(r => r.exercises.forEach(e => allProgramNames.add(e.name)));
 
       return CATALOG.filter(ex => {
+        if (pplFilter !== "ALL" && ex.ppl !== pplFilter) return false;
         if (mFilter !== "ALL" && ex.muscle !== mFilter) return false;
         if (eFilter !== "ALL" && ex.equip !== eFilter) return false;
-        if (searchQ && !ex.name.toLowerCase().includes(searchQ) && !ex.muscle.toLowerCase().includes(searchQ)) return false;
+        if (
+          searchQ &&
+          !ex.name.toLowerCase().includes(searchQ) &&
+          !ex.muscle.toLowerCase().includes(searchQ) &&
+          !(ex.ppl || "").toLowerCase().includes(searchQ)
+        ) return false;
         if (rFilter === "hors") return !allProgramNames.has(ex.name);
         if (rFilter !== "ALL") {
           const rObj = state.routines.find(r => r.id === rFilter);
@@ -3120,6 +3220,11 @@
     }
 
     function renderCatalogPage() {
+      const pplFilter = state.selectedPplPill || "ALL";
+      document.querySelectorAll("#pplPillsRow .mc-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-ppl") === pplFilter);
+      });
+
       const mFilter = state.selectedMusclePill || "ALL";
       document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-muscle") === mFilter);
@@ -3139,6 +3244,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0; flex:1;">
                 <div style="margin-bottom:4px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                  ${getPplBadgeHtml(ex.ppl)}
                   ${getEquipBadgeHtml(ex.equip)}
                   <span style="font-size:0.68rem; color:var(--mc-diamond); font-weight:800;">${ex.muscle}</span>
                   ${hasGif ? `<span style="font-size:0.7rem;" title="Animation GIF liée">🎞️</span>` : ""}
@@ -3163,7 +3269,7 @@
       currentModalExoId = ex.id;
 
       document.getElementById("modalExoTitle").textContent = ex.name;
-      document.getElementById("modalExoSub").textContent = `${ex.muscle} · Banc : ${ex.bench} · Cible ${ex.min}–${ex.max} reps`;
+      document.getElementById("modalExoSub").textContent = `${ex.ppl} · ${ex.muscle} · Banc : ${ex.bench} · Cible ${ex.min}–${ex.max} reps`;
       document.getElementById("modalGolemCanvas").innerHTML =
         renderGolemFrontAndBackSVG(ex.primary, ex.synergists, "large", "inspectGolemZone") +
         `<div class="legend-row"><span><i class="dot-pri"></i>Primaire (Redstone)</span><span><i class="dot-syn"></i>Synergiste (Lave)</span></div>`;
@@ -3271,7 +3377,7 @@
           onclick="confirmAddBonusExo('${ex.name.replace(/'/g, "\\'")}')">
           <div>
             <strong style="font-size:0.8rem;">${ex.name}</strong>
-            <div style="font-size:0.7rem; color:var(--text-muted);">${ex.muscle} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
           </div>
           <span style="color:var(--mc-diamond); font-weight:900;">+</span>
         </div>
@@ -3336,7 +3442,7 @@
           <div class="mc-card liseret-gold" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">TONNAGE CUMULÉ</div>
             <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold);">${totalVolume.toLocaleString("fr-FR")} kg</div>
-            <div style="font-size:0.68rem; color:var(--text-muted);">Objectif 10 tonnes</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Cap 10 tonnes franchi 🎉</div>
           </div>
           <div class="mc-card liseret-diamond" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">SÉANCE RECORD</div>
@@ -3409,7 +3515,6 @@
         const practiced = new Set();
         state.history.forEach(s => (s.rows || []).forEach(r => practiced.add(r.exercise)));
 
-        // Groupe 1 : Vue globale & par session du programme
         const programOptions = [
           `<option value="__ALL__">📊 Programme global (Toutes séances)</option>`,
           ...state.routines.map(r =>
@@ -3417,13 +3522,11 @@
           )
         ].join("");
 
-        // Groupe 2 : Exercices déjà enregistrés dans l'historique
         const practicedList = [...practiced].sort((a, b) => a.localeCompare(b, "fr"));
         const practicedOptions = practicedList
           .map(name => `<option value="${name.replace(/"/g, "&quot;")}">✅ ${name}</option>`)
           .join("");
 
-        // Groupe 3 : Tous les autres exercices du catalogue (disponibles à tout moment)
         const otherCatalog = CATALOG
           .map(c => c.name)
           .filter(name => !practiced.has(name))
@@ -3834,7 +3937,6 @@
     }
 
     function renderGearAndChestPage() {
-      // 1. Coffre aux 64 Blocs Minecraft (grille 8x8 + filtres + barre 3 mois)
       safeRender("Chest64", () => {
         const unlockedMap = {};
         (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
@@ -3884,7 +3986,6 @@
         }
       });
 
-      // 2. Simulateur Kit 9 kg & Banc 0° -> 100°
       safeRender("KitSimulator", () => {
         const simEl = document.getElementById("kitSimulatorCard");
         if (!simEl) return;
@@ -3927,11 +4028,10 @@
         `;
       });
 
-      // 3. Synchronisation Google Sheet & Stats IndexedDB
       safeRender("SheetAndBackup", () => {
         const urlInput = document.getElementById("sheetUrlField");
         const fbText = document.getElementById("sheetFeedbackText");
-        if (urlInput) urlInput.value = state.sheetUrl || "";
+        if (urlInput) urlInput.value = state.sheetUrl || DEFAULT_SHEET_URL;
         if (fbText && !fbText.textContent) {
           fbText.textContent = state.sheetUrl
             ? "✅ URL Google Sheet enregistrée — synchronisation automatique active."
@@ -3955,14 +4055,14 @@
     ];
 
     function openRenameProgramModal() {
-      const currentName = state.programName || "Mon Programme";
+      const currentName = state.programName || "PPL 3 mois";
       document.getElementById("pickerModalTitle").textContent = "✏️ Nom de mon programme";
       document.getElementById("pickerModalBody").innerHTML = `
         <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
-          Donne un nom personnalisé à ton programme (ex. <em>PTL Barre & Haltères 3 Mois</em>, <em>Prise de Masse Haut/Bas</em>...) :
+          Donne un nom personnalisé à ton programme (ex. <em>PPL 3 mois</em>, <em>Prise de Masse Haut/Bas</em>...) :
         </p>
         <input id="programNameInput" class="form-input" type="text" value="${currentName.replace(/"/g, "&quot;")}"
-          placeholder="Ex: Programme PTL 5 Jours" style="margin-bottom:9px;" />
+          placeholder="Ex: PPL 3 mois" style="margin-bottom:9px;" />
         <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmRenameProgram()">
           ✅ Enregistrer le nom
         </button>
@@ -3972,7 +4072,7 @@
 
     function confirmRenameProgram() {
       const val = (document.getElementById("programNameInput")?.value || "").trim();
-      state.programName = val || "Mon Programme";
+      state.programName = val || "PPL 3 mois";
       persistState();
       closePickerModal();
       renderWorkoutLobby();
@@ -4040,7 +4140,7 @@
                 background:${checked ? "rgba(23,221,98,0.16)" : "#1B1D22"}; border:1px solid ${checked ? "var(--mc-emerald)" : "#353945"};">
                 <div>
                   <strong style="font-size:0.78rem;">${ex.name}</strong>
-                  <div style="font-size:0.68rem; color:var(--text-muted);">${ex.muscle} · ${w === 0 ? "PDC" : w + " kg"}</div>
+                  <div style="font-size:0.68rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${w === 0 ? "PDC" : w + " kg"}</div>
                 </div>
                 <span style="font-weight:900; color:${checked ? "var(--mc-emerald)" : "var(--text-muted)"};">${checked ? "✓" : "+"}</span>
               </div>
@@ -4088,7 +4188,7 @@
           onclick="confirmAddExoToRoutine('${routineId}', '${ex.name.replace(/'/g, "\\'")}')">
           <div>
             <strong style="font-size:0.8rem;">${ex.name}</strong>
-            <div style="font-size:0.68rem; color:var(--text-muted);">${ex.muscle} · ${ex.equip} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${ex.equip} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
           </div>
           <span style="color:var(--mc-emerald); font-weight:900;">+</span>
         </div>
@@ -4128,7 +4228,7 @@
       loadAllGifBlobsFromDB();
       renderAllViews();
 
-      // Import Logo Personnalisé (Canva / PNG / JPG) avec compression 512x512 garantie
+      // Import Logo Personnalisé (Canva / PNG / JPG)
       document.getElementById("customLogoInput").addEventListener("change", async e => {
         const file = e.target.files[0];
         if (!file) return;
@@ -4158,7 +4258,7 @@
         renderCatalogPage();
       });
 
-      // Import GIF en lot depuis l'onglet Exercices (correspondance exacte français + accents)
+      // Import GIF en lot depuis l'onglet Exercices
       document.getElementById("batchGifInput").addEventListener("change", async e => {
         const files = Array.from(e.target.files || []);
         let matched = 0;
