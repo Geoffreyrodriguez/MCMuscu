@@ -1,0 +1,3139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MCMuscu" />
+  <meta name="application-name" content="MCMuscu" />
+  <meta name="theme-color" content="#1B1D22" />
+  <link id="appAppleIcon" rel="apple-touch-icon" href="icon-512.png" />
+  <link id="appFavIcon" rel="icon" type="image/png" href="icon-512.png" />
+  <link id="appWebManifest" rel="manifest" href="manifest.json" />
+  <title>MCMuscu</title>
+  <style>
+    :root {
+      --bg-void: #121212;
+      --bg-stone: #2B2B2B;
+      --bg-deepslate: #1B1D22;
+      --bg-elevated: #343741;
+      --border-light: #4A4E5A;
+      --border-dark: #0D0E11;
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --mc-emerald: #17DD62;
+      --mc-diamond: #38BDF8;
+      --mc-gold: #FACC15;
+      --mc-redstone: #EF4444;
+      --mc-lava: #F97316;
+      --mc-amethyst: #A855F7;
+      --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: #0A0B0E;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      line-height: 1.38;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg-void);
+      border-left: 2px solid var(--border-dark);
+      border-right: 2px solid var(--border-dark);
+      padding-bottom: 86px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .mc-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--bg-deepslate);
+      border-bottom: 3px solid var(--border-dark);
+      padding: 10px 12px;
+    }
+
+    .mc-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 6px;
+      border: 2px solid var(--mc-emerald);
+      background: #14161D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .brand-logo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+      color: #FFF;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--mc-emerald);
+      text-transform: uppercase;
+    }
+
+    .sync-pill {
+      background: var(--bg-stone);
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--mc-diamond);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .xp-hud-btn {
+      margin-top: 8px;
+      width: 100%;
+      background: #101216;
+      border-top: 2px solid #000;
+      border-left: 2px solid #000;
+      border-right: 2px solid #3A3E4A;
+      border-bottom: 2px solid #3A3E4A;
+      padding: 6px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: block;
+      text-align: left;
+    }
+
+    .xp-hud-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--mc-emerald);
+      margin-bottom: 4px;
+    }
+
+    .xp-bar-bg {
+      height: 7px;
+      background: #07080A;
+      border: 1px solid #000;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #15803D, #17DD62, #A3E635);
+      transition: width 0.35s ease;
+    }
+
+    .main-view { padding: 10px 11px; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    .section-strip {
+      background: var(--bg-deepslate);
+      border-top: 2px solid var(--border-light);
+      border-bottom: 2px solid var(--border-dark);
+      border-left: 5px solid var(--mc-gold);
+      padding: 7px 10px;
+      margin: 12px 0 9px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mc-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mc-card {
+      background: var(--bg-stone);
+      border-top: 2px solid var(--border-light);
+      border-left: 2px solid var(--border-light);
+      border-right: 3px solid var(--border-dark);
+      border-bottom: 3px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .liseret-emerald { border-left: 5px solid var(--mc-emerald); }
+    .liseret-diamond { border-left: 5px solid var(--mc-diamond); }
+    .liseret-gold    { border-left: 5px solid var(--mc-gold); }
+    .liseret-lava    { border-left: 5px solid var(--mc-lava); }
+    .liseret-amethyst{ border-left: 5px solid var(--mc-amethyst); }
+    .liseret-red     { border-left: 5px solid var(--mc-redstone); }
+
+    details.mc-drawer {
+      background: var(--bg-stone);
+      border-top: 2px solid var(--border-light);
+      border-left: 2px solid var(--border-light);
+      border-right: 3px solid var(--border-dark);
+      border-bottom: 3px solid var(--border-dark);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.mc-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #FFF;
+      background: var(--bg-deepslate);
+      user-select: none;
+    }
+    details.mc-drawer > summary::-webkit-details-marker { display: none; }
+    details.mc-drawer > summary .drawer-arrow {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    details.mc-drawer[open] > summary .drawer-arrow {
+      transform: rotate(180deg);
+      color: var(--mc-emerald);
+    }
+    details.mc-drawer > .drawer-body {
+      padding: 10px;
+      border-top: 1px solid #262932;
+    }
+
+    details.mc-subdrawer > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 6px 8px;
+      background: #1A1D24;
+      border: 1px solid #353945;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--mc-diamond);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      user-select: none;
+    }
+    details.mc-subdrawer > summary::-webkit-details-marker { display: none; }
+
+    .pill-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .mc-pill {
+      flex-shrink: 0;
+      background: #1D2028;
+      color: var(--text-muted);
+      border: 1px solid #3D4250;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mc-pill.active {
+      background: #15803D;
+      color: #FFF;
+      border-color: #22C55E;
+    }
+
+    .mc-btn {
+      background: #3A3F4B;
+      color: #FFF;
+      border-top: 2px solid #646B7D;
+      border-left: 2px solid #646B7D;
+      border-right: 3px solid #101216;
+      border-bottom: 3px solid #101216;
+      border-radius: 3px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .mc-btn:active { transform: translateY(1px); }
+    .mc-btn-emerald { background: #15803D; border-top-color: #22C55E; border-left-color: #22C55E; }
+    .mc-btn-diamond { background: #0369A1; border-top-color: #38BDF8; border-left-color: #38BDF8; }
+    .mc-btn-gold    { background: #A16207; border-top-color: #FACC15; border-left-color: #FACC15; }
+    .mc-btn-lava    { background: #C2410C; border-top-color: #FB923C; border-left-color: #FB923C; }
+    .mc-btn-red     { background: #991B1B; border-top-color: #EF4444; border-left-color: #EF4444; }
+    .mc-btn-sm      { padding: 5px 8px; font-size: 0.72rem; }
+    .mc-btn-block   { width: 100%; }
+
+    .golem-duo-mini {
+      background: #14161D;
+      border: 1px solid #0B0C0F;
+      border-top-color: #3F4452;
+      border-radius: 4px;
+      padding: 3px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .golem-duo-large {
+      background: radial-gradient(circle at center, #252A36 0%, #12141A 100%);
+      border: 2px solid #0B0C0F;
+      border-top-color: #4A4E5A;
+      border-radius: 4px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .golem-zone { cursor: pointer; transition: filter 0.15s ease; }
+    .golem-zone:hover { filter: brightness(1.3); }
+
+    .legend-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .dot-pri { display:inline-block; width:9px; height:9px; background:var(--mc-redstone); border-radius:2px; margin-right:4px; }
+    .dot-syn { display:inline-block; width:9px; height:9px; background:var(--mc-lava); border-radius:2px; margin-right:4px; }
+
+    .warmup-panel {
+      background: var(--bg-deepslate);
+      border: 2px solid var(--mc-lava);
+      border-left: 6px solid var(--mc-lava);
+      border-radius: 4px;
+      padding: 12px;
+    }
+
+    .warmup-timer-big {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--mc-gold);
+      text-align: center;
+      text-shadow: 2px 2px 0 #000;
+      margin: 6px 0;
+    }
+
+    .warmup-check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-stone);
+      padding: 9px;
+      border-radius: 4px;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .warmup-check input { width: 19px; height: 19px; accent-color: var(--mc-emerald); }
+
+    .reader-top-bar {
+      background: var(--bg-deepslate);
+      border: 2px solid var(--border-light);
+      border-left: 5px solid var(--mc-diamond);
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lyfta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.78rem;
+    }
+
+    .lyfta-table th {
+      background: #14161B;
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 3px;
+      border-bottom: 1px solid #3A3F4B;
+    }
+
+    .lyfta-table td {
+      padding: 5px 3px;
+      text-align: center;
+      border-bottom: 1px solid #22252E;
+      vertical-align: middle;
+    }
+
+    .lyfta-row.done-row { background: rgba(23, 221, 98, 0.12); }
+
+    .kg-select {
+      width: 100%;
+      min-width: 66px;
+      height: 34px;
+      background: #121317;
+      color: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 0 3px;
+    }
+
+    .rep-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #121317;
+      border: 1px solid var(--border-light);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rep-btn {
+      width: 30px;
+      height: 34px;
+      border: none;
+      background: #353945;
+      color: #FFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .rep-btn:active { background: var(--mc-diamond); color: #000; }
+
+    .rep-num {
+      min-width: 28px;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .set-check-btn {
+      width: 36px;
+      height: 34px;
+      border-radius: 3px;
+      border: 2px solid var(--border-light);
+      background: #232630;
+      color: #9CA3AF;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .done-row .set-check-btn {
+      background: var(--mc-emerald);
+      border-color: #86EFAC;
+      color: #052E16;
+    }
+
+    .rest-bar {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 16px);
+      max-width: 444px;
+      background: var(--bg-deepslate);
+      border: 2px solid var(--mc-diamond);
+      border-left: 6px solid var(--mc-diamond);
+      border-radius: 4px;
+      padding: 8px 10px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 60;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+    }
+    .rest-bar.active { display: flex; }
+    .rest-bar.switch-mode { border-color: var(--mc-gold); border-left-color: var(--mc-gold); }
+
+    .backdrop-dark {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .backdrop-dark.open { display: flex; }
+
+    .mc-dialog {
+      width: 100%;
+      max-width: 428px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-stone);
+      border: 3px solid var(--mc-gold);
+      border-top: 6px solid var(--mc-gold);
+      box-shadow: 0 0 0 4px #000, 0 20px 50px rgba(0, 0, 0, 0.95);
+      border-radius: 4px;
+      padding: 14px;
+    }
+
+    .carousel-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .gif-studio-white {
+      background: #FFFFFF;
+      color: #111827;
+      border: 3px solid #000;
+      border-radius: 4px;
+      padding: 12px;
+      text-align: center;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gif-studio-white img {
+      max-width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .chest-8x8 {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+    }
+
+    .chest-cell {
+      aspect-ratio: 1;
+      background: #16181F;
+      border: 2px solid #090A0D;
+      border-radius: 3px;
+      padding: 3px;
+      cursor: pointer;
+    }
+    .chest-cell.unlocked { background: #2D323F; border-color: #64748B; }
+    .chest-cell.locked svg { opacity: 0.22; filter: grayscale(1); }
+
+    .mc-tooltip {
+      margin-top: 9px;
+      background: #100010;
+      border: 2px solid #5000FF;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #F3F4F6;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 60px;
+      background: var(--bg-deepslate);
+      border-top: 3px solid #000;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: var(--mc-emerald);
+      background: rgba(23, 221, 98, 0.09);
+      border-top: 2px solid var(--mc-emerald);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #121317;
+      color: #FFF;
+      border: 2px solid var(--border-light);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mc-header">
+      <div class="mc-top-row">
+        <div class="brand-box">
+          <button id="headerLogoBtn" class="brand-logo-btn" type="button" onclick="openCustomLogoModal()" title="Changer le logo de l'application">
+            <img src="icon-512.png" alt="MCMuscu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg style="display:none;" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
+              <rect x="0" y="0" width="16" height="16" rx="2" fill="#14161D"/>
+              <rect x="2" y="2" width="4" height="2" fill="#38BDF8"/>
+              <rect x="6" y="2" width="4" height="2" fill="#17DD62"/>
+              <rect x="10" y="3" width="3" height="3" fill="#38BDF8"/>
+              <rect x="7" y="4" width="2" height="2" fill="#78350F"/>
+              <rect x="5" y="6" width="2" height="2" fill="#92400E"/>
+              <rect x="3" y="8" width="2" height="2" fill="#78350F"/>
+              <rect x="1" y="10" width="2" height="3" fill="#92400E"/>
+            </svg>
+          </button>
+          <div>
+            <div class="brand-title">MCMUSCU</div>
+            <div class="brand-sub">Minecraft Edition</div>
+          </div>
+        </div>
+        <button id="syncStatusPill" class="sync-pill" type="button" onclick="switchTab('tab-gear')">💾 Local</button>
+      </div>
+
+      <button id="xpHudBtn" class="xp-hud-btn" type="button" onclick="switchTab('tab-gear')">
+        <div class="xp-hud-labels">
+          <span id="xpRankText">⛏️ NIV. 11 · FORGERON</span>
+          <span id="xpBlocksText">📦 5 / 64 BLOCS ▸</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div id="xpBarFill" class="xp-bar-fill" style="width: 55%;"></div>
+        </div>
+      </button>
+    </header>
+
+    <main class="main-view">
+      <!-- ONGLET 1 : ENTRAÎNEMENT -->
+      <section id="tab-workout" class="tab-page active">
+        <div id="workoutLobby">
+          <div id="nextSessionCard" class="mc-card liseret-diamond"></div>
+          <div id="programHeaderStrip" class="section-strip">
+            <span id="programTitleLabel" onclick="openRenameProgramModal()" style="cursor:pointer;" title="Toucher pour renommer le programme">📋 Mon Programme ✏️</span>
+            <div style="display:flex; gap:5px;">
+              <button class="mc-btn mc-btn-gold mc-btn-sm" type="button" onclick="openCoachProgramModal()">🧠 Conseiller</button>
+              <button class="mc-btn mc-btn-emerald mc-btn-sm" type="button" onclick="openCreateRoutineModal()">+ Séance</button>
+            </div>
+          </div>
+          <div id="routinesContainer"></div>
+        </div>
+
+        <div id="workoutLiveWrapper" style="display:none;">
+          <div id="warmupStage" class="warmup-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="color:var(--mc-lava); font-size:0.86rem;">🔥 PHASE 1 · ÉCHAUFFEMENT</strong>
+              <span style="font-size:0.74rem; color:var(--text-muted);">Cible : 06:00</span>
+            </div>
+            <div id="warmupClockDisplay" class="warmup-timer-big">00:00</div>
+            <div class="xp-bar-bg" style="margin-bottom:10px;">
+              <div id="warmupProgressFill" class="xp-bar-fill" style="width:0%; background:linear-gradient(90deg,#F97316,#FACC15);"></div>
+            </div>
+            <div id="warmupChecklistBox"></div>
+            <div id="warmupFirstExoBox" class="mc-card liseret-gold" style="margin-top:8px;"></div>
+            <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="padding:12px; margin-top:6px;" onclick="startMainSetsPhase()">
+              ✅ ÉCHAUFFEMENT TERMINÉ → DÉMARRER LES SÉRIES
+            </button>
+            <button class="mc-btn mc-btn-red mc-btn-block" type="button" style="margin-top:6px;" onclick="abortActiveWorkout()">
+              ✕ Annuler la séance
+            </button>
+          </div>
+
+          <div id="setsStage" style="display:none;">
+            <div class="reader-top-bar">
+              <div>
+                <div id="liveRoutineName" style="font-weight:900; font-size:0.95rem;"></div>
+                <div id="liveSessionTimer" style="font-family:var(--font-mono); font-weight:900; font-size:0.95rem; color:var(--mc-emerald);">00:00:00</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <button id="autoRestToggleBtn" class="mc-btn mc-btn-sm mc-btn-diamond" type="button" onclick="toggleAutoRest()">⏱️ Auto-Repos: ON</button>
+                <span id="wakeLockBadge" style="font-size:0.68rem; color:var(--text-muted); font-weight:800;">🔆 Écran actif</span>
+                <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" onclick="completeAndSaveWorkout()">✅ Terminer</button>
+              </div>
+            </div>
+            <div id="liveExercisesContainer"></div>
+            <button class="mc-btn mc-btn-diamond mc-btn-block" type="button" style="margin-bottom:8px;" onclick="openAddBonusExoModal()">
+              ➕ Ajouter un exercice (Finisher / Bonus)
+            </button>
+            <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="padding:13px; font-size:0.9rem;" onclick="completeAndSaveWorkout()">
+              ✅ TERMINER &amp; ENREGISTRER LA SÉANCE
+            </button>
+            <button class="mc-btn mc-btn-red mc-btn-block" type="button" style="margin-top:7px;" onclick="abortActiveWorkout()">
+              ✕ Abandonner la séance
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLET 2 : EXERCICES -->
+      <section id="tab-exercises" class="tab-page">
+        <div class="section-strip" style="margin-top:2px;">
+          <span id="catalogHeaderTitle">📖 Catalogue (45 Exos)</span>
+        </div>
+        <input id="customLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
+
+        <div style="margin-bottom:7px;">
+          <input id="catalogSearchInput" class="form-input" type="search" placeholder="🔍 Rechercher un exercice (ex: développé, curl, squat)..." oninput="renderCatalogPage()" />
+        </div>
+
+        <div id="musclePillsRow" class="pill-row">
+          <button class="mc-pill active" data-muscle="ALL" type="button" onclick="selectMusclePill('ALL')">Tous</button>
+          <button class="mc-pill" data-muscle="Pectoraux" type="button" onclick="selectMusclePill('Pectoraux')">Pecs</button>
+          <button class="mc-pill" data-muscle="Dos" type="button" onclick="selectMusclePill('Dos')">Dos</button>
+          <button class="mc-pill" data-muscle="Épaules" type="button" onclick="selectMusclePill('Épaules')">Épaules</button>
+          <button class="mc-pill" data-muscle="Biceps" type="button" onclick="selectMusclePill('Biceps')">Biceps</button>
+          <button class="mc-pill" data-muscle="Triceps" type="button" onclick="selectMusclePill('Triceps')">Triceps</button>
+          <button class="mc-pill" data-muscle="Jambes" type="button" onclick="selectMusclePill('Jambes')">Jambes</button>
+          <button class="mc-pill" data-muscle="Abdos" type="button" onclick="selectMusclePill('Abdos')">Abdos</button>
+        </div>
+
+        <details id="golemFilterDrawer" class="mc-drawer liseret-amethyst">
+          <summary>
+            <span>🗿 Golem de Fer &amp; Filtres avancés</span>
+            <span class="drawer-arrow">▼</span>
+          </summary>
+          <div class="drawer-body">
+            <div style="font-size:0.72rem; color:var(--text-muted); margin-bottom:6px;">
+              Touchez une zone du Golem pour filtrer instantanément :
+            </div>
+            <div id="catalogTopGolem"></div>
+            <div id="golemFilterActiveBadge" style="font-size:0.74rem; color:var(--mc-gold); font-weight:800; margin-top:6px; text-align:center;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
+              <select id="filterEquipSel" class="form-input" onchange="renderCatalogPage()">
+                <option value="ALL">Tout le matériel</option>
+                <option value="Barre + Banc">🏋️ Barre + Banc</option>
+                <option value="Barre">🔩 Barre seule</option>
+                <option value="Haltères + Banc">💪 Haltères + Banc</option>
+                <option value="Haltères">🎯 Haltères seuls</option>
+                <option value="Poids du corps">🤸 Poids du corps</option>
+              </select>
+              <select id="filterRoutineSel" class="form-input" onchange="renderCatalogPage()">
+                <option value="ALL">Toutes les séances</option>
+                <option value="push-a">Push A (Lundi)</option>
+                <option value="pull-a">Pull A (Mardi)</option>
+                <option value="legs-a">Legs A (Mercredi)</option>
+                <option value="push-b">Push B (Vendredi)</option>
+                <option value="pull-b">Pull B (Samedi)</option>
+                <option value="hors">Hors programme</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div id="catalogCardsContainer"></div>
+      </section>
+
+      <!-- ONGLET 3 : PROGRÈS -->
+      <section id="tab-progress" class="tab-page">
+        <div class="section-strip" style="margin-top:2px;">
+          <span>📈 Progrès &amp; Historique</span>
+          <button id="syncSheetTopBtn" class="mc-btn mc-btn-diamond mc-btn-sm" type="button" onclick="syncWithGoogleSheet()">🔄 Sync Sheet</button>
+        </div>
+
+        <details class="mc-drawer liseret-emerald">
+          <summary><span>📊 Tableau de Bord &amp; Records</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body"><div id="progressKpiGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:7px;"></div></div>
+        </details>
+
+        <details class="mc-drawer liseret-diamond" open>
+          <summary><span>📈 Courbe de Progression (Global / Séance / Exo)</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body">
+            <select id="chartExoSelect" class="form-input" style="margin-bottom:7px; padding:5px 7px; font-size:0.76rem;" onchange="renderExerciseChart()"></select>
+            <div id="exerciseChartBox"></div>
+          </div>
+        </details>
+
+        <details class="mc-drawer liseret-lava">
+          <summary><span>🤖 Heatmap Corporelle Golem de Fer</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body" id="heatmapGolemContainer"></div>
+        </details>
+
+        <details class="mc-drawer liseret-gold">
+          <summary><span>🚀 Double Progression &amp; Paliers Kit 9 kg</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body" id="progressionAlertsBox"></div>
+        </details>
+
+        <details class="mc-drawer liseret-amethyst">
+          <summary><span id="historyDrawerSummaryTitle">📜 Historique des Séances (5)</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body" id="sessionHistoryContainer"></div>
+        </details>
+      </section>
+
+      <!-- ONGLET 4 : MATOS -->
+      <section id="tab-gear" class="tab-page">
+        <div class="section-strip" style="margin-top:2px;"><span>⚙️ Équipement, Coffre &amp; Réglages</span></div>
+
+        <details class="mc-drawer liseret-gold">
+          <summary><span id="chestHeaderCounter">📦 Coffre aux 64 Blocs Minecraft (5/64)</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body">
+            <div style="background:#14161D; border:1px solid #353945; border-radius:4px; padding:7px 9px; margin-bottom:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; margin-bottom:4px;">
+                <span style="color:var(--mc-emerald);" id="chestPaceLabel">🎯 Objectif 3 mois (5 séa./sem.)</span>
+                <span style="color:var(--mc-gold);" id="chestEtaLabel">59 blocs restants (~12 sem.)</span>
+              </div>
+              <div class="xp-bar-bg" style="height:6px;"><div id="chestProgressFill" class="xp-bar-fill" style="width:8%;"></div></div>
+            </div>
+            <div style="display:flex; gap:4px; margin-bottom:8px;">
+              <button id="chestFilterAll" class="mc-btn mc-btn-sm mc-btn-gold" type="button" onclick="setChestFilter('all')">Tous (64)</button>
+              <button id="chestFilterUnlocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('unlocked')">Débloqués (5)</button>
+              <button id="chestFilterLocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('locked')">À découvrir (59)</button>
+            </div>
+            <div id="chestGrid8x8" class="chest-8x8"></div>
+            <div id="chestTooltipBox" class="mc-tooltip">Touchez un bloc du coffre pour afficher son nom, sa rareté et la séance qui l'a débloqué.</div>
+          </div>
+        </details>
+
+        <details class="mc-drawer liseret-lava">
+          <summary><span>🏋️ Simulateur Kit 9 kg &amp; Banc 0°→100°</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body" id="kitSimulatorCard"></div>
+        </details>
+
+        <details class="mc-drawer liseret-emerald" open>
+          <summary><span>🎨 Logo &amp; Icône Écran d'Accueil Pixel 9</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; background:#14161D; padding:8px; border-radius:4px; border:1px solid #353945;">
+              <div id="logoSettingsPreview" style="width:52px; height:52px; border-radius:8px; overflow:hidden; border:2px solid var(--mc-emerald); background:#1B1D22; flex-shrink:0; display:flex; align-items:center; justify-content:center;"></div>
+              <div style="font-size:0.73rem; color:var(--text-muted); line-height:1.3;">
+                <strong style="color:#FFF; display:block;">Icône d'accueil Android / Pixel 9</strong>
+                1. Importe ton image (Canva, PNG, JPG).<br/>
+                2. Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et place-les dans ton dossier Netlify à côté de <code>index.html</code>.
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+              <button class="mc-btn mc-btn-emerald mc-btn-sm" type="button" onclick="document.getElementById('customLogoInput').click()">📁 1. Choisir mon logo</button>
+              <button class="mc-btn mc-btn-sm" type="button" onclick="resetCustomLogo()">↺ Logo par défaut</button>
+            </div>
+            <button class="mc-btn mc-btn-gold mc-btn-block" type="button" onclick="downloadCustomIconPack()">⬇️ 2. Télécharger icon-512.png + manifest.json</button>
+            <div id="logoStatusFeedback" style="margin-top:6px; font-size:0.73rem; color:var(--mc-emerald);"></div>
+          </div>
+        </details>
+
+        <details class="mc-drawer liseret-diamond">
+          <summary><span>☁️ Synchronisation &amp; Sauvegarde</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body">
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:5px;">URL Web App Google Apps Script (<code>.../exec</code>) :</div>
+            <input id="sheetUrlField" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:7px;" />
+            <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="saveAndTestSheetUrl()">💾 Connecter &amp; Synchroniser le Sheet</button>
+            <div id="sheetFeedbackText" style="margin-top:6px; font-size:0.74rem; color:var(--mc-emerald);"></div>
+            <div style="border-top:1px solid #353945; margin:10px 0; padding-top:8px;">
+              <div id="gifDbStats" style="font-size:0.74rem; color:var(--text-muted); margin-bottom:7px;">Catalogue GIF en ligne : chargement...</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <button class="mc-btn mc-btn-sm" type="button" onclick="exportBackupJson()">⬇️ Export</button>
+                <button class="mc-btn mc-btn-sm" type="button" onclick="document.getElementById('importJsonInput').click()">⬆️ Import</button>
+              </div>
+              <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <!-- BARRE FLOTTANTE REPOS -->
+    <div id="floatingRestBar" class="rest-bar">
+      <div style="min-width:0; flex:1;">
+        <div id="restKindLabel" style="font-size:0.66rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">⏱️ REPOS ENTRE SÉRIES</div>
+        <div id="restNextTargetLabel" style="font-size:0.76rem; font-weight:800; color:#FFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+        <div id="restMontageHint" style="font-size:0.68rem; font-weight:800; color:var(--mc-gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+        <span id="restClockText" style="font-family:var(--font-mono); font-size:1.1rem; font-weight:900; color:var(--mc-gold); margin-right:2px;">01:30</span>
+        <button class="mc-btn mc-btn-sm" type="button" onclick="adjustRestTimer(-15)">-15s</button>
+        <button class="mc-btn mc-btn-sm" type="button" onclick="adjustRestTimer(30)">+30s</button>
+        <button class="mc-btn mc-btn-sm mc-btn-gold" type="button" onclick="dismissRestTimer()">Passer</button>
+      </div>
+    </div>
+
+    <!-- MODALE REPOS TERMINÉ -->
+    <div id="timerDoneModal" class="backdrop-dark">
+      <div id="timerDoneDialog" class="mc-dialog" style="text-align:center;">
+        <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold); text-shadow:2px 2px 0 #000;">⏱️ MINUTEUR TERMINÉ</div>
+        <div id="timerDoneKind" style="font-size:0.86rem; font-weight:900; color:var(--mc-emerald); margin-top:4px;"></div>
+        <div id="timerDoneNextBox" class="mc-card liseret-diamond" style="margin:12px 0; text-align:left;"></div>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="padding:13px; font-size:0.95rem;" onclick="closeTimerDoneModal()">▶ REPRENDRE MAINTENANT</button>
+      </div>
+    </div>
+
+    <!-- MODALE EXERCICE : GOLEM FACE+DOS / STUDIO GIF 3D -->
+    <div id="exoDetailModal" class="backdrop-dark">
+      <div class="mc-dialog">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div id="modalExoTitle" style="font-weight:900; font-size:1rem; color:#FFF;"></div>
+            <div id="modalExoSub" style="font-size:0.75rem; color:var(--mc-diamond); font-weight:700;"></div>
+          </div>
+          <button class="mc-btn mc-btn-sm mc-btn-red" type="button" onclick="closeExoDetailModal()">✕</button>
+        </div>
+
+        <div class="carousel-tabs">
+          <button id="slideBtnGolem" class="mc-btn mc-btn-diamond" type="button" onclick="switchModalSlide('golem')">🤖 1. Golem Face &amp; Dos</button>
+          <button id="slideBtnGif" class="mc-btn" type="button" onclick="switchModalSlide('gif')">🎞️ 2. Studio GIF 3D</button>
+        </div>
+
+        <div id="modalSlideGolem">
+          <div id="modalGolemCanvas"></div>
+          <div id="modalGolemMusclesInfo" class="mc-card liseret-red" style="margin-top:8px; font-size:0.78rem;"></div>
+        </div>
+
+        <div id="modalSlideGif" style="display:none;">
+          <div class="gif-studio-white" id="modalGifPreviewArea"></div>
+          <div id="modalFrInstructionsBox" class="mc-card liseret-emerald" style="margin-top:8px; font-size:0.75rem; display:none;"></div>
+        </div>
+
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-top:10px; padding:11px;" onclick="addCurrentModalExoToRoutine()">
+          ➕ Ajouter cet exercice à une séance
+        </button>
+      </div>
+    </div>
+
+    <div id="pickerModal" class="backdrop-dark">
+      <div class="mc-dialog">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong id="pickerModalTitle" style="color:var(--mc-gold);">Sélectionner un exercice</strong>
+          <button class="mc-btn mc-btn-sm mc-btn-red" type="button" onclick="closePickerModal()">✕</button>
+        </div>
+        <div id="pickerModalBody"></div>
+      </div>
+    </div>
+
+    <div id="sessionSummaryModal" class="backdrop-dark">
+      <div class="mc-dialog">
+        <div style="font-size:1.1rem; font-weight:900; color:var(--mc-gold); text-align:center; margin-bottom:8px; text-shadow:2px 2px 0 #000;">🏆 SÉANCE VALIDÉE &amp; ENREGISTRÉE</div>
+        <div id="sessionSummaryContent"></div>
+        <button id="copySummaryBtn" class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:8px;" onclick="copySessionSummary()">📋 Copier le rapport complet</button>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-top:6px;" onclick="closeSummaryModal()">✅ Fermer &amp; Voir mes Progrès</button>
+      </div>
+    </div>
+
+    <nav class="bottom-bar">
+      <button class="nav-item active" data-tab="tab-workout" type="button" onclick="switchTab('tab-workout')"><span style="font-size:1.05rem;">🏋️</span><span>Entraînement</span></button>
+      <button class="nav-item" data-tab="tab-exercises" type="button" onclick="switchTab('tab-exercises')"><span style="font-size:1.05rem;">📖</span><span>Exercices</span></button>
+      <button class="nav-item" data-tab="tab-progress" type="button" onclick="switchTab('tab-progress')"><span style="font-size:1.05rem;">📈</span><span>Progrès</span></button>
+      <button class="nav-item" data-tab="tab-gear" type="button" onclick="switchTab('tab-gear')"><span style="font-size:1.05rem;">⚙️</span><span>Matos</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "lyfta_minecraft_v3_state";
+    const APP_IDB_NAME = "LyftaPersonalMcEditionDB_v5";
+    const APP_STATE_STORE = "app_state";
+    const EX_DATASET_BASE = "https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec";
+    const KIT_WEIGHTS = [0, 2, 2.5, 4, 4.5, 5, 6.5, 7, 9];
+
+    let hasanDatasetList = [];
+    let hasanDatasetReady = false;
+
+    async function loadHasaneyldrmDataset() {
+      try {
+        const res = await fetch(EX_DATASET_BASE + "data/exercises.json");
+        if (!res.ok) return;
+        const arr = await res.json();
+        if (Array.isArray(arr)) {
+          hasanDatasetList = arr;
+          hasanDatasetReady = true;
+          updateGifDbStats();
+        }
+      } catch (e) {}
+    }
+
+    const EXO_EN_MAP = {
+      "dc-hal": "dumbbell bench press",
+      "di-hal": "dumbbell incline bench press",
+      "dc-barre": "barbell bench press",
+      "di-barre": "barbell incline bench press",
+      "dc-neutre": "dumbbell bench press",
+      "floor-press-barre": "barbell floor press",
+      "pullover-barre": "barbell pullover",
+      "pullover-hal": "dumbbell pullover",
+      "pompes-neutre": "push-up",
+      "row-1b": "dumbbell one arm bent-over row",
+      "row-1b-ouv": "dumbbell rear delt row",
+      "row-barre": "barbell bent over row",
+      "seal-row-barre": "barbell incline row",
+      "shrugs-hal": "dumbbell shrug",
+      "arnold": "dumbbell arnold press",
+      "ohp-barre-assis": "barbell seated overhead press",
+      "ohp-hal-neutre": "dumbbell seated shoulder press",
+      "elev-lat-hal": "dumbbell lateral raise",
+      "upright-row-barre": "barbell upright row",
+      "curl-inc": "dumbbell incline biceps curl",
+      "curl-mart": "dumbbell seated hammer curl",
+      "curl-croise": "dumbbell cross body hammer curl",
+      "curl-conc": "dumbbell concentration curl",
+      "curl-barre": "barbell curl",
+      "spider-curl-barre": "barbell preacher curl",
+      "reverse-curl-barre": "barbell reverse curl",
+      "curl-alt-hal": "dumbbell alternating biceps curl",
+      "curl-zottman": "dumbbell zottman curl",
+      "wrist-curl-barre": "barbell wrist curl",
+      "ext-tri-1b": "dumbbell one arm triceps extension",
+      "ext-tri-2m": "dumbbell seated triceps extension",
+      "dc-serre-barre": "barbell close-grip bench press",
+      "barre-front": "barbell lying triceps extension",
+      "kickback-hal": "dumbbell kickback",
+      "pompes-serree": "close-grip push-up",
+      "fentes-bulg": "dumbbell single leg split squat",
+      "rdl-barre": "barbell romanian deadlift",
+      "hip-thrust": "barbell glute bridge",
+      "goblet-squat": "dumbbell goblet squat",
+      "rdl-1j": "dumbbell single leg deadlift",
+      "fentes-arr": "dumbbell reverse lunge",
+      "mollets-1j": "dumbbell single leg calf raise",
+      "releves-jambes": "seated leg raise",
+      "crunch-leste-banc": "weighted crunch",
+      "gainage": "front plank"
+    };
+
+    function findDatasetMatch(ex) {
+      if (!hasanDatasetList.length) return null;
+      const target = String(EXO_EN_MAP[ex.id] || "").toLowerCase().trim();
+      if (!target) return null;
+      let hit = hasanDatasetList.find(d => String(d.name || "").toLowerCase().trim() === target);
+      if (hit) return hit;
+      hit = hasanDatasetList.find(d => String(d.name || "").toLowerCase().includes(target));
+      if (hit) return hit;
+      const words = target.split(/\s+/).filter(w => w.length > 2);
+      if (words.length >= 2) {
+        let bestScore = 0;
+        let best = null;
+        for (const d of hasanDatasetList) {
+          const dn = String(d.name || "").toLowerCase();
+          const score = words.reduce((acc, w) => acc + (dn.includes(w) ? 1 : 0), 0);
+          if (score > bestScore && score >= Math.min(2, words.length)) {
+            bestScore = score;
+            best = d;
+          }
+        }
+        return best;
+      }
+      return null;
+    }
+
+    const KIT_MONTAGES = {
+      0:   "Poids du corps (aucun disque)",
+      2:   "2 × 1,0 kg (1 disque 1 kg de chaque côté)",
+      2.5: "2 × 1,25 kg (1 disque 1,25 kg de chaque côté)",
+      4:   "4 × 1,0 kg (unilatéral : 2 disques 1 kg par côté)",
+      4.5: "2 × 1,25 kg + 2 × 1,0 kg (max bilatéral / main)",
+      5:   "4 × 1,25 kg (unilatéral ou barre de jonction)",
+      6.5: "4 × 1,25 kg + 2 × 1,0 kg (unilatéral / barre)",
+      7:   "2 × 1,25 kg + 4 × 1,0 kg (unilatéral / barre)",
+      9:   "4 × 1,25 kg + 4 × 1,0 kg (tous les disques sur 1 axe)"
+    };
+
+    const SUBSTITUTES = {
+      "Pompes prise neutre (sur haltères)": { name: "Développé couché haltères", weight: 4.5, reason: "Évite que les haltères rondes roulent" },
+      "Rowing coudes ouverts en appui": { name: "Rowing 1 bras coude ouvert en appui", weight: 2.5, reason: "Meilleure liberté d'épaule en unilatéral" },
+      "Curl incliné sur banc": { name: "Curl concentration unilatéral", weight: 4.0, reason: "Soulage l'étirement du coude gauche" },
+      "Extension triceps nuque unilatérale": { name: "Extension triceps nuque (2 mains)", weight: 4.5, reason: "Équilibre les deux bras sans surcharger un coude" },
+      "Développé incliné haltères": { name: "Développé couché haltères", weight: 4.5, reason: "Alternative banc plat si l'épaule fatigue" }
+    };
+
+    const CATALOG = [
+      { id: "dc-hal", name: "Développé couché haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères.gif", gifFile: "gifs/Développé couché haltères.gif" },
+      { id: "di-hal", name: "Développé incliné haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Incliné (30–45°)", sensitive: true, gifRef: "Développé incliné haltères.gif", gifFile: "gifs/Développé incliné haltères.gif" },
+      { id: "dc-barre", name: "Développé couché à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché à la barre.gif", gifFile: "gifs/Développé couché à la barre.gif" },
+      { id: "di-barre", name: "Développé incliné à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30–45°)", sensitive: false, gifRef: "Développé incliné à la barre.gif", gifFile: "gifs/Développé incliné à la barre.gif" },
+      { id: "dc-neutre", name: "Développé couché haltères prise neutre", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["triceps", "shoulders_front"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères prise neutre.gif", gifFile: "gifs/Développé couché haltères prise neutre.gif" },
+      { id: "floor-press-barre", name: "Floor Press à la barre", muscle: "Pectoraux", equip: "Barre", primary: ["pecs", "triceps"], synergists: ["shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Floor Press à la barre.gif", gifFile: "gifs/Floor Press à la barre.gif" },
+      { id: "pullover-barre", name: "Pull-over à la barre sur banc plat", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over à la barre sur banc plat.gif", gifFile: "gifs/Pull-over à la barre sur banc plat.gif" },
+      { id: "pullover-hal", name: "Pull-over haltère sur banc plat", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over haltère sur banc plat.gif", gifFile: "gifs/Pull-over haltère sur banc plat.gif" },
+      { id: "pompes-neutre", name: "Pompes prise neutre (sur haltères)", muscle: "Pectoraux", equip: "Poids du corps", primary: ["pecs"], synergists: ["triceps", "shoulders_front", "abs"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise neutre (sur haltères).gif", gifFile: "gifs/Pompes prise neutre (sur haltères).gif" },
+
+      { id: "row-1b", name: "Rowing haltère 1 bras en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["lats"], synergists: ["biceps", "shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing haltère 1 bras en appui.gif", gifFile: "gifs/Rowing haltère 1 bras en appui.gif" },
+      { id: "row-1b-ouv", name: "Rowing 1 bras coude ouvert en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["shoulders_rear", "lats"], synergists: ["biceps"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing 1 bras coude ouvert en appui.gif", gifFile: "gifs/Rowing 1 bras coude ouvert en appui.gif" },
+      { id: "row-barre", name: "Rowing barre buste penché", muscle: "Dos", equip: "Barre", primary: ["lats"], synergists: ["biceps", "shoulders_rear", "forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Rowing barre buste penché.gif", gifFile: "gifs/Rowing barre buste penché.gif" },
+      { id: "seal-row-barre", name: "Rowing Seal à la barre sur banc incliné", muscle: "Dos", equip: "Barre + Banc", primary: ["lats", "shoulders_rear"], synergists: ["biceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30°)", sensitive: false, gifRef: "Rowing Seal à la barre sur banc incliné.gif", gifFile: "gifs/Rowing Seal à la barre sur banc incliné.gif" },
+      { id: "shrugs-hal", name: "Shrugs haltères", muscle: "Dos", equip: "Haltères", primary: ["lats"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Debout", sensitive: false, gifRef: "Shrugs haltères.gif", gifFile: "gifs/Shrugs haltères.gif" },
+
+      { id: "arnold", name: "Développé Arnold assis", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: true, gifRef: "Développé Arnold assis.gif", gifFile: "gifs/Développé Arnold assis.gif" },
+      { id: "ohp-barre-assis", name: "Développé militaire à la barre assis sur banc", muscle: "Épaules", equip: "Barre + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 8, max: 12, defaultW: 5.0, rest: 90, bench: "Assis (85–90°)", sensitive: false, gifRef: "Développé militaire à la barre assis sur banc.gif", gifFile: "gifs/Développé militaire à la barre assis sur banc.gif" },
+      { id: "ohp-hal-neutre", name: "Développé épaules haltères assis prise neutre", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: false, gifRef: "Développé épaules haltères assis prise neutre.gif", gifFile: "gifs/Développé épaules haltères assis prise neutre.gif" },
+      { id: "elev-lat-hal", name: "Élévations latérales haltères", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.0, rest: 60, bench: "Assis (85°)", sensitive: true, gifRef: "Élévations latérales haltères.gif", gifFile: "gifs/Élévations latérales haltères.gif" },
+      { id: "upright-row-barre", name: "Rowing menton prise large à la barre", muscle: "Épaules", equip: "Barre", primary: ["shoulders_front", "shoulders_rear"], synergists: ["biceps", "lats"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: true, gifRef: "Rowing menton prise large à la barre.gif", gifFile: "gifs/Rowing menton prise large à la barre.gif" },
+
+      { id: "curl-inc", name: "Curl incliné sur banc", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Incliné (60°)", sensitive: true, gifRef: "Curl incliné sur banc.gif", gifFile: "gifs/Curl incliné sur banc.gif" },
+      { id: "curl-mart", name: "Curl assis prise marteau", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Curl assis prise marteau.gif", gifFile: "gifs/Curl assis prise marteau.gif" },
+      { id: "curl-croise", name: "Curl marteau croisé", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl marteau croisé.gif", gifFile: "gifs/Curl marteau croisé.gif" },
+      { id: "curl-conc", name: "Curl concentration unilatéral", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 4.0, rest: 75, bench: "Assis (90°)", sensitive: false, gifRef: "Curl concentration unilatéral.gif", gifFile: "gifs/Curl concentration unilatéral.gif" },
+      { id: "curl-barre", name: "Curl biceps à la barre droite", muscle: "Biceps", equip: "Barre", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl biceps à la barre droite.gif", gifFile: "gifs/Curl biceps à la barre droite.gif" },
+      { id: "spider-curl-barre", name: "Curl pupitre / Spider Curl à la barre sur banc incliné", muscle: "Biceps", equip: "Barre + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Incliné (45–60°)", sensitive: false, gifRef: "Curl pupitre / Spider Curl à la barre sur banc incliné.gif", gifFile: "gifs/Curl pupitre / Spider Curl à la barre sur banc incliné.gif" },
+      { id: "reverse-curl-barre", name: "Curl inversé à la barre", muscle: "Biceps", equip: "Barre", primary: ["forearms", "biceps"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 60, bench: "Debout", sensitive: false, gifRef: "Curl inversé à la barre.gif", gifFile: "gifs/Curl inversé à la barre.gif" },
+      { id: "curl-alt-hal", name: "Curl alterné supination haltères", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 2.5, rest: 75, bench: "Assis (85°)", sensitive: false, gifRef: "Curl alterné supination haltères.gif", gifFile: "gifs/Curl alterné supination haltères.gif" },
+      { id: "curl-zottman", name: "Curl Zottman haltères", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl Zottman haltères.gif", gifFile: "gifs/Curl Zottman haltères.gif" },
+      { id: "wrist-curl-barre", name: "Extensions poignets à la barre sur banc", muscle: "Biceps", equip: "Barre + Banc", primary: ["forearms"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 15, max: 20, defaultW: 5.0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Extensions poignets à la barre sur banc.gif", gifFile: "gifs/Extensions poignets à la barre sur banc.gif" },
+
+      { id: "ext-tri-1b", name: "Extension triceps nuque unilatérale", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: true, gifRef: "Extension triceps nuque unilatérale.gif", gifFile: "gifs/Extension triceps nuque unilatérale.gif" },
+      { id: "ext-tri-2m", name: "Extension triceps nuque (2 mains)", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 4.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Extension triceps nuque (2 mains).gif", gifFile: "gifs/Extension triceps nuque (2 mains).gif" },
+      { id: "dc-serre-barre", name: "Développé couché prise serrée à la barre", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché prise serrée à la barre.gif", gifFile: "gifs/Développé couché prise serrée à la barre.gif" },
+      { id: "barre-front", name: "Barre au front sur banc plat", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: true, gifRef: "Barre au front sur banc plat.gif", gifFile: "gifs/Barre au front sur banc plat.gif" },
+      { id: "kickback-hal", name: "Kickback triceps haltère en appui sur banc", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Kickback triceps haltère en appui sur banc.gif", gifFile: "gifs/Kickback triceps haltère en appui sur banc.gif" },
+      { id: "pompes-serree", name: "Pompes prise serrée (sur haltères)", muscle: "Triceps", equip: "Poids du corps", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise serrée (sur haltères).gif", gifFile: "gifs/Pompes prise serrée (sur haltères).gif" },
+
+      { id: "fentes-bulg", name: "Fentes bulgares (pied sur banc)", muscle: "Jambes", equip: "Haltères + Banc", primary: ["quads", "glutes"], synergists: ["hamstrings", "abs"], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 0, rest: 90, bench: "Pied sur banc", sensitive: false, gifRef: "Fentes bulgares (pied sur banc).gif", gifFile: "gifs/Fentes bulgares (pied sur banc).gif" },
+      { id: "rdl-barre", name: "Soulevé de terre roumain (RDL)", muscle: "Jambes", equip: "Barre", primary: ["hamstrings", "glutes"], synergists: ["lats"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain (RDL).gif", gifFile: "gifs/Soulevé de terre roumain (RDL).gif" },
+      { id: "hip-thrust", name: "Hip Thrust dos au banc", muscle: "Jambes", equip: "Barre + Banc", primary: ["glutes"], synergists: ["hamstrings", "abs"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 9.0, rest: 90, bench: "Dos au banc", sensitive: false, gifRef: "Hip Thrust dos au banc.gif", gifFile: "gifs/Hip Thrust dos au banc.gif" },
+      { id: "goblet-squat", name: "Squat gobelet tempo lent", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["abs"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 9.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Squat gobelet tempo lent.gif", gifFile: "gifs/Squat gobelet tempo lent.gif" },
+      { id: "rdl-1j", name: "Soulevé de terre roumain 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["hamstrings", "glutes"], synergists: ["abs"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain 1 jambe.gif", gifFile: "gifs/Soulevé de terre roumain 1 jambe.gif" },
+      { id: "fentes-arr", name: "Fentes arrière alternées", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["hamstrings"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Fentes arrière alternées.gif", gifFile: "gifs/Fentes arrière alternées.gif" },
+      { id: "mollets-1j", name: "Mollets debout 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["calves"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Marche / Livre", sensitive: false, gifRef: "Mollets debout 1 jambe.gif", gifFile: "gifs/Mollets debout 1 jambe.gif" },
+      { id: "releves-jambes", name: "Relevés de jambes assis", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["quads"], mode: "PDC (x1)", coeff: 1, min: 10, max: 15, defaultW: 0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Relevés de jambes assis.gif", gifFile: "gifs/Relevés de jambes assis.gif" },
+      { id: "crunch-leste-banc", name: "Crunch lesté sur banc plat", muscle: "Abdos", equip: "Haltères + Banc", primary: ["abs"], synergists: [], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Crunch lesté sur banc plat.gif", gifFile: "gifs/Crunch lesté sur banc plat.gif" },
+      { id: "gainage", name: "Gainage planche (secondes)", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["shoulders_front", "glutes"], mode: "PDC (x1)", coeff: 1, min: 45, max: 60, defaultW: 0, rest: 60, bench: "Au sol", sensitive: false, gifRef: "Gainage planche (secondes).gif", gifFile: "gifs/Gainage planche (secondes).gif" }
+    ];
+
+    const DEFAULT_ROUTINES = [
+      {
+        id: "push-a",
+        dayLabel: "Lundi",
+        name: "Push A",
+        type: "upper",
+        accent: "liseret-emerald",
+        exercises: [
+          { name: "Développé couché à la barre", sets: 4, reps: [8, 8, 8, 8], weight: 5.0 },
+          { name: "Développé incliné haltères", sets: 3, reps: [8, 8, 8], weight: 4.5 },
+          { name: "Élévations latérales haltères", sets: 3, reps: [12, 12, 12], weight: 2.0 },
+          { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 12], weight: 4.5 },
+          { name: "Crunch lesté sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 }
+        ]
+      },
+      {
+        id: "pull-a",
+        dayLabel: "Mardi",
+        name: "Pull A",
+        type: "upper",
+        accent: "liseret-diamond",
+        exercises: [
+          { name: "Rowing barre buste penché", sets: 4, reps: [8, 8, 8, 8], weight: 7.0 },
+          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
+          { name: "Rowing 1 bras coude ouvert en appui", sets: 3, reps: [12, 12, 12], weight: 2.5 },
+          { name: "Curl incliné sur banc", sets: 3, reps: [10, 10, 10], weight: 2.5 },
+          { name: "Gainage planche (secondes)", sets: 3, reps: [35, 35, 35], weight: 0 }
+        ]
+      },
+      {
+        id: "legs-a",
+        dayLabel: "Mercredi",
+        name: "Legs A",
+        type: "lower",
+        accent: "liseret-lava",
+        exercises: [
+          { name: "Soulevé de terre roumain (RDL)", sets: 4, reps: [10, 10, 10, 10], weight: 5.0 },
+          { name: "Fentes bulgares (pied sur banc)", sets: 3, reps: [10, 10, 10], weight: 0 },
+          { name: "Squat gobelet tempo lent", sets: 3, reps: [10, 10, 10], weight: 9.0 },
+          { name: "Hip Thrust dos au banc", sets: 3, reps: [12, 12, 12], weight: 9.0 },
+          { name: "Mollets debout 1 jambe", sets: 3, reps: [12, 12, 12], weight: 4.5 },
+          { name: "Relevés de jambes assis", sets: 3, reps: [12, 12, 12], weight: 0 }
+        ]
+      },
+      {
+        id: "push-b",
+        dayLabel: "Vendredi",
+        name: "Push B",
+        type: "upper",
+        accent: "liseret-gold",
+        exercises: [
+          { name: "Développé incliné à la barre", sets: 3, reps: [8, 8, 8], weight: 5.0 },
+          { name: "Développé couché haltères", sets: 3, reps: [8, 8, 8], weight: 5.0 },
+          { name: "Développé Arnold assis", sets: 3, reps: [10, 10, 10], weight: 2.5 },
+          { name: "Extension triceps nuque unilatérale", sets: 3, reps: [10, 10, 10], weight: 2.5 },
+          { name: "Pompes prise serrée (sur haltères)", sets: 3, reps: [8, 8, 8], weight: 0 }
+        ]
+      },
+      {
+        id: "pull-b",
+        dayLabel: "Samedi",
+        name: "Pull B",
+        type: "upper",
+        accent: "liseret-amethyst",
+        exercises: [
+          { name: "Rowing Seal à la barre sur banc incliné", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
+          { name: "Curl concentration unilatéral", sets: 3, reps: [10, 10, 10], weight: 4.0 },
+          { name: "Curl marteau croisé", sets: 3, reps: [8, 8, 8], weight: 5.0 },
+          { name: "Relevés de jambes assis", sets: 3, reps: [12, 12, 12], weight: 0 }
+        ]
+      }
+    ];
+
+    const BASE_HISTORY = [
+      {
+        date: "01-12-2026",
+        sessionName: "Séance 2",
+        totalVolume: 919,
+        totalReps: 155,
+        rows: [
+          { exercise: "Rowing haltère 1 bras en appui", weight: 4, reps: [10, 10, 10, 10], totalReps: 40, volume: 320, jointStatus: "🟢 RAS" },
+          { exercise: "Élévations buste en appui (Oiseau)", weight: 2, reps: [10, 10, 10], totalReps: 30, volume: 120, jointStatus: "🟡 Vigilance" },
+          { exercise: "Curl incliné sur banc", weight: 2.5, reps: [8, 10, 12], totalReps: 30, volume: 150, jointStatus: "🟢 RAS" },
+          { exercise: "Curl assis prise marteau", weight: 2.5, reps: [10, 12, 15], totalReps: 37, volume: 185, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing haltère 1 bras en appui", weight: 4, reps: [18], totalReps: 18, volume: 144, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "02-12-2026",
+        sessionName: "Séance 1",
+        totalVolume: 660,
+        totalReps: 135,
+        rows: [
+          { exercise: "Développé couché haltères", weight: 2.5, reps: [15, 15, 15], totalReps: 45, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Écartés inclinés haltères", weight: 2.5, reps: [10, 10, 10], totalReps: 30, volume: 150, jointStatus: "🔴 Douleur" },
+          { exercise: "Extensions triceps couché", weight: 2.5, reps: [10, 10, 10], totalReps: 30, volume: 150, jointStatus: "🟡 Vigilance" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [10, 10, 10], totalReps: 30, volume: 135, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "07-12-2026",
+        sessionName: "Séance Haut A",
+        totalVolume: 1014,
+        totalReps: 187,
+        rows: [
+          { exercise: "Rowing haltère 1 bras en appui", weight: 4.5, reps: [10, 10, 10, 10], totalReps: 40, volume: 360, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 2.5, reps: [10, 10, 10], totalReps: 30, volume: 150, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing coudes ouverts en appui", weight: 2, reps: [12, 12, 12], totalReps: 36, volume: 144, jointStatus: "🟢 RAS" },
+          { exercise: "Curl incliné sur banc", weight: 2.5, reps: [12, 12, 12], totalReps: 36, volume: 180, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque unilatérale", weight: 2, reps: [15, 15, 15], totalReps: 45, volume: 180, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "14-12-2026",
+        sessionName: "Séance Haut A",
+        totalVolume: 1979,
+        totalReps: 294,
+        rows: [
+          { exercise: "Curl concentration unilatéral", weight: 4, reps: [12, 12, 12, 12], totalReps: 48, volume: 384, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing haltère 1 bras en appui", weight: 5, reps: [15, 15, 15, 15], totalReps: 60, volume: 600, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 2.5, reps: [15, 15, 15], totalReps: 45, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing 1 bras coude ouvert en appui", weight: 2.5, reps: [15, 15, 15], totalReps: 45, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Curl assis prise marteau", weight: 2.5, reps: [15, 15, 15], totalReps: 45, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque unilatérale", weight: 2.5, reps: [17, 17, 17], totalReps: 51, volume: 320, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "15-12-2026",
+        sessionName: "Séance Haut B",
+        totalVolume: 1432,
+        totalReps: 221,
+        rows: [
+          { exercise: "Développé couché haltères", weight: 4.5, reps: [15, 15, 15], totalReps: 45, volume: 405, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing haltère 1 bras en appui", weight: 5, reps: [12, 12, 12, 12], totalReps: 48, volume: 480, jointStatus: "🟢 RAS" },
+          { exercise: "Développé Arnold assis", weight: 2.5, reps: [10, 12, 15], totalReps: 37, volume: 185, jointStatus: "🟢 RAS" },
+          { exercise: "Pompes prise serrée (sur haltères)", weight: 0, reps: [4, 5, 6], totalReps: 15, volume: 0, jointStatus: "🟢 RAS" },
+          { exercise: "Curl assis prise marteau", weight: 2.5, reps: [12, 13, 15], totalReps: 40, volume: 200, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "17-12-2026",
+        sessionName: "Push A",
+        totalVolume: 1243,
+        totalReps: 223,
+        rows: [
+          { exercise: "Développé couché à la barre", weight: 5.0, reps: [8, 10, 14, 15], totalReps: 47, volume: 235, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 4.5, reps: [6, 8, 8, 10], totalReps: 32, volume: 288, jointStatus: "🟢 RAS" },
+          { exercise: "Élévations latérales haltères", weight: 2.0, reps: [12, 12, 12], totalReps: 36, volume: 144, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Crunch lesté sur banc plat", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Développé couché à la barre", weight: 7.0, reps: [12, 12, 12], totalReps: 36, volume: 252, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "18-12-2026",
+        sessionName: "Pull B",
+        totalVolume: 1602,
+        totalReps: 212,
+        rows: [
+          { exercise: "Rowing Seal à la barre sur banc incliné", weight: 5.0, reps: [11, 10, 10, 10], totalReps: 41, volume: 205, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing Seal à la barre sur banc incliné", weight: 9.0, reps: [10, 15], totalReps: 25, volume: 225, jointStatus: "🟢 RAS" },
+          { exercise: "Rowing haltère 1 bras en appui", weight: 7.0, reps: [10, 10, 10, 10], totalReps: 40, volume: 560, jointStatus: "🟢 RAS" },
+          { exercise: "Curl concentration unilatéral", weight: 4.0, reps: [10, 10, 12, 12], totalReps: 44, volume: 352, jointStatus: "🟢 RAS" },
+          { exercise: "Curl marteau croisé", weight: 5.0, reps: [8, 8, 10], totalReps: 26, volume: 260, jointStatus: "🟢 RAS" },
+          { exercise: "Relevés de jambes assis", weight: 0.0, reps: [12, 12, 12], totalReps: 36, volume: 0, jointStatus: "🟢 RAS" }
+        ]
+      },
+      {
+        date: "21-12-2026",
+        sessionName: "Push A",
+        totalVolume: 1556,
+        totalReps: 234,
+        rows: [
+          { exercise: "Développé couché à la barre", weight: 9.0, reps: [8, 10, 14, 15], totalReps: 47, volume: 423, jointStatus: "🟢 RAS" },
+          { exercise: "Développé incliné haltères", weight: 4.5, reps: [8, 11, 11, 11], totalReps: 41, volume: 369, jointStatus: "🟢 RAS" },
+          { exercise: "Élévations latérales haltères", weight: 2.0, reps: [13, 13, 13], totalReps: 39, volume: 156, jointStatus: "🟢 RAS" },
+          { exercise: "Extension triceps nuque (2 mains)", weight: 4.5, reps: [12, 12, 11], totalReps: 35, volume: 158, jointStatus: "🟢 RAS" },
+          { exercise: "Crunch lesté sur banc plat", weight: 4.5, reps: [12, 12, 12], totalReps: 36, volume: 162, jointStatus: "🟢 RAS" },
+          { exercise: "Curl assis prise marteau", weight: 4.0, reps: [12, 12, 12], totalReps: 36, volume: 288, jointStatus: "🟢 RAS" }
+        ]
+      }
+    ];
+
+    const BASE_TARGETS = {
+      "Développé couché à la barre": { weight: 9.0, reps: [8, 10, 14, 15], note: "🏆 Record 423 kg à 9 kg (max kit) — viser tempo 3 s descente" },
+      "Développé incliné haltères": { weight: 4.5, reps: [9, 11, 11, 11], note: "📈 Record 369 kg à 4,5 kg (+81 kg vs 17/12)" },
+      "Élévations latérales haltères": { weight: 2.0, reps: [14, 13, 13], note: "📈 Record 156 kg (3×13 @ 2 kg)" },
+      "Extension triceps nuque (2 mains)": { weight: 4.5, reps: [12, 12, 12], note: "📈 Valider 3×12 à 4,5 kg" },
+      "Crunch lesté sur banc plat": { weight: 4.5, reps: [13, 12, 12], note: "📈 Évolution : 13-12-12 à 4,5 kg" },
+      "Curl assis prise marteau": { weight: 4.0, reps: [13, 12, 12], note: "🏆 Record 288 kg à 4 kg (unilatéral ×2)" },
+      "Rowing haltère 1 bras en appui": { weight: 7.0, reps: [11, 10, 10, 10], note: "🏆 Record charge 7,0 kg (4×10 = 560 kg)" },
+      "Rowing Seal à la barre sur banc incliné": { weight: 7.0, reps: [10, 10, 10], note: "🚀 Passer sur 3–4×10–12 à 7 kg (S5-S6 déjà à 9 kg)" },
+      "Curl concentration unilatéral": { weight: 4.0, reps: [11, 10, 12, 12], note: "📈 Consolider 4×12 à 4 kg" },
+      "Curl marteau croisé": { weight: 5.0, reps: [9, 8, 10], note: "📈 Évolution : 9-8-10 à 5 kg" }
+    };
+
+    const MC_BLOCKS_64 = [
+      { id: 1, name: "Bûche de Chêne", rarity: "Commun", type: "log", c1: "#6B4423", c2: "#4E3018", c3: "#C29D62" },
+      { id: 2, name: "Pierre Taillée", rarity: "Commun", type: "bricks", c1: "#7D7D7D", c2: "#5C5C5C", c3: "#9E9E9E" },
+      { id: 3, name: "Minerai de Fer", rarity: "Commun", type: "ore", c1: "#7A7A7A", c2: "#D8AF93", c3: "#9C755B" },
+      { id: 4, name: "Lingot d'Or", rarity: "Rare", type: "gem", c1: "#FACC15", c2: "#CA8A04", c3: "#FEF08A" },
+      { id: 5, name: "Minerai de Diamant", rarity: "Épique", type: "ore", c1: "#7A7A7A", c2: "#38BDF8", c3: "#BAE6FD" },
+      { id: 6, name: "Bloc d'Émeraude", rarity: "Épique", type: "gem", c1: "#17DD62", c2: "#15803D", c3: "#86EFAC" },
+      { id: 7, name: "Obsidienne", rarity: "Rare", type: "ore", c1: "#1E1B4B", c2: "#581C87", c3: "#090717" },
+      { id: 8, name: "Pierre du Nether", rarity: "Commun", type: "ore", c1: "#7F1D1D", c2: "#450A0A", c3: "#B91C1C" },
+      { id: 9, name: "Briques Taillées", rarity: "Commun", type: "bricks", c1: "#991B1B", c2: "#D1D5DB", c3: "#7F1D1D" },
+      { id: 10, name: "Bloc de Redstone", rarity: "Rare", type: "gem", c1: "#EF4444", c2: "#991B1B", c3: "#FCA5A5" },
+      { id: 11, name: "Bloc de Lapis-Lazuli", rarity: "Rare", type: "gem", c1: "#1D4ED8", c2: "#1E3A8A", c3: "#60A5FA" },
+      { id: 12, name: "Glace Compactée", rarity: "Commun", type: "gem", c1: "#7DD3FC", c2: "#0284C7", c3: "#E0F2FE" },
+      { id: 13, name: "Citrouille-Lanterne", rarity: "Commun", type: "face", c1: "#EA580C", c2: "#FACC15", c3: "#9A3412" },
+      { id: 14, name: "Bibliothèque", rarity: "Rare", type: "books", c1: "#92400E", c2: "#DC2626", c3: "#2563EB" },
+      { id: 15, name: "Enclume", rarity: "Rare", type: "gem", c1: "#374151", c2: "#1F2937", c3: "#6B7280" },
+      { id: 16, name: "Alambic", rarity: "Rare", type: "gem", c1: "#FACC15", c2: "#EC4899", c3: "#4B5563" },
+      { id: 17, name: "Table d'Enchantement", rarity: "Épique", type: "enchant", c1: "#1E1B4B", c2: "#DC2626", c3: "#38BDF8" },
+      { id: 18, name: "Magnétite", rarity: "Épique", type: "target", c1: "#6B7280", c2: "#374151", c3: "#D1D5DB" },
+      { id: 19, name: "Bloc de Cuivre", rarity: "Commun", type: "bricks", c1: "#C2410C", c2: "#7C2D12", c3: "#FB923C" },
+      { id: 20, name: "Bloc d'Améthyste", rarity: "Rare", type: "ore", c1: "#6B21A8", c2: "#C084FC", c3: "#F3E8FF" },
+      { id: 21, name: "Bloc de Miel", rarity: "Rare", type: "gem", c1: "#F59E0B", c2: "#B45309", c3: "#FDE68A" },
+      { id: 22, name: "Bloc de Slime", rarity: "Rare", type: "gem", c1: "#4ADE80", c2: "#16A34A", c3: "#BBF7D0" },
+      { id: 23, name: "Bloc de Magma", rarity: "Commun", type: "ore", c1: "#450A0A", c2: "#F97316", c3: "#FACC15" },
+      { id: 24, name: "Lanterne des Âmes", rarity: "Rare", type: "enchant", c1: "#1F2937", c2: "#38BDF8", c3: "#E0F2FE" },
+      { id: 25, name: "Conduit Marin", rarity: "Épique", type: "target", c1: "#0E7490", c2: "#FDBA74", c3: "#67E8F9" },
+      { id: 26, name: "Bloc de Corail", rarity: "Commun", type: "ore", c1: "#EC4899", c2: "#F472B6", c3: "#9D174D" },
+      { id: 27, name: "Champignon Carmin", rarity: "Commun", type: "face", c1: "#991B1B", c2: "#FDBA74", c3: "#7F1D1D" },
+      { id: 28, name: "Bloc de Mousse", rarity: "Commun", type: "ore", c1: "#4D7C0F", c2: "#65A30D", c3: "#365314" },
+      { id: 29, name: "Bloc de Bambou", rarity: "Commun", type: "log", c1: "#65A30D", c2: "#4D7C0F", c3: "#BEF264" },
+      { id: 30, name: "Grès Sculpté", rarity: "Commun", type: "bricks", c1: "#D97706", c2: "#B45309", c3: "#FCD34D" },
+      { id: 31, name: "Bloc de Quartz", rarity: "Commun", type: "gem", c1: "#F3F4F6", c2: "#D1D5DB", c3: "#FFFFFF" },
+      { id: 32, name: "Prismarine", rarity: "Rare", type: "bricks", c1: "#0D9488", c2: "#115E59", c3: "#5EEAD4" },
+      { id: 33, name: "Lanterne Aquatique", rarity: "Rare", type: "enchant", c1: "#0F766E", c2: "#CCFBF1", c3: "#FFFFFF" },
+      { id: 34, name: "Briques du Nether", rarity: "Commun", type: "bricks", c1: "#450A0A", c2: "#290505", c3: "#7F1D1D" },
+      { id: 35, name: "Sable des Âmes", rarity: "Commun", type: "face", c1: "#57534E", c2: "#292524", c3: "#78716C" },
+      { id: 36, name: "Bloc d'Os", rarity: "Commun", type: "log", c1: "#E5E7EB", c2: "#9CA3AF", c3: "#F9FAFB" },
+      { id: 37, name: "Débris Antiques", rarity: "Légendaire", type: "target", c1: "#44403C", c2: "#78350F", c3: "#A8A29E" },
+      { id: 38, name: "Bloc de Netherite", rarity: "Légendaire", type: "gem", c1: "#3F3F46", c2: "#18181B", c3: "#71717A" },
+      { id: 39, name: "Cadre de Portail End", rarity: "Épique", type: "enchant", c1: "#065F46", c2: "#10B981", c3: "#022C22" },
+      { id: 40, name: "Pierre de l'End", rarity: "Commun", type: "ore", c1: "#FEF08A", c2: "#D97706", c3: "#FEF9C3" },
+      { id: 41, name: "Bloc de Purpur", rarity: "Rare", type: "bricks", c1: "#A855F7", c2: "#7E22CE", c3: "#D8B4FE" },
+      { id: 42, name: "Boîte de Shulker", rarity: "Épique", type: "gem", c1: "#9333EA", c2: "#581C87", c3: "#C084FC" },
+      { id: 43, name: "Balise (Beacon)", rarity: "Légendaire", type: "enchant", c1: "#38BDF8", c2: "#FFFFFF", c3: "#1E1B4B" },
+      { id: 44, name: "Œuf de Dragon", rarity: "Légendaire", type: "target", c1: "#18181B", c2: "#A855F7", c3: "#581C87" },
+      { id: 45, name: "Totem d'Immortalité", rarity: "Légendaire", type: "gem", c1: "#FACC15", c2: "#17DD62", c3: "#B45309" },
+      { id: 46, name: "Pomme Dorée Enchantée", rarity: "Légendaire", type: "gem", c1: "#FACC15", c2: "#EF4444", c3: "#FEF08A" },
+      { id: 47, name: "Trident Prismarin", rarity: "Épique", type: "enchant", c1: "#2DD4BF", c2: "#0F766E", c3: "#99F6E4" },
+      { id: 48, name: "Élytres", rarity: "Légendaire", type: "gem", c1: "#94A3B8", c2: "#475569", c3: "#CBD5E1" },
+      { id: 49, name: "Cloche de Village", rarity: "Rare", type: "gem", c1: "#78350F", c2: "#FACC15", c3: "#FEF08A" },
+      { id: 50, name: "Cible Redstone", rarity: "Commun", type: "target", c1: "#F3F4F6", c2: "#DC2626", c3: "#9CA3AF" },
+      { id: 51, name: "Bloc Musical", rarity: "Commun", type: "books", c1: "#78350F", c2: "#451A03", c3: "#B45309" },
+      { id: 52, name: "Jukebox", rarity: "Rare", type: "books", c1: "#78350F", c2: "#38BDF8", c3: "#451A03" },
+      { id: 53, name: "Paratonnerre", rarity: "Commun", type: "bricks", c1: "#EA580C", c2: "#9A3412", c3: "#FDBA74" },
+      { id: 54, name: "Longue-Vue", rarity: "Rare", type: "gem", c1: "#FACC15", c2: "#38BDF8", c3: "#78350F" },
+      { id: 55, name: "Vase Décoré", rarity: "Rare", type: "bricks", c1: "#9A3412", c2: "#431407", c3: "#C2410C" },
+      { id: 56, name: "Capteur Sculk", rarity: "Épique", type: "enchant", c1: "#0F172A", c2: "#06B6D4", c3: "#22D3EE" },
+      { id: 57, name: "Catalyseur Sculk", rarity: "Épique", type: "ore", c1: "#0F172A", c2: "#22D3EE", c3: "#E2E8F0" },
+      { id: 58, name: "Grelampe Nacrée", rarity: "Rare", type: "gem", c1: "#F5D0FE", c2: "#D946EF", c3: "#FDF4FF" },
+      { id: 59, name: "Forgeron d'Armures", rarity: "Rare", type: "bricks", c1: "#4B5563", c2: "#1F2937", c3: "#9CA3AF" },
+      { id: 60, name: "Boussole de Récupération", rarity: "Épique", type: "target", c1: "#1E293B", c2: "#22D3EE", c3: "#64748B" },
+      { id: 61, name: "Couronne du Forgeron", rarity: "Légendaire", type: "gem", c1: "#FACC15", c2: "#38BDF8", c3: "#EF4444" },
+      { id: 62, name: "Tête d'Ender Dragon", rarity: "Légendaire", type: "face", c1: "#18181B", c2: "#D946EF", c3: "#3F3F46" },
+      { id: 63, name: "Étoile du Nether", rarity: "Légendaire", type: "enchant", c1: "#FEF08A", c2: "#FFFFFF", c3: "#38BDF8" },
+      { id: 64, name: "Stack Complet 64/64", rarity: "Mythique", type: "enchant", c1: "#FACC15", c2: "#17DD62", c3: "#38BDF8" }
+    ];
+
+    function formatDateFR(dateInput) {
+      if (!dateInput) {
+        const now = new Date();
+        return `${String(now.getDate()).padStart(2, "0")}-${String(now.getMonth() + 1).padStart(2, "0")}-${now.getFullYear()}`;
+      }
+      const s = String(dateInput).trim().slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        const [y, m, d] = s.split("-");
+        return `${d}-${m}-${y}`;
+      }
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+        return s.replace(/\//g, "-");
+      }
+      return s;
+    }
+
+    function parseDateFR(str) {
+      if (!str) return null;
+      const s = String(str).trim().slice(0, 10);
+      if (/^\d{2}-\d{2}-\d{4}$/.test(s)) {
+        const [d, m, y] = s.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+        const [y, m, d] = s.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      return null;
+    }
+
+    let memoryFallbackStorage = {};
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return memoryFallbackStorage[key] || null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) { memoryFallbackStorage[key] = val; }
+    }
+
+    async function saveStateMirrorIDB(serialized) {
+      try {
+        const req = indexedDB.open(APP_IDB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(APP_STATE_STORE)) db.createObjectStore(APP_STATE_STORE);
+        };
+        req.onsuccess = e => {
+          const db = e.target.result;
+          const tx = db.transaction(APP_STATE_STORE, "readwrite");
+          tx.objectStore(APP_STATE_STORE).put(serialized, STORAGE_KEY);
+        };
+      } catch (e) {}
+    }
+
+    async function loadStateMirrorIDB() {
+      return new Promise(resolve => {
+        try {
+          const req = indexedDB.open(APP_IDB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(APP_STATE_STORE)) db.createObjectStore(APP_STATE_STORE);
+          };
+          req.onsuccess = e => {
+            const db = e.target.result;
+            const tx = db.transaction(APP_STATE_STORE, "readonly");
+            const getReq = tx.objectStore(APP_STATE_STORE).get(STORAGE_KEY);
+            getReq.onsuccess = () => resolve(getReq.result || null);
+            getReq.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    function initAppState() {
+      const defaults = {
+        programName: "PPL 3 mois",
+        sheetUrl: DEFAULT_SHEET_URL,
+        autoRest: true,
+        customLogoDataUrl: "",
+        selectedMusclePill: "ALL",
+        chestFilter: "all",
+        selectedKitW: 4.5,
+        selectedBenchDeg: 35,
+        gifUrls: {},
+        routines: DEFAULT_ROUTINES,
+        history: BASE_HISTORY,
+        deletedHistoryKeys: [],
+        targets: BASE_TARGETS,
+        unlockedBlocks: [
+          { blockId: 1, date: "01-12-2026", sessionName: "Séance 2 (919 kg)" },
+          { blockId: 2, date: "02-12-2026", sessionName: "Séance 1 (660 kg)" },
+          { blockId: 3, date: "07-12-2026", sessionName: "Séance Haut A (1 014 kg)" },
+          { blockId: 4, date: "14-12-2026", sessionName: "Séance Haut A (1 979 kg)" },
+          { blockId: 5, date: "15-12-2026", sessionName: "Séance Haut B (1 432 kg)" },
+          { blockId: 6, date: "17-12-2026", sessionName: "Push A (1 243 kg)" },
+          { blockId: 7, date: "18-12-2026", sessionName: "Pull B (1 602 kg)" },
+          { blockId: 8, date: "21-12-2026", sessionName: "Push A (1 556 kg)" }
+        ],
+        pendingSync: []
+      };
+
+      try {
+        const raw = safeGetStorage(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const deletedSet = new Set(Array.isArray(parsed.deletedHistoryKeys) ? parsed.deletedHistoryKeys : []);
+        const mergedHistory = defaults.history.filter(
+          h => !deletedSet.has(`${formatDateFR(h.date)}_${h.sessionName}`)
+        );
+        if (Array.isArray(parsed.history)) {
+          parsed.history.forEach(s => {
+            const normDate = formatDateFR(s.date);
+            const key = `${normDate}_${s.sessionName}`;
+            if (deletedSet.has(key)) return;
+            if (!mergedHistory.some(h => formatDateFR(h.date) === normDate && h.sessionName === s.sessionName)) {
+              mergedHistory.push({ ...s, date: normDate });
+            }
+          });
+        }
+        return {
+          ...defaults,
+          ...parsed,
+          programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
+          sheetUrl: (typeof parsed.sheetUrl === "string" && parsed.sheetUrl.trim()) ? parsed.sheetUrl.trim() : DEFAULT_SHEET_URL,
+          routines: Array.isArray(parsed.routines) ? parsed.routines : defaults.routines,
+          deletedHistoryKeys: [...deletedSet],
+          history: mergedHistory.map(h => ({ ...h, date: formatDateFR(h.date) })),
+          targets: { ...defaults.targets, ...(parsed.targets || {}) },
+          unlockedBlocks: (parsed.unlockedBlocks && parsed.unlockedBlocks.length >= defaults.unlockedBlocks.length)
+            ? parsed.unlockedBlocks.map(u => ({ ...u, date: formatDateFR(u.date) }))
+            : defaults.unlockedBlocks
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    let state = initAppState();
+    function persistState() {
+      const serialized = JSON.stringify(state);
+      safeSetStorage(STORAGE_KEY, serialized);
+      saveStateMirrorIDB(serialized);
+      refreshHeaderHud();
+    }
+
+    const GIF_DB_NAME = "LyftaPersonalGifsDB";
+    const GIF_STORE = "gifs";
+    let gifBlobCache = {};
+
+    function openGifDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(GIF_DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(GIF_STORE)) db.createObjectStore(GIF_STORE);
+          };
+          req.onsuccess = e => resolve(e.target.result);
+          req.onerror = e => reject(e.target.error);
+        } catch (err) { reject(err); }
+      });
+    }
+
+    async function saveGifBlobToDB(exoId, fileBlob) {
+      try {
+        const db = await openGifDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(GIF_STORE, "readwrite");
+          tx.objectStore(GIF_STORE).put(fileBlob, exoId);
+          tx.oncomplete = () => {
+            gifBlobCache[exoId] = URL.createObjectURL(fileBlob);
+            updateGifDbStats();
+            resolve(true);
+          };
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) { return false; }
+    }
+
+    async function loadAllGifBlobsFromDB() {
+      try {
+        const db = await openGifDB();
+        const tx = db.transaction(GIF_STORE, "readonly");
+        const store = tx.objectStore(GIF_STORE);
+        const keysReq = store.getAllKeys();
+        keysReq.onsuccess = () => {
+          const keys = keysReq.result || [];
+          keys.forEach(k => {
+            const getReq = store.get(k);
+            getReq.onsuccess = () => {
+              if (getReq.result) gifBlobCache[k] = URL.createObjectURL(getReq.result);
+            };
+          });
+          setTimeout(updateGifDbStats, 150);
+        };
+      } catch (e) {}
+    }
+
+    function updateGifDbStats() {
+      const el = document.getElementById("gifDbStats");
+      if (el) {
+        el.textContent = hasanDatasetReady
+          ? `Catalogue GIF en ligne actif : ${hasanDatasetList.length} animations (hasaneyldrm)`
+          : `Catalogue GIF en ligne : chargement...`;
+      }
+    }
+
+    function renderGolemFrontAndBackSVG(primaryList = [], synergistList = [], size = "mini", clickCallbackName = "") {
+      const pri = new Set(primaryList || []);
+      const syn = new Set(synergistList || []);
+
+      function zColor(zone, base) {
+        if (pri.has(zone)) return "#EF4444";
+        if (syn.has(zone)) return "#F97316";
+        return base;
+      }
+
+      const w = size === "mini" ? 42 : size === "heat" ? 96 : 115;
+      const h = size === "mini" ? 52 : size === "heat" ? 120 : 144;
+      const clickAttr = z => (clickCallbackName ? `class="golem-zone" onclick="${clickCallbackName}('${z}')"` : "");
+
+      const frontSvg = `
+        <svg viewBox="0 0 100 124" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="9" text-anchor="middle" fill="#9CA3AF" font-size="8" font-weight="bold" font-family="sans-serif">FACE</text>
+          <rect x="38" y="12" width="24" height="22" fill="#CBD5E1" stroke="#0B0C0F" stroke-width="1.5"/>
+          <rect x="38" y="12" width="9" height="6" fill="#4D7C0F" opacity="0.8"/>
+          <rect x="42" y="21" width="4" height="3" fill="#EF4444"/>
+          <rect x="54" y="21" width="4" height="3" fill="#EF4444"/>
+          <rect x="47" y="22" width="6" height="10" fill="#94A3B8" stroke="#0B0C0F" stroke-width="1"/>
+          <g ${clickAttr("shoulders_front")}>
+            <rect x="10" y="35" width="16" height="17" fill="${zColor("shoulders_front", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="74" y="35" width="16" height="17" fill="${zColor("shoulders_front", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("pecs")}>
+            <rect x="28" y="35" width="21" height="21" fill="${zColor("pecs", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="51" y="35" width="21" height="21" fill="${zColor("pecs", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("abs")}>
+            <rect x="33" y="58" width="34" height="19" fill="${zColor("abs", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <line x1="50" y1="58" x2="50" y2="77" stroke="#0B0C0F" stroke-width="1.2"/>
+          </g>
+          <g ${clickAttr("biceps")}>
+            <rect x="8" y="53" width="14" height="19" fill="${zColor("biceps", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="78" y="53" width="14" height="19" fill="${zColor("biceps", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("forearms")}>
+            <rect x="7" y="73" width="15" height="20" fill="${zColor("forearms", "#475569")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="78" y="73" width="15" height="20" fill="${zColor("forearms", "#475569")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("quads")}>
+            <rect x="31" y="79" width="17" height="42" fill="${zColor("quads", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="52" y="79" width="17" height="42" fill="${zColor("quads", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <line x1="31" y1="101" x2="48" y2="101" stroke="#0B0C0F" stroke-width="1.2"/>
+            <line x1="52" y1="101" x2="69" y2="101" stroke="#0B0C0F" stroke-width="1.2"/>
+          </g>
+        </svg>
+      `;
+
+      const backSvg = `
+        <svg viewBox="0 0 100 124" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+          <text x="50" y="9" text-anchor="middle" fill="#9CA3AF" font-size="8" font-weight="bold" font-family="sans-serif">DOS</text>
+          <rect x="38" y="12" width="24" height="22" fill="#94A3B8" stroke="#0B0C0F" stroke-width="1.5"/>
+          <rect x="46" y="14" width="13" height="8" fill="#4D7C0F" opacity="0.8"/>
+          <g ${clickAttr("shoulders_rear")}>
+            <rect x="10" y="35" width="16" height="17" fill="${zColor("shoulders_rear", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="74" y="35" width="16" height="17" fill="${zColor("shoulders_rear", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("lats")}>
+            <polygon points="28,35 72,35 67,73 33,73" fill="${zColor("lats", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <line x1="50" y1="35" x2="50" y2="73" stroke="#0B0C0F" stroke-width="1.2"/>
+          </g>
+          <g ${clickAttr("triceps")}>
+            <rect x="8" y="53" width="14" height="21" fill="${zColor("triceps", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="78" y="53" width="14" height="21" fill="${zColor("triceps", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <rect x="7" y="75" width="15" height="18" fill="#475569" stroke="#0B0C0F" stroke-width="1.5"/>
+          <rect x="78" y="75" width="15" height="18" fill="#475569" stroke="#0B0C0F" stroke-width="1.5"/>
+          <g ${clickAttr("glutes")}>
+            <rect x="31" y="75" width="17" height="14" fill="${zColor("glutes", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="52" y="75" width="17" height="14" fill="${zColor("glutes", "#94A3B8")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("hamstrings")}>
+            <rect x="31" y="90" width="17" height="16" fill="${zColor("hamstrings", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="52" y="90" width="17" height="16" fill="${zColor("hamstrings", "#64748B")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+          <g ${clickAttr("calves")}>
+            <rect x="31" y="107" width="17" height="14" fill="${zColor("calves", "#475569")}" stroke="#0B0C0F" stroke-width="1.5"/>
+            <rect x="52" y="107" width="17" height="14" fill="${zColor("calves", "#475569")}" stroke="#0B0C0F" stroke-width="1.5"/>
+          </g>
+        </svg>
+      `;
+
+      if (size === "mini") return `<div class="golem-duo-mini">${frontSvg}${backSvg}</div>`;
+      return `<div class="golem-duo-large">${frontSvg}${backSvg}</div>`;
+    }
+
+    const ZONE_LABELS = {
+      pecs: "Pectoraux (Grand pectoral)",
+      shoulders_front: "Épaules (Deltoïde antérieur & latéral)",
+      shoulders_rear: "Arrière d'épaule (Deltoïde postérieur)",
+      lats: "Dos (Grand dorsal, grand rond, trapèzes)",
+      biceps: "Biceps & Brachial antérieur",
+      forearms: "Avant-bras (Brachio-radial & fléchisseurs)",
+      triceps: "Triceps brachial (3 faisceaux)",
+      abs: "Sangle abdominale & Gainage",
+      quads: "Quadriceps",
+      glutes: "Fessiers (Grand & moyen fessier)",
+      hamstrings: "Ischio-jambiers",
+      calves: "Mollets (Gastrocnémiens & soléaire)"
+    };
+
+    function getCatalogByName(name) {
+      return CATALOG.find(e => e.name === name) || {
+        id: "custom-" + name,
+        name,
+        muscle: "Biceps",
+        equip: "Haltères",
+        primary: ["biceps"],
+        synergists: [],
+        mode: "Bilatéral (x2)",
+        coeff: 2,
+        min: 8,
+        max: 15,
+        defaultW: 2.5,
+        rest: 75,
+        bench: "Plat (0°)",
+        sensitive: false,
+        gifRef: `${name}.gif`,
+        gifFile: `gifs/${name}.gif`
+      };
+    }
+
+    function fmtMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function fmtHHMMSS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function triggerDoubleBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [0, 0.22].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "square";
+          osc.frequency.value = 680;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.14);
+        });
+      } catch (e) {}
+    }
+
+    function computeNextDoubleProgression(exName, weight, repsArr, jointStatus) {
+      const meta = getCatalogByName(exName);
+      const clean = repsArr.map(r => Number(r) || 0);
+      if (jointStatus && jointStatus !== "🟢 RAS") {
+        return { weight, reps: clean, note: "Maintien articulaire (" + jointStatus + ")" };
+      }
+
+      const reachedCeiling = clean.every(r => r >= meta.max);
+      if (reachedCeiling) {
+        if (meta.sensitive && Number(weight) === 2.5 && meta.max < 15) {
+          return {
+            weight: 2.5,
+            reps: clean.map(() => 15),
+            note: "🛡️ Protection +80 % : consolider 3×15 tempo lent avant 4,5 kg"
+          };
+        }
+        if (Number(weight) === 0) {
+          return {
+            weight: 0,
+            reps: clean.map(r => r + 1),
+            note: "📈 Progression PDC : +1 rep par série"
+          };
+        }
+        const idx = KIT_WEIGHTS.indexOf(Number(weight));
+        if (idx >= 0 && idx < KIT_WEIGHTS.length - 1) {
+          const nextW = KIT_WEIGHTS[idx + 1];
+          return {
+            weight: nextW,
+            reps: clean.map(() => meta.min),
+            note: `🚀 Montée de palier : ${nextW} kg (${meta.min} reps)`
+          };
+        }
+      }
+
+      const nextReps = [...clean];
+      const minVal = Math.min(...nextReps);
+      const minIdx = nextReps.indexOf(minVal);
+      if (minIdx !== -1) nextReps[minIdx] += 1;
+      return {
+        weight,
+        reps: nextReps,
+        note: `📈 Évolution auto : ${nextReps.join("-")} à ${weight === 0 ? "PDC" : weight + " kg"}`
+      };
+    }
+
+    function getLastExerciseRow(exName) {
+      for (let i = state.history.length - 1; i >= 0; i--) {
+        const found = state.history[i].rows.find(r => r.exercise === exName);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function refreshHeaderHud() {
+      const blocksCount = Array.isArray(state.unlockedBlocks) ? state.unlockedBlocks.length : 0;
+      const level = blocksCount;
+      const pct = Math.min(100, Math.round((blocksCount / 64) * 100));
+      document.getElementById("xpRankText").textContent = `⛏️ NIV. ${level} · ${level} BLOC${level > 1 ? "S" : ""}`;
+      document.getElementById("xpBlocksText").textContent = `📦 ${blocksCount} / 64 BLOCS ▸`;
+      document.getElementById("xpBarFill").style.width = `${Math.max(4, pct)}%`;
+
+      const pill = document.getElementById("syncStatusPill");
+      if (!state.sheetUrl) {
+        pill.textContent = "💾 Local";
+        pill.style.color = "var(--mc-diamond)";
+      } else if (state.pendingSync && state.pendingSync.length > 0) {
+        pill.textContent = `⏳ Sync (${state.pendingSync.length})`;
+        pill.style.color = "var(--mc-gold)";
+      } else {
+        pill.textContent = "☁️ Sheet Lié";
+        pill.style.color = "var(--mc-emerald)";
+      }
+
+      applyCustomLogoToUI();
+    }
+
+    function getDefaultMinecraftLogoDataUrl() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      const p = 32;
+
+      ctx.fillStyle = "#1B1D22";
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#2B2B2B";
+      ctx.fillRect(p, p, 14 * p, 14 * p);
+
+      ctx.fillStyle = "#17DD62";
+      ctx.fillRect(0, 0, 512, p / 2);
+      ctx.fillRect(0, 0, p / 2, 512);
+      ctx.fillStyle = "#0D0E11";
+      ctx.fillRect(0, 512 - p / 2, 512, p / 2);
+      ctx.fillRect(512 - p / 2, 0, p / 2, 512);
+
+      const pixels = [
+        [3, 2, "#38BDF8"], [4, 2, "#38BDF8"], [5, 2, "#17DD62"], [6, 2, "#17DD62"], [7, 2, "#38BDF8"], [8, 2, "#38BDF8"],
+        [2, 3, "#38BDF8"], [9, 3, "#17DD62"], [10, 3, "#38BDF8"],
+        [11, 4, "#38BDF8"], [12, 5, "#17DD62"], [12, 6, "#38BDF8"], [12, 7, "#38BDF8"], [11, 8, "#38BDF8"],
+        [4, 2, "#BAE6FD"], [6, 2, "#86EFAC"], [10, 3, "#BAE6FD"],
+        [8, 4, "#92400E"], [7, 5, "#78350F"], [6, 6, "#92400E"],
+        [5, 7, "#78350F"], [4, 8, "#92400E"], [3, 9, "#78350F"],
+        [2, 10, "#92400E"], [2, 11, "#78350F"]
+      ];
+      pixels.forEach(([gx, gy, color]) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(gx * p, gy * p, p, p);
+      });
+
+      ctx.fillStyle = "#121212";
+      ctx.fillRect(7 * p, 11 * p, 7 * p, 3 * p);
+      ctx.strokeStyle = "#FACC15";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(7 * p, 11 * p, 7 * p, 3 * p);
+      ctx.fillStyle = "#FACC15";
+      ctx.font = "900 68px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("MC", 10.5 * p, 12.6 * p);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function resizeLogoFileTo512Png(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#1B1D22";
+            ctx.fillRect(0, 0, 512, 512);
+            const scale = Math.max(512 / img.width, 512 / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, (512 - dw) / 2, (512 - dh) / 2, dw, dh);
+            resolve(canvas.toDataURL("image/png"));
+          };
+          img.onerror = () => reject(new Error("Image illisible"));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Lecture fichier impossible"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function applyCustomLogoToUI() {
+      const btn = document.getElementById("headerLogoBtn");
+      const prev = document.getElementById("logoSettingsPreview");
+      const activeLogo = state.customLogoDataUrl || "icon-512.png";
+      const fallbackSvg = `
+        <svg style="display:none;" width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect x="0" y="0" width="16" height="16" rx="2" fill="#14161D"/>
+          <rect x="2" y="2" width="4" height="2" fill="#38BDF8"/>
+          <rect x="6" y="2" width="4" height="2" fill="#17DD62"/>
+          <rect x="10" y="3" width="3" height="3" fill="#38BDF8"/>
+          <rect x="7" y="4" width="2" height="2" fill="#78350F"/>
+          <rect x="5" y="6" width="2" height="2" fill="#92400E"/>
+          <rect x="3" y="8" width="2" height="2" fill="#78350F"/>
+          <rect x="1" y="10" width="2" height="3" fill="#92400E"/>
+        </svg>
+      `;
+
+      if (btn) {
+        btn.innerHTML = `<img src="${activeLogo}" alt="MCMuscu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />${fallbackSvg}`;
+      }
+      if (prev) {
+        prev.innerHTML = `<img src="${activeLogo}" alt="Aperçu logo" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='${getDefaultMinecraftLogoDataUrl()}'" />`;
+      }
+
+      if (state.customLogoDataUrl) {
+        const appleLink = document.getElementById("appAppleIcon");
+        const favLink = document.getElementById("appFavIcon");
+        if (appleLink) appleLink.href = state.customLogoDataUrl;
+        if (favLink) favLink.href = state.customLogoDataUrl;
+      }
+    }
+
+    function downloadCustomIconPack() {
+      const pngDataUrl = state.customLogoDataUrl || getDefaultMinecraftLogoDataUrl();
+      const aIcon = document.createElement("a");
+      aIcon.href = pngDataUrl;
+      aIcon.download = "icon-512.png";
+      document.body.appendChild(aIcon);
+      aIcon.click();
+      document.body.removeChild(aIcon);
+
+      const manifestContent = JSON.stringify({
+        name: "MCMuscu",
+        short_name: "MCMuscu",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#121212",
+        theme_color: "#1B1D22",
+        icons: [
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      }, null, 2);
+
+      setTimeout(() => {
+        const blob = new Blob([manifestContent], { type: "application/manifest+json" });
+        const aMan = document.createElement("a");
+        aMan.href = URL.createObjectURL(blob);
+        aMan.download = "manifest.json";
+        document.body.appendChild(aMan);
+        aMan.click();
+        document.body.removeChild(aMan);
+      }, 350);
+
+      const fb = document.getElementById("logoStatusFeedback");
+      if (fb) {
+        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dossier Netlify à côté de index.html.";
+      }
+    }
+
+    function openCustomLogoModal() {
+      const previewSrc = state.customLogoDataUrl || getDefaultMinecraftLogoDataUrl();
+      document.getElementById("pickerModalTitle").textContent = "🎨 Logo & Icône Écran d'Accueil";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <div style="text-align:center; margin-bottom:10px;">
+          <img src="${previewSrc}" alt="Logo actuel" style="width:72px; height:72px; border-radius:12px; border:2px solid var(--mc-emerald); object-fit:cover;" />
+        </div>
+        <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
+          <strong>Étape 1 :</strong> Choisis ton image (Canva, PNG, JPG).<br/>
+          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur Netlify avec <code>index.html</code> pour que l'icône apparaisse sur ton Pixel 9.
+        </p>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="closePickerModal(); document.getElementById('customLogoInput').click();">
+          📁 1. Importer mon logo
+        </button>
+        <button class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:6px;" onclick="downloadCustomIconPack()">
+          ⬇️ 2. Télécharger icon-512.png + manifest.json
+        </button>
+        ${state.customLogoDataUrl ? `
+          <button class="mc-btn mc-btn-red mc-btn-block" type="button" style="margin-top:6px;" onclick="resetCustomLogo(); closePickerModal();">
+            ↺ Revenir au logo par défaut
+          </button>
+        ` : ""}
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function resetCustomLogo() {
+      state.customLogoDataUrl = "";
+      persistState();
+      applyCustomLogoToUI();
+      const fb = document.getElementById("logoStatusFeedback");
+      if (fb) fb.textContent = "↺ Logo par défaut rétabli.";
+    }
+
+    async function postPayloadNoCors(payload) {
+      if (!state.sheetUrl) return false;
+      try {
+        await fetch(state.sheetUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function flushPendingQueue() {
+      if (!state.sheetUrl || !state.pendingSync || !state.pendingSync.length) return;
+      const left = [];
+      for (const item of state.pendingSync) {
+        const sent = await postPayloadNoCors(item);
+        if (!sent) left.push(item);
+      }
+      state.pendingSync = left;
+      persistState();
+    }
+
+    function loadJsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = "lyftaJsonp_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => { cleanup(); reject(new Error("Délai dépassé")); }, 10000);
+        function cleanup() {
+          clearTimeout(timeout);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        window[cb] = data => { cleanup(); resolve(data); };
+        script.onerror = () => { cleanup(); reject(new Error("Erreur réseau JSONP")); };
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${cb}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function syncWithGoogleSheet() {
+      const fb = document.getElementById("sheetFeedbackText");
+      const topBtn = document.getElementById("syncSheetTopBtn");
+      if (!state.sheetUrl) {
+        switchTab("tab-gear");
+        if (fb) fb.textContent = "⚠️ Colle d'abord l'URL de ton Web App Google Apps Script (.../exec).";
+        return;
+      }
+      if (topBtn) topBtn.textContent = "⏳ Sync...";
+      try {
+        await flushPendingQueue();
+        const data = await loadJsonp(state.sheetUrl);
+        if (data && data.ok && Array.isArray(data.journal)) {
+          const map = {};
+          data.journal.forEach(r => {
+            const dt = formatDateFR(r[0]);
+            if (!dt) return;
+            const sName = r[1] || "Séance";
+            const k = `${dt}_${sName}`;
+            if (!map[k]) map[k] = { date: dt, sessionName: sName, totalVolume: 0, totalReps: 0, rows: [] };
+            const reps = [r[4], r[5], r[6], r[7]].filter(v => v !== "" && v != null).map(Number);
+            const totR = Number(r[8]) || reps.reduce((a, b) => a + b, 0);
+            const vol = Number(r[9]) || 0;
+            map[k].rows.push({
+              exercise: r[2] || "Exercice",
+              weight: Number(r[3]) || 0,
+              reps,
+              totalReps: totR,
+              volume: vol,
+              jointStatus: r[10] || "🟢 RAS"
+            });
+            map[k].totalReps += totR;
+            map[k].totalVolume += vol;
+          });
+
+          const deletedSet = new Set(state.deletedHistoryKeys || []);
+          const sheetList = Object.values(map).filter(
+            s => !deletedSet.has(`${formatDateFR(s.date)}_${s.sessionName}`)
+          );
+          const merged = [...sheetList];
+          state.history.forEach(loc => {
+            const key = `${formatDateFR(loc.date)}_${loc.sessionName}`;
+            if (deletedSet.has(key)) return;
+            if (!merged.some(s => formatDateFR(s.date) === formatDateFR(loc.date) && s.sessionName === loc.sessionName)) {
+              merged.push({ ...loc, date: formatDateFR(loc.date) });
+            }
+          });
+          merged.sort((a, b) => {
+            const da = parseDateFR(a.date);
+            const db = parseDateFR(b.date);
+            return (da && db) ? da - db : 0;
+          });
+          state.history = merged;
+
+          // Déblocage automatique des blocs manquants (1 bloc = 1 séance, 1 niveau = 1 bloc)
+          if (!Array.isArray(state.unlockedBlocks)) state.unlockedBlocks = [];
+          const ownedIds = new Set(state.unlockedBlocks.map(u => u.blockId));
+          const targetBlocks = Math.min(64, state.history.length);
+          let addedBlocks = 0;
+          while (state.unlockedBlocks.length < targetBlocks) {
+            const nextBlock = MC_BLOCKS_64.find(b => !ownedIds.has(b.id));
+            if (!nextBlock) break;
+            const sess = state.history[state.unlockedBlocks.length] || {};
+            ownedIds.add(nextBlock.id);
+            state.unlockedBlocks.push({
+              blockId: nextBlock.id,
+              date: formatDateFR(sess.date),
+              sessionName: `${sess.sessionName || "Séance"} (${Number(sess.totalVolume || 0).toLocaleString("fr-FR")} kg)`
+            });
+            addedBlocks++;
+          }
+
+          persistState();
+          renderAllViews();
+          if (topBtn) topBtn.textContent = `✅ Lié (${sheetList.length})`;
+          if (fb) fb.textContent = `✅ Synchro OK : ${sheetList.length} séance(s) · ${state.unlockedBlocks.length}/64 blocs${addedBlocks ? ` (+${addedBlocks} débloqué${addedBlocks > 1 ? "s" : ""})` : ""}.`;
+        } else {
+          if (topBtn) topBtn.textContent = "⚠️ Erreur Sheet";
+          if (fb) fb.textContent = "⚠️ Réponse invalide : vérifie que l'onglet « Journal des Séances » existe.";
+        }
+      } catch (err) {
+        if (topBtn) topBtn.textContent = "⚠️ Hors-ligne";
+        if (fb) fb.textContent = "⚠️ URL inaccessible : vérifie que le script Apps Script est déployé pour « Tout le monde ».";
+      }
+      setTimeout(() => { if (topBtn) topBtn.textContent = "🔄 Sync Sheet"; }, 3500);
+    }
+
+    async function saveAndTestSheetUrl() {
+      const val = document.getElementById("sheetUrlField").value.trim();
+      state.sheetUrl = val;
+      persistState();
+      if (val) await syncWithGoogleSheet();
+    }
+
+    function getRoutineMuscles(routine) {
+      const pri = new Set();
+      const syn = new Set();
+      (routine.exercises || []).forEach(ex => {
+        const meta = getCatalogByName(ex.name);
+        (meta.primary || []).forEach(p => pri.add(p));
+        (meta.synergists || []).forEach(s => { if (!pri.has(s)) syn.add(s); });
+      });
+      return { pri: [...pri], syn: [...syn] };
+    }
+
+    function getNextScheduledRoutine() {
+      if (!state.routines || !state.routines.length) return null;
+      const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
+      const dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+      const todayName = dayNames[new Date().getDay()];
+
+      // 1. Si une séance est prévue aujourd'hui et pas encore faite aujourd'hui -> on la propose
+      const todayRoutine = state.routines.find(r => String(r.dayLabel || "").toLowerCase() === todayName.toLowerCase());
+      const doneTodayNames = new Set(
+        (state.history || [])
+          .filter(h => formatDateFR(h.date) === todayFR)
+          .map(h => String(h.sessionName || "").toLowerCase())
+      );
+
+      if (todayRoutine && !doneTodayNames.has(todayRoutine.name.toLowerCase())) {
+        return todayRoutine;
+      }
+
+      // 2. Sinon, on prend la séance qui suit la dernière séance validée dans l'historique
+      if (state.history && state.history.length > 0) {
+        for (let i = state.history.length - 1; i >= 0; i--) {
+          const lastName = String(state.history[i].sessionName || "").toLowerCase();
+          const idx = state.routines.findIndex(r => lastName.includes(r.name.toLowerCase()));
+          if (idx !== -1) {
+            return state.routines[(idx + 1) % state.routines.length];
+          }
+        }
+      }
+
+      return state.routines[0];
+    }
+
+    function renderWorkoutLobby() {
+      const nextCard = document.getElementById("nextSessionCard");
+      const progStrip = document.getElementById("programHeaderStrip");
+      const progTitleEl = document.getElementById("programTitleLabel");
+      const progName = (state.programName || "PPL 3 mois").trim();
+
+      if (progTitleEl) progTitleEl.textContent = `📋 ${progName} ✏️`;
+
+      if (!state.routines || state.routines.length === 0) {
+        if (progStrip) progStrip.style.display = "none";
+        nextCard.innerHTML = `
+          <div style="text-align:center; padding:12px 6px;">
+            <div style="font-size:0.7rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">PROGRAMME ACTIF</div>
+            <div style="font-weight:900; font-size:1.08rem; color:#FFF; margin:3px 0 4px;">${progName}</div>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin:0 0 10px;">
+              Aucune séance dans ce programme pour le moment. Crée tes séances jour par jour ou génère-les avec le Conseiller.
+            </p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+              <button class="mc-btn mc-btn-emerald" type="button" onclick="openCreateRoutineModal()">+ Créer une séance</button>
+              <button class="mc-btn mc-btn-gold" type="button" onclick="openCoachProgramModal()">🧠 Conseiller IA</button>
+            </div>
+            <button class="mc-btn mc-btn-sm" type="button" style="width:100%;" onclick="openRenameProgramModal()">✏️ Renommer mon programme</button>
+          </div>
+        `;
+        document.getElementById("routinesContainer").innerHTML = "";
+        return;
+      }
+
+      if (progStrip) progStrip.style.display = "flex";
+      const nextR = getNextScheduledRoutine();
+      const nextMuscles = getRoutineMuscles(nextR);
+
+      nextCard.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <span style="font-size:0.68rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">⏭️ Prochaine Séance (${nextR.dayLabel})</span>
+            <div style="font-weight:900; font-size:1.05rem; margin:2px 0;">${nextR.name}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${nextR.exercises.length} exercices · Échauffement 06:00</div>
+          </div>
+          ${renderGolemFrontAndBackSVG(nextMuscles.pri, nextMuscles.syn, "mini")}
+        </div>
+        <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:6px; margin-top:9px;">
+          <button class="mc-btn mc-btn-emerald" type="button" style="padding:11px;" onclick="launchWorkout('${nextR.id}', false)">▶ LANCER ${nextR.name.toUpperCase()}</button>
+          <button class="mc-btn mc-btn-gold" type="button" style="padding:11px; font-size:0.74rem;" onclick="launchWorkout('${nextR.id}', true)">⚡ EXPRESS (2 sér.)</button>
+        </div>
+      `;
+
+      document.getElementById("routinesContainer").innerHTML = state.routines.map(r => {
+        const m = getRoutineMuscles(r);
+        const exoRows = r.exercises.map((ex, idx) => {
+          const tgt = state.targets[ex.name];
+          const w = tgt ? tgt.weight : ex.weight;
+          const repsTxt = tgt ? tgt.reps.join("-") : ex.reps.join("-");
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px solid #22252D; font-size:0.75rem;">
+              <span>
+                ${ex.superset ? `<strong style="color:var(--mc-amethyst);">[${ex.superset}]</strong> ` : ""}
+                <strong>${ex.name}</strong> · <span style="color:var(--mc-gold);">${w === 0 ? "PDC" : w + " kg"}</span> (${repsTxt})
+              </span>
+              <button type="button" onclick="removeExoFromRoutine('${r.id}', ${idx})" style="background:none; border:none; color:#9CA3AF; font-weight:900; cursor:pointer;">✕</button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="mc-card ${r.accent || "liseret-emerald"}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div>
+                <span style="font-size:0.68rem; font-weight:900; color:var(--mc-gold); text-transform:uppercase;">${r.dayLabel}</span>
+                <div style="font-weight:900; font-size:0.96rem;">${r.name}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">${r.exercises.length} exercices</div>
+              </div>
+              ${renderGolemFrontAndBackSVG(m.pri, m.syn, "mini")}
+            </div>
+
+            <details class="mc-subdrawer">
+              <summary><span>📋 Détails des ${r.exercises.length} exercices</span><span>▾</span></summary>
+              <div style="padding-top:4px;">
+                ${exoRows}
+                <button class="mc-btn mc-btn-sm" type="button" style="margin-top:6px; width:100%;" onclick="openAddExoToRoutineModal('${r.id}')">+ Ajouter un exercice</button>
+              </div>
+            </details>
+
+            <div style="display:grid; grid-template-columns:1.4fr 1fr auto; gap:6px; margin-top:8px;">
+              <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" style="padding:8px;" onclick="launchWorkout('${r.id}', false)">▶ Lancer</button>
+              <button class="mc-btn mc-btn-sm mc-btn-gold" type="button" style="padding:8px;" onclick="launchWorkout('${r.id}', true)">⚡ Express 20m</button>
+              <button class="mc-btn mc-btn-sm mc-btn-red" type="button" style="padding:8px 10px;" onclick="askDeleteRoutine('${r.id}')" title="Supprimer cette séance">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function askDeleteRoutine(routineId) {
+      const r = state.routines.find(item => item.id === routineId);
+      if (!r) return;
+      document.getElementById("pickerModalTitle").textContent = "🗑️ Supprimer cette séance ?";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-main);">
+          Voulez-vous vraiment supprimer <strong>${r.name}</strong> (${r.dayLabel}) de vos routines ?
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button class="mc-btn" type="button" onclick="closePickerModal()">Annuler</button>
+          <button class="mc-btn mc-btn-red" type="button" onclick="confirmDeleteRoutine('${r.id}')">🗑️ Supprimer</button>
+        </div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmDeleteRoutine(routineId) {
+      state.routines = state.routines.filter(item => item.id !== routineId);
+      persistState();
+      closePickerModal();
+      renderWorkoutLobby();
+    }
+
+    function selectMusclePill(muscle) {
+      state.selectedMusclePill = muscle;
+      persistState();
+      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-muscle") === muscle));
+      renderCatalogPage();
+    }
+
+    function getFilteredCatalog() {
+      const mFilter = state.selectedMusclePill || "ALL";
+      const eFilter = document.getElementById("filterEquipSel")?.value || "ALL";
+      const rFilter = document.getElementById("filterRoutineSel")?.value || "ALL";
+      const searchQ = (document.getElementById("catalogSearchInput")?.value || "").trim().toLowerCase();
+      const allProgramNames = new Set();
+      state.routines.forEach(r => r.exercises.forEach(e => allProgramNames.add(e.name)));
+      return CATALOG.filter(ex => {
+        if (mFilter !== "ALL" && ex.muscle !== mFilter) return false;
+        if (eFilter !== "ALL" && ex.equip !== eFilter) return false;
+        if (searchQ && !ex.name.toLowerCase().includes(searchQ) && !ex.muscle.toLowerCase().includes(searchQ)) return false;
+        if (rFilter === "hors") return !allProgramNames.has(ex.name);
+        if (rFilter !== "ALL") {
+          const rObj = state.routines.find(r => r.id === rFilter);
+          return rObj ? rObj.exercises.some(e => e.name === ex.name) : true;
+        }
+        return true;
+      });
+    }
+
+    function selectCatalogTopMuscle(zoneKey) {
+      const zMap = { pecs: "Pectoraux", lats: "Dos", shoulders_front: "Épaules", shoulders_rear: "Épaules", biceps: "Biceps", forearms: "Biceps", triceps: "Triceps", quads: "Jambes", glutes: "Jambes", hamstrings: "Jambes", calves: "Jambes", abs: "Abdos" };
+      const targetM = zMap[zoneKey] || "ALL";
+      selectMusclePill(state.selectedMusclePill === targetM ? "ALL" : targetM);
+    }
+
+    function renderCatalogTopGolem(selectedMuscle) {
+      const mZones = { Pectoraux: ["pecs"], Dos: ["lats", "shoulders_rear"], Épaules: ["shoulders_front", "shoulders_rear"], Biceps: ["biceps", "forearms"], Triceps: ["triceps"], Jambes: ["quads", "glutes", "hamstrings", "calves"], Abdos: ["abs"] };
+      const el = document.getElementById("catalogTopGolem");
+      if (el) el.innerHTML = renderGolemFrontAndBackSVG(mZones[selectedMuscle] || [], [], "heat", "selectCatalogTopMuscle");
+      const badge = document.getElementById("golemFilterActiveBadge");
+      if (badge) badge.textContent = selectedMuscle === "ALL" ? "Tous les groupes affichés" : `🎯 Filtre actif : ${selectedMuscle}`;
+    }
+
+    function getEquipBadgeHtml(equip) {
+      const map = {
+        "Barre + Banc": { icon: "🏋️", bg: "#1E3A8A", color: "#93C5FD" },
+        "Barre": { icon: "🔩", bg: "#312E81", color: "#C4B5FD" },
+        "Haltères + Banc": { icon: "💪", bg: "#14532D", color: "#86EFAC" },
+        "Haltères": { icon: "🎯", bg: "#78350F", color: "#FDE047" },
+        "Poids du corps": { icon: "🤸", bg: "#374151", color: "#E5E7EB" }
+      };
+      const cfg = map[equip] || { icon: "🏋️", bg: "#1F2937", color: "#FFF" };
+      return `<span style="background:${cfg.bg}; color:${cfg.color}; font-size:0.65rem; font-weight:900; padding:2px 6px; border-radius:3px; display:inline-block;">${cfg.icon} ${equip}</span>`;
+    }
+
+    function renderCatalogPage() {
+      const mFilter = state.selectedMusclePill || "ALL";
+      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-muscle") === mFilter));
+      renderCatalogTopGolem(mFilter);
+      const items = getFilteredCatalog();
+      const titleEl = document.getElementById("catalogHeaderTitle");
+      if (titleEl) titleEl.textContent = `📖 Exercices (${items.length}/${CATALOG.length})`;
+      document.getElementById("catalogCardsContainer").innerHTML = items.map(ex => {
+        const tgt = state.targets[ex.name];
+        const hasGif = Boolean(gifBlobCache[ex.id] || state.gifUrls[ex.id] || findDatasetMatch(ex));
+        return `
+          <div class="mc-card liseret-amethyst" onclick="openExoDetailModal('${ex.id}', 'golem')" style="cursor:pointer; padding:9px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div style="min-width:0; flex:1;">
+                <div style="margin-bottom:4px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+                  ${getEquipBadgeHtml(ex.equip)}
+                  <span style="font-size:0.68rem; color:var(--mc-diamond); font-weight:800;">${ex.muscle}</span>
+                  ${hasGif ? `<span style="font-size:0.7rem;" title="Animation GIF liée">🎞️</span>` : ""}
+                </div>
+                <strong style="font-size:0.9rem; display:block;">${ex.name}</strong>
+                <div style="font-size:0.73rem; color:var(--text-muted); margin-top:3px;">${ex.min}–${ex.max} reps · <strong>${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</strong> · ${ex.bench}</div>
+                ${tgt ? `<div style="font-size:0.71rem; color:var(--mc-emerald); margin-top:2px;">${tgt.note}</div>` : ""}
+              </div>
+              ${renderGolemFrontAndBackSVG(ex.primary, ex.synergists, "mini")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let currentModalExoId = null;
+
+    function openExoDetailModal(exoId, initialSlide = "golem") {
+      const ex = CATALOG.find(e => e.id === exoId) || CATALOG[0];
+      currentModalExoId = ex.id;
+      document.getElementById("modalExoTitle").textContent = ex.name;
+      document.getElementById("modalExoSub").textContent = `${ex.muscle} · Banc : ${ex.bench} · Cible ${ex.min}–${ex.max} reps`;
+      document.getElementById("modalGolemCanvas").innerHTML =
+        renderGolemFrontAndBackSVG(ex.primary, ex.synergists, "large", "inspectGolemZone") +
+        `<div class="legend-row"><span><i class="dot-pri"></i>Primaire (Redstone)</span><span><i class="dot-syn"></i>Synergiste (Lave)</span></div>`;
+      const priNames = (ex.primary || []).map(z => ZONE_LABELS[z] || z).join(", ") || "—";
+      const synNames = (ex.synergists || []).map(z => ZONE_LABELS[z] || z).join(", ") || "Aucun";
+      document.getElementById("modalGolemMusclesInfo").innerHTML = `
+        <div><strong style="color:var(--mc-redstone);">🔴 Muscles primaires :</strong> ${priNames}</div>
+        <div style="margin-top:4px;"><strong style="color:var(--mc-lava);">🟠 Synergistes :</strong> ${synNames}</div>
+        <div id="golemClickFeedback" style="margin-top:5px; color:var(--mc-diamond); font-size:0.72rem;">Touchez une zone sur le Golem pour identifier le muscle.</div>
+      `;
+      renderModalGifPreview(ex);
+      switchModalSlide(initialSlide);
+      document.getElementById("exoDetailModal").classList.add("open");
+    }
+
+    function inspectGolemZone(zoneKey) {
+      const el = document.getElementById("golemClickFeedback");
+      if (el) el.innerHTML = `🎯 Zone sélectionnée : <strong>${ZONE_LABELS[zoneKey] || zoneKey}</strong>`;
+    }
+
+    function renderModalGifPreview(ex) {
+      const box = document.getElementById("modalGifPreviewArea");
+      const instBox = document.getElementById("modalFrInstructionsBox");
+
+      const match = findDatasetMatch(ex);
+      const datasetGifUrl = match && match.gif_url ? EX_DATASET_BASE + match.gif_url : "";
+      const datasetThumbUrl = match && match.image ? EX_DATASET_BASE + match.image : "";
+
+      if (datasetGifUrl) {
+        box.innerHTML = `
+          <img src="${datasetGifUrl}" alt="${ex.name}"
+            onerror="if(this.dataset.triedThumb!=='1' && '${datasetThumbUrl}'){this.dataset.triedThumb='1';this.src='${datasetThumbUrl}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
+          <div style="display:none; padding:12px;">
+            <div style="font-weight:900; font-size:0.9rem; color:#111827;">🎞️ ${ex.name}</div>
+            <div style="font-size:0.76rem; color:#4B5563; margin-top:4px;">Animation temporairement indisponible hors-ligne.</div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="padding:12px;">
+            <div style="font-weight:900; font-size:0.9rem; color:#111827;">🎞️ ${ex.name}</div>
+            <div style="font-size:0.76rem; color:#4B5563; margin-top:4px;">
+              ${hasanDatasetReady ? "Aperçu non trouvé dans le catalogue en ligne." : "Chargement des animations GIF en cours..."}
+            </div>
+          </div>
+        `;
+      }
+
+      if (instBox) {
+        const frSteps = match?.instruction_steps?.fr;
+        const frText = match?.instructions?.fr;
+        if (Array.isArray(frSteps) && frSteps.length) {
+          instBox.style.display = "block";
+          instBox.innerHTML = `<strong style="color:var(--mc-emerald);">📋 Exécution (FR) :</strong><ol style="margin:4px 0 0;padding-left:16px;">${frSteps.map(s => `<li>${s}</li>`).join("")}</ol>`;
+        } else if (frText) {
+          instBox.style.display = "block";
+          instBox.innerHTML = `<strong style="color:var(--mc-emerald);">📋 Exécution (FR) :</strong><div style="margin-top:3px;">${frText}</div>`;
+        } else {
+          instBox.style.display = "none";
+        }
+      }
+    }
+
+    function switchModalSlide(slide) {
+      const isGolem = slide === "golem";
+      document.getElementById("modalSlideGolem").style.display = isGolem ? "block" : "none";
+      document.getElementById("modalSlideGif").style.display = isGolem ? "none" : "block";
+      document.getElementById("slideBtnGolem").classList.toggle("mc-btn-diamond", isGolem);
+      document.getElementById("slideBtnGif").classList.toggle("mc-btn-diamond", !isGolem);
+    }
+
+    function closeExoDetailModal() { document.getElementById("exoDetailModal").classList.remove("open"); }
+    function copyGifRefName() { try { navigator.clipboard.writeText(document.getElementById("modalGifRefName").textContent); } catch (e) {} }
+    function addCurrentModalExoToRoutine() {
+      const ex = CATALOG.find(e => e.id === currentModalExoId);
+      closeExoDetailModal();
+      if (!ex || !state.routines.length) return;
+      document.getElementById("pickerModalTitle").textContent = "➕ Choisir la séance cible";
+      document.getElementById("pickerModalBody").innerHTML = state.routines.map(r => `
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-bottom:6px;" onclick="targetRoutineForAdd='${r.id}'; addRoutineExoNow('${ex.name.replace(/'/g, "\\'")}')">
+          ${r.name} (${r.dayLabel})
+        </button>
+      `).join("");
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    let targetRoutineForAdd = null;
+
+    function buildExoPickerHtml(list, fnName) {
+      if (!list.length) {
+        return `<div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:10px;">Aucun exercice trouvé.</div>`;
+      }
+      return list.map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#1B1E26; border:1px solid #353945; border-radius:4px; margin-bottom:5px; font-size:0.76rem;">
+          <div>
+            <strong>${c.name}</strong>
+            <div style="font-size:0.68rem; color:var(--text-muted);">${c.muscle} · ${c.defaultW === 0 ? "PDC" : c.defaultW + " kg"}</div>
+          </div>
+          <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" onclick="${fnName}('${c.name.replace(/'/g, "\\'")}')">+</button>
+        </div>
+      `).join("");
+    }
+
+    function openAddBonusExoModal() {
+      if (!activeSession) return;
+      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un exercice (Finisher / Bonus)";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="bonusSearchInput" class="form-input" placeholder="🔍 Rechercher un exercice..." style="margin-bottom:8px;" oninput="filterBonusExoList()" />
+        <div id="bonusExoListBox" style="max-height:55vh; overflow-y:auto;">${buildExoPickerHtml(CATALOG, "addBonusExoNow")}</div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function filterBonusExoList() {
+      const q = (document.getElementById("bonusSearchInput")?.value || "").toLowerCase();
+      const filtered = CATALOG.filter(c => c.name.toLowerCase().includes(q) || c.muscle.toLowerCase().includes(q));
+      document.getElementById("bonusExoListBox").innerHTML = buildExoPickerHtml(filtered, "addBonusExoNow");
+    }
+
+    function addBonusExoNow(name) {
+      if (!activeSession) return;
+      const c = getCatalogByName(name);
+      activeSession.exercises.push({
+        name: c.name,
+        superset: null,
+        note: "⚡ Exercice ajouté en cours de séance",
+        jointStatus: "🟢 RAS",
+        sets: [0, 1, 2].map(() => ({ weight: c.defaultW, reps: c.min, done: false }))
+      });
+      closePickerModal();
+      renderLiveExercises();
+    }
+    function closePickerModal() { document.getElementById("pickerModal").classList.remove("open"); }
+    function exportBackupJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "MCMuscu_backup.json";
+      a.click();
+    }
+    function renderProgressPage() {
+      const totalSessions = state.history.length;
+      const totalVol = state.history.reduce((a, s) => a + (Number(s.totalVolume) || 0), 0);
+      const record = state.history.reduce((m, s) => Math.max(m, Number(s.totalVolume) || 0), 0);
+      const totalReps = state.history.reduce((a, s) => a + (Number(s.totalReps) || 0), 0);
+      const totalSets = state.history.reduce((a, s) => a + (s.rows || []).reduce((rA, r) => rA + (Array.isArray(r.reps) ? r.reps.length : 0), 0), 0);
+
+      const kpiEl = document.getElementById("progressKpiGrid");
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="mc-card liseret-emerald" style="margin-bottom:0; padding:9px;">
+            <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">SÉANCES VALIDÉES</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-emerald);">${totalSessions}</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Moy. ${totalSessions ? Math.round(totalVol / totalSessions).toLocaleString("fr-FR") : 0} kg/séa.</div>
+          </div>
+          <div class="mc-card liseret-gold" style="margin-bottom:0; padding:9px;">
+            <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">TONNAGE CUMULÉ</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold);">${totalVol.toLocaleString("fr-FR")} kg</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Objectif 10 tonnes</div>
+          </div>
+          <div class="mc-card liseret-diamond" style="margin-bottom:0; padding:9px;">
+            <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">SÉANCE RECORD</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-diamond);">${record.toLocaleString("fr-FR")} kg</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Meilleure séance</div>
+          </div>
+          <div class="mc-card liseret-lava" style="margin-bottom:0; padding:9px;">
+            <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">REPS &amp; SÉRIES</div>
+            <div style="font-size:1.25rem; font-weight:900; color:#FFF;">${totalReps.toLocaleString("fr-FR")} <span style="font-size:0.78rem; color:var(--mc-lava);">reps</span></div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">${totalSets} séries validées</div>
+          </div>
+        `;
+      }
+
+      const muscleVols = { Pectoraux: 0, Dos: 0, Épaules: 0, Biceps: 0, Triceps: 0, Jambes: 0, Abdos: 0 };
+      const zoneVols = {};
+      state.history.forEach(s => {
+        (s.rows || []).forEach(r => {
+          const meta = getCatalogByName(r.exercise);
+          const v = Number(r.volume) || 0;
+          const mKey = Object.prototype.hasOwnProperty.call(muscleVols, meta.muscle) ? meta.muscle : "Dos";
+          muscleVols[mKey] += v;
+          (meta.primary || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + v; });
+          (meta.synergists || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + Math.round(v * 0.35); });
+        });
+      });
+      const sortedZones = Object.entries(zoneVols).sort((a, b) => b[1] - a[1]);
+      const sumAll = Object.values(muscleVols).reduce((a, b) => a + b, 0) || 1;
+      const hmEl = document.getElementById("heatmapGolemContainer");
+      if (hmEl) {
+        hmEl.innerHTML = `
+          ${renderGolemFrontAndBackSVG(sortedZones.slice(0, 3).map(z => z[0]), sortedZones.slice(3, 6).map(z => z[0]), "heat", "")}
+          <div class="legend-row">
+            <span><i class="dot-pri"></i>Zones dominantes</span>
+            <span><i class="dot-syn"></i>Zones secondaires</span>
+          </div>
+          <div style="margin-top:8px;">
+            ${Object.entries(muscleVols).sort((a, b) => b[1] - a[1]).map(([mName, vol]) => {
+              const pct = Math.round((vol / sumAll) * 100);
+              const barColor = vol >= 1500 ? "var(--mc-redstone)" : vol >= 500 ? "var(--mc-lava)" : vol > 0 ? "var(--mc-gold)" : "#374151";
+              return `
+                <div style="margin-top:6px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.73rem; font-weight:800;">
+                    <span>${mName}</span>
+                    <span style="color:var(--mc-diamond);">${vol.toLocaleString("fr-FR")} kg (${pct}%)</span>
+                  </div>
+                  <div class="xp-bar-bg" style="height:6px; margin-top:2px;">
+                    <div class="xp-bar-fill" style="width:${Math.max(vol > 0 ? 4 : 0, pct)}%; background:${barColor};"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const sel = document.getElementById("chartExoSelect");
+      if (sel) {
+        const prevChoice = sel.value;
+        const practiced = new Set();
+        state.history.forEach(s => (s.rows || []).forEach(r => practiced.add(r.exercise)));
+        const programOptions = [
+          `<option value="__ALL__">📊 Programme global (Toutes séances)</option>`,
+          ...state.routines.map(r => `<option value="__SESSION__:${r.name.replace(/"/g, "&quot;")}">📋 Session : ${r.name} (${r.dayLabel})</option>`)
+        ].join("");
+        const practicedList = [...practiced].sort((a, b) => a.localeCompare(b, "fr"));
+        const otherCatalog = CATALOG.map(c => c.name).filter(n => !practiced.has(n)).sort((a, b) => a.localeCompare(b, "fr"));
+        sel.innerHTML = `
+          <optgroup label="━━ MON PROGRAMME (${state.programName || "PPL 3 mois"}) ━━">${programOptions}</optgroup>
+          ${practicedList.length ? `<optgroup label="━━ EXERCICES PRATIQUÉS (${practicedList.length}) ━━">${practicedList.map(n => `<option value="${n.replace(/"/g, "&quot;")}">✅ ${n}</option>`).join("")}</optgroup>` : ""}
+          <optgroup label="━━ AUTRES EXERCICES (${otherCatalog.length}) ━━">${otherCatalog.map(n => `<option value="${n.replace(/"/g, "&quot;")}">${n}</option>`).join("")}</optgroup>
+        `;
+        sel.value = prevChoice && Array.from(sel.options).some(o => o.value === prevChoice) ? prevChoice : "__ALL__";
+        renderExerciseChart();
+      }
+
+      const alertsBox = document.getElementById("progressionAlertsBox");
+      if (alertsBox) {
+        const entries = Object.entries(state.targets || {});
+        alertsBox.innerHTML = entries.length ? entries.map(([exoName, info]) => {
+          const isUpgrade = String(info.note || "").includes("🚀");
+          return `
+            <div style="padding:6px 0; border-bottom:1px solid #22252D;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:0.8rem;">${exoName}</strong>
+                <span style="font-size:0.7rem; font-weight:900; color:${isUpgrade ? "var(--mc-emerald)" : "var(--mc-gold)"};">${info.weight === 0 ? "PDC" : info.weight + " kg"} · ${(info.reps || []).join("-")}</span>
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${info.note || ""}</div>
+            </div>
+          `;
+        }).join("") : `<div>Aucune cible enregistrée.</div>`;
+      }
+
+      const titleEl = document.getElementById("historyDrawerSummaryTitle");
+      if (titleEl) titleEl.textContent = `📜 Historique des Séances (${state.history.length})`;
+      const histEl = document.getElementById("sessionHistoryContainer");
+      if (histEl) {
+        histEl.innerHTML = [...state.history].reverse().map(s => {
+          const safeDate = formatDateFR(s.date);
+          const safeName = String(s.sessionName || "Séance").replace(/'/g, "\\'");
+          const rowsDetail = (s.rows || []).map(r => `
+            <div style="padding:5px 0; border-bottom:1px solid #22252D; font-size:0.74rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${r.exercise}</strong>
+                <span style="color:var(--mc-emerald); font-weight:900;">${r.volume} kg</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.7rem; margin-top:1px;">
+                <span>${r.weight === 0 ? "PDC" : r.weight + " kg"} · ${(r.reps || []).join(" - ")}</span>
+                <span>${r.jointStatus || "🟢 RAS"}</span>
+              </div>
+            </div>
+          `).join("");
+          return `
+            <details style="background:#1F222A; border:1px solid #353945; border-radius:4px; padding:8px; margin-bottom:7px;">
+              <summary style="cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <div>
+                  <span style="font-size:0.68rem; color:var(--mc-gold); font-weight:800;">📅 ${safeDate}</span>
+                  <div style="font-weight:900; font-size:0.86rem;">${s.sessionName}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:900; color:var(--mc-emerald); font-size:0.88rem;">${Number(s.totalVolume || 0).toLocaleString("fr-FR")} kg</div>
+                  <div style="font-size:0.68rem; color:var(--text-muted);">${s.totalReps || 0} reps ▾</div>
+                </div>
+              </summary>
+              <div style="margin-top:8px; border-top:1px solid #3A3F4B; padding-top:4px;">
+                ${rowsDetail}
+                <button class="mc-btn mc-btn-red mc-btn-sm mc-btn-block" type="button" style="margin-top:8px;" onclick="askDeleteHistorySession('${safeDate}', '${safeName}')">🗑️ Supprimer cette séance</button>
+              </div>
+            </details>
+          `;
+        }).join("");
+      }
+    }
+
+    function askDeleteHistorySession(dateFR, sessionName) {
+      document.getElementById("pickerModalTitle").textContent = "🗑️ Supprimer cette séance ?";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-main);">
+          Voulez-vous vraiment supprimer <strong>${sessionName}</strong> du <strong>${dateFR}</strong> ?<br/>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Elle ne réapparaîtra plus lors des rechargements ou synchronisations.</span>
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button class="mc-btn" type="button" onclick="closePickerModal()">Annuler</button>
+          <button class="mc-btn mc-btn-red" type="button" onclick="confirmDeleteHistorySession('${dateFR}', '${sessionName.replace(/'/g, "\\'")}')">🗑️ Supprimer</button>
+        </div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmDeleteHistorySession(dateFR, sessionName) {
+      const key = `${formatDateFR(dateFR)}_${sessionName}`;
+      if (!Array.isArray(state.deletedHistoryKeys)) state.deletedHistoryKeys = [];
+      if (!state.deletedHistoryKeys.includes(key)) state.deletedHistoryKeys.push(key);
+      state.history = state.history.filter(h => !(formatDateFR(h.date) === formatDateFR(dateFR) && h.sessionName === sessionName));
+      if (Array.isArray(state.unlockedBlocks) && state.unlockedBlocks.length > state.history.length) {
+        state.unlockedBlocks = state.unlockedBlocks.slice(0, state.history.length);
+      }
+      persistState();
+      closePickerModal();
+      renderAllViews();
+    }
+
+    function renderExerciseChart() {
+      const sel = document.getElementById("chartExoSelect");
+      const box = document.getElementById("exerciseChartBox");
+      if (!sel || !box) return;
+      const selected = sel.value || "__ALL__";
+      const points = [];
+      let emptyLabel = "Aucune donnée enregistrée pour cet exercice.";
+      let subtitleLeft = "Record";
+
+      if (selected === "__ALL__") {
+        subtitleLeft = "Séance record";
+        emptyLabel = "Termine ta première séance pour tracer la courbe globale.";
+        state.history.forEach(s => points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(s.totalVolume) || 0, weight: s.totalReps || 0, reps: `${(s.rows || []).length} exos`, meta: s.sessionName || "Séance" }));
+      } else if (selected.startsWith("__SESSION__:")) {
+        const targetSession = selected.replace("__SESSION__:", "").toLowerCase();
+        subtitleLeft = "Record session";
+        state.history.forEach(s => {
+          if (String(s.sessionName || "").toLowerCase().includes(targetSession)) {
+            points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(s.totalVolume) || 0, weight: s.totalReps || 0, reps: `${(s.rows || []).length} exos`, meta: s.sessionName });
+          }
+        });
+      } else {
+        state.history.forEach(s => (s.rows || []).forEach(r => {
+          if (r.exercise === selected) points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(r.volume) || 0, weight: Number(r.weight) || 0, reps: (r.reps || []).join("-"), meta: s.sessionName || "" });
+        }));
+      }
+
+      if (!points.length) { box.innerHTML = `<div style="font-size:0.76rem; color:var(--text-muted); padding:8px 0;">${emptyLabel}</div>`; return; }
+
+      const maxVol = Math.max(...points.map(p => p.vol), 1);
+      const w = 320, h = 114, padX = 24, padY = 18;
+      const coords = points.map((p, i) => ({ x: Math.round(points.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (points.length - 1)), y: Math.round(h - padY - ((p.vol / maxVol) * (h - padY * 2))), ...p }));
+      const polyline = coords.map(c => `${c.x},${c.y}`).join(" ");
+      const dotsSvg = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#17DD62" stroke="#000" stroke-width="1.5"/><text x="${c.x}" y="${c.y - 7}" text-anchor="middle" fill="#FACC15" font-size="8.5" font-weight="bold" font-family="monospace">${c.vol}kg</text><text x="${c.x}" y="${h - 3}" text-anchor="middle" fill="#9CA3AF" font-size="7.5" font-family="sans-serif">${c.date}</text>`).join("");
+      const bestPt = points.reduce((b, c) => (c.vol >= b.vol ? c : b), points[0]);
+      const detailText = (selected === "__ALL__" || selected.startsWith("__SESSION__:")) ? `${bestPt.meta} · ${bestPt.weight} reps` : `${bestPt.weight} kg · ${bestPt.reps}`;
+
+      box.innerHTML = `
+        <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:6px;">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
+            <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#374151" stroke-width="1"/>
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${polyline}"/>` : ""}
+            ${dotsSvg}
+          </svg>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:5px;">
+          <span>${subtitleLeft} : <strong style="color:var(--mc-gold);">${bestPt.vol} kg</strong> (${detailText})</span>
+          <span>${points.length} séance(s)</span>
+        </div>
+      `;
+    }
+
+    function renderBlockPixelSVG(b) {
+      const c1 = b.c1 || "#64748B", c2 = b.c2 || "#334155", c3 = b.c3 || "#94A3B8";
+      let pattern = `<rect x="0" y="0" width="16" height="16" fill="${c1}"/><rect x="0" y="0" width="16" height="1" fill="${c3}" opacity="0.65"/><rect x="0" y="0" width="1" height="16" fill="${c3}" opacity="0.65"/><rect x="0" y="15" width="16" height="1" fill="${c2}"/><rect x="15" y="0" width="1" height="16" fill="${c2}"/>`;
+      if (b.type === "ore") {
+        pattern += `<rect x="3" y="3" width="3" height="2" fill="${c2}"/><rect x="4" y="2" width="2" height="1" fill="${c3}"/><rect x="10" y="4" width="3" height="3" fill="${c2}"/><rect x="11" y="4" width="1" height="1" fill="${c3}"/><rect x="4" y="10" width="4" height="2" fill="${c2}"/><rect x="5" y="10" width="2" height="1" fill="${c3}"/><rect x="10" y="11" width="3" height="2" fill="${c2}"/>`;
+      } else if (b.type === "log") {
+        pattern += `<rect x="2" y="1" width="2" height="14" fill="${c2}"/><rect x="6" y="1" width="1" height="14" fill="${c2}"/><rect x="10" y="1" width="2" height="14" fill="${c2}"/><rect x="13" y="1" width="1" height="14" fill="${c3}"/>`;
+      } else if (b.type === "bricks") {
+        pattern += `<rect x="1" y="4" width="14" height="1" fill="${c2}"/><rect x="1" y="9" width="14" height="1" fill="${c2}"/><rect x="1" y="14" width="14" height="1" fill="${c2}"/><rect x="7" y="1" width="1" height="3" fill="${c2}"/><rect x="3" y="5" width="1" height="4" fill="${c2}"/><rect x="11" y="5" width="1" height="4" fill="${c2}"/><rect x="8" y="10" width="1" height="4" fill="${c2}"/>`;
+      } else if (b.type === "face") {
+        pattern += `<rect x="3" y="4" width="3" height="3" fill="${c2}"/><rect x="10" y="4" width="3" height="3" fill="${c2}"/><rect x="4" y="10" width="8" height="2" fill="${c2}"/>`;
+      } else if (b.type === "books") {
+        pattern += `<rect x="1" y="2" width="14" height="5" fill="#1F2937"/><rect x="2" y="3" width="2" height="4" fill="${c2}"/><rect x="5" y="3" width="2" height="4" fill="#17DD62"/><rect x="8" y="3" width="2" height="4" fill="${c3}"/><rect x="11" y="3" width="3" height="4" fill="#FACC15"/><rect x="1" y="9" width="14" height="5" fill="#1F2937"/><rect x="2" y="10" width="3" height="4" fill="${c3}"/><rect x="6" y="10" width="2" height="4" fill="${c2}"/><rect x="10" y="10" width="4" height="4" fill="#A855F7"/>`;
+      } else if (b.type === "enchant") {
+        pattern += `<rect x="2" y="2" width="12" height="12" fill="${c3}"/><rect x="4" y="4" width="8" height="8" fill="${c2}"/><rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/>`;
+      } else if (b.type === "target") {
+        pattern += `<rect x="2" y="2" width="12" height="12" fill="${c2}"/><rect x="4" y="4" width="8" height="8" fill="${c1}"/><rect x="6" y="6" width="4" height="4" fill="${c2}"/>`;
+      } else {
+        pattern += `<rect x="3" y="3" width="10" height="10" fill="${c3}" opacity="0.35"/><rect x="4" y="4" width="3" height="3" fill="${c3}"/><rect x="5" y="9" width="6" height="2" fill="${c2}" opacity="0.65"/>`;
+      }
+      return `<svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;" xmlns="http://www.w3.org/2000/svg">${pattern}</svg>`;
+    }
+
+    function setChestFilter(mode) { state.chestFilter = mode; persistState(); renderGearAndChestPage(); }
+    function inspectChestBlock(blockId) {
+      const b = MC_BLOCKS_64.find(item => item.id === blockId);
+      if (!b) return;
+      const unlocked = (state.unlockedBlocks || []).find(u => u.blockId === blockId);
+      const tip = document.getElementById("chestTooltipBox");
+      if (!tip) return;
+      const bigPreview = `<div style="width:48px; height:48px; flex-shrink:0; border:2px solid #5000FF; background:#181A20; padding:3px; ${unlocked ? "" : "opacity:0.35; filter:grayscale(1);"}">${renderBlockPixelSVG(b)}</div>`;
+      if (!unlocked) {
+        tip.innerHTML = `<div style="display:flex; align-items:center; gap:10px;">${bigPreview}<div><strong>🔒 Bloc #${b.id} verrouillé</strong> · Rareté : <span style="color:var(--mc-gold);">${b.rarity}</span><br/><span style="color:var(--text-muted);">Termine une prochaine séance pour débloquer ce bloc !</span></div></div>`;
+      } else {
+        tip.innerHTML = `<div style="display:flex; align-items:center; gap:10px;">${bigPreview}<div><strong style="color:#FFF; font-size:0.86rem;">${b.name}</strong> · <span style="color:var(--mc-gold);">${b.rarity}</span><br/><span style="color:#D8B4FE;">Débloqué le <strong>${formatDateFR(unlocked.date)}</strong> · <em>${unlocked.sessionName}</em></span></div></div>`;
+      }
+    }
+
+    function renderDumbbellKitSVG(weight) {
+      const w = Number(weight) || 0;
+      const platesByWeight = {
+        0: [],
+        2: [{ h: 32, c: "#9CA3AF" }],
+        2.5: [{ h: 42, c: "#38BDF8" }],
+        4: [{ h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
+        4.5: [{ h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }],
+        5: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }],
+        6.5: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }],
+        7: [{ h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
+        9: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }]
+      };
+      const plates = platesByWeight[w] || [];
+      const leftSvg = plates.map((p, i) => `<rect x="${66 - (i + 1) * 11}" y="${42 - p.h / 2}" width="9" height="${p.h}" rx="2" fill="${p.c}" stroke="#000" stroke-width="1.5"/>`).join("");
+      const rightSvg = plates.map((p, i) => `<rect x="${134 + i * 11}" y="${42 - p.h / 2}" width="9" height="${p.h}" rx="2" fill="${p.c}" stroke="#000" stroke-width="1.5"/>`).join("");
+      return `<svg viewBox="0 0 200 84" width="100%" height="76" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="38" width="176" height="8" rx="2" fill="#64748B" stroke="#000" stroke-width="1.5"/><rect x="70" y="35" width="60" height="14" rx="2" fill="#1F2937" stroke="#FACC15" stroke-width="1.5"/><text x="100" y="45" text-anchor="middle" fill="#FACC15" font-size="9" font-weight="bold" font-family="monospace">${w === 0 ? "PDC" : w + " kg"}</text>${leftSvg}${rightSvg}</svg>`;
+    }
+
+    function renderAdjustableBenchSVG(deg) {
+      const a = Number(deg) || 0;
+      const rad = (a * Math.PI) / 180;
+      const px = 92, py = 58, len = 62;
+      const ex = Math.round(px + len * Math.cos(rad));
+      const ey = Math.round(py - len * Math.sin(rad));
+      return `<svg viewBox="0 0 200 84" width="100%" height="76" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="76" x2="180" y2="76" stroke="#374151" stroke-width="2"/><line x1="48" y1="58" x2="42" y2="76" stroke="#9CA3AF" stroke-width="4"/><line x1="134" y1="58" x2="142" y2="76" stroke="#9CA3AF" stroke-width="4"/><line x1="40" y1="58" x2="88" y2="58" stroke="#F97316" stroke-width="7" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#17DD62" stroke-width="7" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="4" fill="#FACC15"/><text x="162" y="22" text-anchor="middle" fill="#17DD62" font-size="13" font-weight="bold" font-family="monospace">${a}°</text></svg>`;
+    }
+
+    function renderGearAndChestPage() {
+      const unlockedMap = {};
+      (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
+      const unlockedCount = Object.keys(unlockedMap).length;
+      const lockedCount = 64 - unlockedCount;
+      const pctChest = Math.round((unlockedCount / 64) * 100);
+      const weeksLeft = Math.max(0, Math.ceil(lockedCount / 5));
+
+      const titleEl = document.getElementById("chestHeaderCounter");
+      if (titleEl) titleEl.textContent = `📦 Coffre aux 64 Blocs (${unlockedCount}/64)`;
+      const fillEl = document.getElementById("chestProgressFill");
+      if (fillEl) fillEl.style.width = `${Math.max(4, pctChest)}%`;
+      const etaEl = document.getElementById("chestEtaLabel");
+      if (etaEl) etaEl.textContent = lockedCount === 0 ? "👑 Stack complet !" : `${lockedCount} restants (~${weeksLeft} sem.)`;
+
+      const fMode = state.chestFilter || "all";
+      const btnAll = document.getElementById("chestFilterAll");
+      const btnUn = document.getElementById("chestFilterUnlocked");
+      const btnLo = document.getElementById("chestFilterLocked");
+      if (btnAll) { btnAll.textContent = `Tous (64)`; btnAll.classList.toggle("mc-btn-gold", fMode === "all"); }
+      if (btnUn) { btnUn.textContent = `Débloqués (${unlockedCount})`; btnUn.classList.toggle("mc-btn-gold", fMode === "unlocked"); }
+      if (btnLo) { btnLo.textContent = `À découvrir (${lockedCount})`; btnLo.classList.toggle("mc-btn-gold", fMode === "locked"); }
+
+      const filteredBlocks = MC_BLOCKS_64.filter(b => {
+        const isUn = Boolean(unlockedMap[b.id]);
+        if (fMode === "unlocked") return isUn;
+        if (fMode === "locked") return !isUn;
+        return true;
+      });
+
+      const gridEl = document.getElementById("chestGrid8x8");
+      if (gridEl) {
+        gridEl.innerHTML = filteredBlocks.map(b => `
+          <div class="chest-cell ${unlockedMap[b.id] ? "unlocked" : "locked"}" onclick="inspectChestBlock(${b.id})" title="${unlockedMap[b.id] ? b.name : "Bloc #" + b.id + " verrouillé"}">
+            ${renderBlockPixelSVG(b)}
+          </div>
+        `).join("");
+      }
+
+      const simEl = document.getElementById("kitSimulatorCard");
+      if (simEl) {
+        const curW = Number(state.selectedKitW) ?? 4.5;
+        const curDeg = Number(state.selectedBenchDeg) ?? 35;
+        const benchAngles = [
+          { deg: 0, label: "0° · Banc plat" },
+          { deg: 35, label: "35° · Incliné (Pecs)" },
+          { deg: 60, label: "60° · Incliné haut" },
+          { deg: 85, label: "85° · Assis (Épaules)" },
+          { deg: 100, label: "100° · Vertical" }
+        ];
+        simEl.innerHTML = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
+              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-gold); text-align:center;">🔩 MONTAGE DISQUES</div>
+              ${renderDumbbellKitSVG(curW)}
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;" onchange="state.selectedKitW = Number(this.value); persistState(); renderGearAndChestPage();">
+                ${KIT_WEIGHTS.map(w => `<option value="${w}" ${curW === w ? "selected" : ""}>${w === 0 ? "0 kg (PDC)" : w + " kg / axe"}</option>`).join("")}
+              </select>
+              <div style="font-size:0.68rem; color:var(--mc-diamond); margin-top:4px;">${KIT_MONTAGES[curW] || ""}</div>
+            </div>
+            <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
+              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-emerald); text-align:center;">📐 ANGLE BANC</div>
+              ${renderAdjustableBenchSVG(curDeg)}
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;" onchange="state.selectedBenchDeg = Number(this.value); persistState(); renderGearAndChestPage();">
+                ${benchAngles.map(a => `<option value="${a.deg}" ${curDeg === a.deg ? "selected" : ""}>${a.label}</option>`).join("")}
+              </select>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px;">Kit : 4×1,25 kg + 4×1,0 kg</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const urlInput = document.getElementById("sheetUrlField");
+      if (urlInput) urlInput.value = state.sheetUrl || DEFAULT_SHEET_URL;
+      updateGifDbStats();
+    }
+
+    function openRenameProgramModal() {
+      document.getElementById("pickerModalTitle").textContent = "✏️ Renommer mon programme";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="renameProgInput" class="form-input" value="${(state.programName || "PPL 3 mois").replace(/"/g, "&quot;")}" style="margin-bottom:8px;" />
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmRenameProgram()">✅ Enregistrer</button>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmRenameProgram() {
+      const val = (document.getElementById("renameProgInput")?.value || "").trim();
+      if (val) { state.programName = val; persistState(); renderWorkoutLobby(); }
+      closePickerModal();
+    }
+
+    function openCreateRoutineModal() {
+      document.getElementById("pickerModalTitle").textContent = "➕ Créer une nouvelle séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Nom de la séance</label>
+        <input id="newRoutineNameInput" class="form-input" placeholder="Ex: Push C, Full Body..." style="margin:4px 0 8px;" />
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Jour de la semaine</label>
+        <select id="newRoutineDaySel" class="form-input" style="margin:4px 0 8px;">
+          <option value="Lundi">Lundi</option>
+          <option value="Mardi">Mardi</option>
+          <option value="Mercredi">Mercredi</option>
+          <option value="Jeudi">Jeudi</option>
+          <option value="Vendredi">Vendredi</option>
+          <option value="Samedi">Samedi</option>
+          <option value="Dimanche">Dimanche</option>
+          <option value="Libre">Rotation libre</option>
+        </select>
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Type de séance</label>
+        <select id="newRoutineTypeSel" class="form-input" style="margin:4px 0 10px;">
+          <option value="upper">Haut du corps (Upper)</option>
+          <option value="lower">Bas du corps (Lower)</option>
+        </select>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmCreateRoutine()">✅ Créer la séance</button>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmCreateRoutine() {
+      const name = (document.getElementById("newRoutineNameInput")?.value || "").trim();
+      const dayLabel = document.getElementById("newRoutineDaySel")?.value || "Lundi";
+      const type = document.getElementById("newRoutineTypeSel")?.value || "upper";
+      if (!name) return;
+      state.routines.push({
+        id: "custom-" + Date.now(),
+        dayLabel,
+        name,
+        type,
+        accent: type === "lower" ? "liseret-lava" : "liseret-emerald",
+        exercises: []
+      });
+      persistState();
+      closePickerModal();
+      renderWorkoutLobby();
+    }
+
+    function openAddExoToRoutineModal(routineId) {
+      targetRoutineForAdd = routineId;
+      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un exercice à la séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="bonusSearchInput" class="form-input" placeholder="🔍 Rechercher un exercice..." style="margin-bottom:8px;" oninput="filterRoutineExoList()" />
+        <div id="bonusExoListBox" style="max-height:55vh; overflow-y:auto;">${buildExoPickerHtml(CATALOG, "addRoutineExoNow")}</div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function filterRoutineExoList() {
+      const q = (document.getElementById("bonusSearchInput")?.value || "").toLowerCase();
+      const filtered = CATALOG.filter(c => c.name.toLowerCase().includes(q) || c.muscle.toLowerCase().includes(q));
+      document.getElementById("bonusExoListBox").innerHTML = buildExoPickerHtml(filtered, "addRoutineExoNow");
+    }
+
+    function addRoutineExoNow(name) {
+      const r = state.routines.find(x => x.id === targetRoutineForAdd);
+      const c = getCatalogByName(name);
+      if (r) {
+        r.exercises.push({ name: c.name, sets: 3, reps: [c.min, c.min, c.min], weight: c.defaultW });
+        persistState();
+        renderWorkoutLobby();
+      }
+      closePickerModal();
+    }
+
+    function openCoachProgramModal() {
+      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller de Séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <p style="margin:0 0 10px; font-size:0.78rem; color:var(--text-muted);">
+          Programme actuel : <strong style="color:#FFF;">${state.programName || "PPL 3 mois"}</strong> (${state.routines.length} séance(s)).<br/>
+          Choisis un modèle ci-dessous pour générer une séance adaptée à ton kit 9 kg + banc :
+        </p>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="generateCoachRoutine('push')">🔥 Générer une séance Push (Pecs/Épaules/Triceps)</button>
+          <button class="mc-btn mc-btn-diamond mc-btn-block" type="button" onclick="generateCoachRoutine('pull')">🛡️ Générer une séance Pull (Dos/Biceps)</button>
+          <button class="mc-btn mc-btn-lava mc-btn-block" type="button" onclick="generateCoachRoutine('legs')">🦵 Générer une séance Legs &amp; Abdos</button>
+          <button class="mc-btn mc-btn-gold mc-btn-block" type="button" onclick="generateCoachRoutine('full')">⚡ Générer un Full Body Express</button>
+        </div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function generateCoachRoutine(kind) {
+      const presets = {
+        push: {
+          name: "Push Coach",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-emerald",
+          exercises: [
+            { name: "Développé couché à la barre", sets: 4, reps: [8, 8, 8, 8], weight: 5.0 },
+            { name: "Développé incliné haltères", sets: 3, reps: [10, 10, 10], weight: 4.5 },
+            { name: "Élévations latérales haltères", sets: 3, reps: [12, 12, 12], weight: 2.0 },
+            { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 12], weight: 4.5 }
+          ]
+        },
+        pull: {
+          name: "Pull Coach",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-diamond",
+          exercises: [
+            { name: "Rowing barre buste penché", sets: 4, reps: [10, 10, 10, 10], weight: 7.0 },
+            { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+            { name: "Curl concentration unilatéral", sets: 3, reps: [10, 10, 10], weight: 4.0 },
+            { name: "Curl marteau croisé", sets: 3, reps: [10, 10, 10], weight: 4.5 }
+          ]
+        },
+        legs: {
+          name: "Legs & Core Coach",
+          dayLabel: "Libre",
+          type: "lower",
+          accent: "liseret-lava",
+          exercises: [
+            { name: "Squat gobelet tempo lent", sets: 3, reps: [10, 10, 10], weight: 9.0 },
+            { name: "Soulevé de terre roumain (RDL)", sets: 4, reps: [10, 10, 10, 10], weight: 5.0 },
+            { name: "Fentes bulgares (pied sur banc)", sets: 3, reps: [10, 10, 10], weight: 0 },
+            { name: "Crunch lesté sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 }
+          ]
+        },
+        full: {
+          name: "Full Body Express",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-gold",
+          exercises: [
+            { name: "Développé couché haltères", sets: 3, reps: [10, 10, 10], weight: 4.5 },
+            { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+            { name: "Squat gobelet tempo lent", sets: 3, reps: [12, 12, 12], weight: 9.0 },
+            { name: "Gainage planche (secondes)", sets: 3, reps: [45, 45, 45], weight: 0 }
+          ]
+        }
+      };
+
+      const tpl = presets[kind];
+      if (!tpl) return;
+      state.routines.push({ id: "coach-" + Date.now(), ...tpl });
+      persistState();
+      closePickerModal();
+      renderWorkoutLobby();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(tabId)?.classList.add("active");
+      document.querySelector(`.nav-item[data-tab="${tabId}"]`)?.classList.add("active");
+    }
+
+    function renderAllViews() {
+      refreshHeaderHud();
+      renderWorkoutLobby();
+      renderCatalogPage();
+      renderProgressPage();
+      renderGearAndChestPage();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const idbStateRaw = await loadStateMirrorIDB();
+        if (!safeGetStorage(STORAGE_KEY) && idbStateRaw) {
+          safeSetStorage(STORAGE_KEY, idbStateRaw);
+          state = initAppState();
+        }
+      } catch (e) {}
+
+      loadAllGifBlobsFromDB();
+      renderAllViews();
+      loadHasaneyldrmDataset();
+
+      document.getElementById("customLogoInput")?.addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try { state.customLogoDataUrl = await resizeLogoFileTo512Png(file); persistState(); applyCustomLogoToUI(); } catch (err) {}
+        e.target.value = "";
+      });
+
+      document.getElementById("importJsonInput")?.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try { state = JSON.parse(ev.target.result); persistState(); renderAllViews(); } catch (err) {}
+        };
+        reader.readAsText(file);
+      });
+    });
+  </script>
+</body>
+</html>
