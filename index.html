@@ -589,7 +589,7 @@
     }
 
     let state = initAppState();
-    function persistState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); refreshHeaderHud(); }
+    function persistState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} refreshHeaderHud(); }
     function getCatalogByName(name) { return CATALOG.find(e => e.name === name) || { id: "custom", name, muscle: "Biceps", equip: "Haltères", primary: ["biceps"], synergists: [], coeff: 2, min: 8, max: 15, defaultW: 2.5, bench: "Plat (0°)" }; }
 
     function refreshHeaderHud() {
@@ -904,10 +904,17 @@
     }
     function exportBackupJson() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download = "MCMuscu_backup.json"; a.click(); }
     function switchTab(id) { document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active")); document.getElementById(id)?.classList.add("active"); document.querySelector(`.nav-item[data-tab="${id}"]`)?.classList.add("active"); }
-    function renderAllViews() { refreshHeaderHud(); renderWorkoutLobby(); renderCatalogPage(); renderProgressPage(); renderGearAndChestPage(); }
+    function safeRender(fn) { try { fn(); } catch (e) { console.error(e); } }
+    function renderAllViews() {
+      safeRender(refreshHeaderHud);
+      safeRender(renderWorkoutLobby);
+      safeRender(renderCatalogPage);
+      safeRender(renderProgressPage);
+      safeRender(renderGearAndChestPage);
+    }
     document.addEventListener("DOMContentLoaded", () => {
       renderAllViews();
-      document.getElementById("importJsonInput")?.addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { state = JSON.parse(ev.target.result); persistState(); renderAllViews(); }; r.readAsText(f); });
+      document.getElementById("importJsonInput")?.addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { state = JSON.parse(ev.target.result); persistState(); renderAllViews(); } catch (err) { console.error(err); } }; r.readAsText(f); });
     });
   </script>
 </body>
