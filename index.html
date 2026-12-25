@@ -981,6 +981,7 @@
     const APP_IDB_NAME = "LyftaPersonalMcEditionDB_v5";
     const APP_STATE_STORE = "app_state";
     const EX_DATASET_BASE = "https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/";
+    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec";
     const KIT_WEIGHTS = [0, 2, 2.5, 4, 4.5, 5, 6.5, 7, 9];
 
     let hasanDatasetList = [];
@@ -1486,7 +1487,7 @@
     function initAppState() {
       const defaults = {
         programName: "PPL 3 mois",
-        sheetUrl: "",
+        sheetUrl: DEFAULT_SHEET_URL,
         autoRest: true,
         customLogoDataUrl: "",
         selectedMusclePill: "ALL",
@@ -1533,7 +1534,8 @@
           ...defaults,
           ...parsed,
           programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
-          routines: defaults.routines,
+          sheetUrl: (typeof parsed.sheetUrl === "string" && parsed.sheetUrl.trim()) ? parsed.sheetUrl.trim() : DEFAULT_SHEET_URL,
+          routines: Array.isArray(parsed.routines) ? parsed.routines : defaults.routines,
           deletedHistoryKeys: [...deletedSet],
           history: mergedHistory.map(h => ({ ...h, date: formatDateFR(h.date) })),
           targets: { ...defaults.targets, ...(parsed.targets || {}) },
@@ -2319,332 +2321,6 @@
       renderWorkoutLobby();
     }
 
-    function removeExoFromRoutine(routineId, idx) {
-      const r = state.routines.find(item => item.id === routineId);
-      if (!r) return;
-      r.exercises.splice(idx, 1);
-      persistState();
-      renderWorkoutLobby();
-    }
-
-    let activeSession = null;
-    let warmupTimerId = null;
-    let warmupSec = 0;
-    let sessionTimerId = null;
-    let sessionSec = 0;
-    let restTimerId = null;
-    let restSecLeft = 0;
-    let restInfo = null;
-    let wakeLockSentinel = null;
-    let lastFormattedReport = "";
-
-    async function requestScreenWakeLock() {
-      try {
-        if ("wakeLock" in navigator) {
-          wakeLockSentinel = await navigator.wakeLock.request("screen");
-          document.getElementById("wakeLockBadge").textContent = "🔆 WakeLock ON";
-        }
-      } catch (e) {}
-    }
-
-    function launchWorkout(routineId, isExpress = false) {
-      const r = state.routines.find(item => item.id === routineId);
-      if (!r) return;
-
-      activeSession = {
-        routineId: r.id,
-        name: isExpress ? `${r.name} (⚡ Express RIR 2)` : r.name,
-        type: r.type || "upper",
-        isExpress,
-        exercises: r.exercises.map(ex => {
-          const tgt = state.targets[ex.name];
-          const w = tgt ? tgt.weight : ex.weight;
-          const baseReps = tgt ? [...tgt.reps] : [...ex.reps];
-          const repsArr = isExpress ? baseReps.slice(0, 2) : baseReps;
-          const note = isExpress ? "⚡ Mode Express : 2 séries · Garder 2 reps en réserve (RIR 2)" : (tgt ? tgt.note : "");
-          return { name: ex.name, superset: ex.superset || null, note, jointStatus: "🟢 RAS", sets: repsArr.map(rep => ({ weight: w, reps: rep, done: false })) };
-        })
-      };
-
-      document.getElementById("workoutLobby").style.display = "none";
-      document.getElementById("workoutLiveWrapper").style.display = "block";
-      document.getElementById("warmupStage").style.display = "block";
-      document.getElementById("setsStage").style.display = "none";
-
-      const checks = activeSession.type === "lower"
-        ? ["Mobilité chevilles, genoux et rotations de hanches (02:00)", "10 squats au poids du corps lents + fentes sans charge (02:00)", "1 série de chauffe légère (12 reps) sur le 1er exercice (02:00)"]
-        : ["Rotations poignets + flexion/extension douce des coudes (02:00)", "Cercles d'épaules + ouvertures thoraciques (02:00)", "1 série de chauffe à vide ou à 2 kg (12–15 reps) sur le 1er exo (02:00)"];
-
-      document.getElementById("warmupChecklistBox").innerHTML = checks.map(txt => `<label class="warmup-check"><input type="checkbox" /><span>${txt}</span></label>`).join("");
-
-      const first = activeSession.exercises[0];
-      const meta = getCatalogByName(first.name);
-      document.getElementById("warmupFirstExoBox").innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <div style="font-size:0.68rem; font-weight:900; color:var(--mc-gold);">1ER EXERCICE À PRÉPARER</div>
-            <div style="font-weight:900; font-size:0.9rem;">${first.name}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Charge : <strong>${first.sets[0].weight === 0 ? "PDC" : first.sets[0].weight + " kg"}</strong> · Banc : <strong>${meta.bench}</strong></div>
-            <div style="font-size:0.72rem; color:var(--mc-diamond); margin-top:2px;">🔩 ${KIT_MONTAGES[first.sets[0].weight] || ""}</div>
-          </div>
-          ${renderGolemFrontAndBackSVG(meta.primary, meta.synergists, "mini")}
-        </div>
-      `;
-
-      warmupSec = 0;
-      document.getElementById("warmupClockDisplay").textContent = "00:00";
-      document.getElementById("warmupProgressFill").style.width = "0%";
-      clearInterval(warmupTimerId);
-      warmupTimerId = setInterval(() => {
-        warmupSec += 1;
-        document.getElementById("warmupClockDisplay").textContent = fmtMMSS(warmupSec);
-        document.getElementById("warmupProgressFill").style.width = `${Math.min(100, Math.round((warmupSec / 360) * 100))}%`;
-      }, 1000);
-    }
-
-    function startMainSetsPhase() {
-      clearInterval(warmupTimerId);
-      document.getElementById("warmupStage").style.display = "none";
-      document.getElementById("setsStage").style.display = "block";
-      document.getElementById("liveRoutineName").textContent = activeSession.name;
-      sessionSec = 0;
-      document.getElementById("liveSessionTimer").textContent = "00:00:00";
-      clearInterval(sessionTimerId);
-      sessionTimerId = setInterval(() => {
-        sessionSec += 1;
-        document.getElementById("liveSessionTimer").textContent = fmtHHMMSS(sessionSec);
-      }, 1000);
-      requestScreenWakeLock();
-      renderLiveExercises();
-    }
-
-    function toggleAutoRest() {
-      state.autoRest = !state.autoRest;
-      persistState();
-      const btn = document.getElementById("autoRestToggleBtn");
-      btn.textContent = `⏱️ Auto-Repos: ${state.autoRest ? "ON" : "OFF"}`;
-      btn.classList.toggle("mc-btn-diamond", state.autoRest);
-    }
-
-    function renderLiveExercises() {
-      const box = document.getElementById("liveExercisesContainer");
-      box.innerHTML = activeSession.exercises.map((ex, exIdx) => {
-        const meta = getCatalogByName(ex.name);
-        const lastRow = getLastExerciseRow(ex.name);
-        const prevTxt = lastRow ? `${lastRow.weight}kg × ${lastRow.reps.join("-")}` : "1re fois";
-        const allDone = ex.sets.every(s => s.done);
-        const sub = SUBSTITUTES[ex.name];
-        const currentW = Number(ex.sets[0]?.weight) || 0;
-        const hasJumpAlert = meta.sensitive && currentW >= 4.5 && (!lastRow || Number(lastRow.weight) <= 2.5);
-
-        const rowsHtml = ex.sets.map((s, sIdx) => {
-          const prevSetVal = lastRow && lastRow.reps[sIdx] != null ? `${lastRow.weight}×${lastRow.reps[sIdx]}` : "—";
-          const kgOptions = KIT_WEIGHTS.map(w => `<option value="${w}" ${Number(s.weight) === w ? "selected" : ""}>${w === 0 ? "PDC" : w + " kg"}</option>`).join("");
-          return `
-            <tr class="lyfta-row ${s.done ? "done-row" : ""}">
-              <td><strong>S${sIdx + 1}</strong></td>
-              <td style="font-size:0.7rem; color:var(--text-muted);">${prevSetVal}</td>
-              <td><select class="kg-select" onchange="changeSetKg(${exIdx}, ${sIdx}, this.value)">${kgOptions}</select></td>
-              <td>
-                <div class="rep-stepper">
-                  <button class="rep-btn" type="button" onclick="deltaSetRep(${exIdx}, ${sIdx}, -1)">−</button>
-                  <span class="rep-num">${s.reps}</span>
-                  <button class="rep-btn" type="button" onclick="deltaSetRep(${exIdx}, ${sIdx}, 1)">+</button>
-                </div>
-              </td>
-              <td><button class="set-check-btn" type="button" onclick="toggleLiveSetCheck(${exIdx}, ${sIdx})">✓</button></td>
-            </tr>
-          `;
-        }).join("");
-
-        return `
-          <div class="mc-card ${allDone ? "liseret-emerald" : "liseret-diamond"}">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:7px;">
-              <div style="min-width:0; flex:1;">
-                ${ex.superset ? `<span style="background:var(--mc-amethyst); color:#FFF; font-size:0.66rem; font-weight:900; padding:2px 5px; border-radius:3px;">🔗 SUPERSET ${ex.superset}</span> ` : ""}
-                <strong style="font-size:0.9rem;">${ex.name}</strong>
-                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Banc : <strong>${meta.bench}</strong> · Préc. : ${prevTxt}</div>
-                ${ex.note ? `<div style="font-size:0.71rem; color:var(--mc-gold); margin-top:2px;">${ex.note}</div>` : ""}
-              </div>
-              ${renderGolemFrontAndBackSVG(meta.primary, meta.synergists, "mini")}
-            </div>
-            ${hasJumpAlert ? `<div style="margin-top:6px; background:rgba(249,115,22,0.16); border:1px solid var(--mc-lava); border-radius:3px; padding:5px 8px; font-size:0.72rem; color:#FDBA74;">⚠️ <strong>Saut +80 % (2,5 → ${currentW} kg) :</strong> mouvement sensible — démarre à 6–8 reps strictes.</div>` : ""}
-            <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
-              <button class="mc-btn mc-btn-sm mc-btn-diamond" type="button" onclick="openExoDetailModal('${meta.id}', 'gif')">🎞️ GIF</button>
-              <button class="mc-btn mc-btn-sm" type="button" onclick="openExoDetailModal('${meta.id}', 'golem')">🤖 Muscles</button>
-              ${sub ? `<button class="mc-btn mc-btn-sm mc-btn-lava" type="button" onclick="applyExerciseSubstitute(${exIdx})">🔄 Substitut</button>` : ""}
-            </div>
-            <table class="lyfta-table">
-              <thead><tr><th style="width:34px;">Série</th><th style="width:52px;">Préc.</th><th style="width:74px;">Kg</th><th>Reps</th><th style="width:42px;">✓</th></tr></thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-            <div style="display:flex; gap:5px; margin-top:7px;">
-              <button class="mc-btn mc-btn-sm" type="button" onclick="addLiveSet(${exIdx})">➕ Série</button>
-              <select class="form-input" style="padding:4px 6px; font-size:0.74rem;" onchange="activeSession.exercises[${exIdx}].jointStatus = this.value">
-                <option value="🟢 RAS" ${ex.jointStatus === "🟢 RAS" ? "selected" : ""}>🟢 Articulations : RAS</option>
-                <option value="🟡 Vigilance" ${ex.jointStatus === "🟡 Vigilance" ? "selected" : ""}>🟡 Vigilance / Tension</option>
-                <option value="🔴 Douleur" ${ex.jointStatus === "🔴 Douleur" ? "selected" : ""}>🔴 Douleur (Stop/Adapté)</option>
-              </select>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function changeSetKg(exIdx, sIdx, val) {
-      const w = Number(val);
-      const ex = activeSession.exercises[exIdx];
-      const meta = getCatalogByName(ex.name);
-      ex.sets[sIdx].weight = w;
-      for (let i = sIdx + 1; i < ex.sets.length; i++) {
-        if (!ex.sets[i].done) {
-          ex.sets[i].weight = w;
-          if (meta.sensitive && w >= 4.5 && ex.sets[i].reps > 8) ex.sets[i].reps = 8;
-        }
-      }
-      if (meta.sensitive && w >= 4.5 && ex.sets[sIdx].reps > 8) ex.sets[sIdx].reps = 8;
-      renderLiveExercises();
-    }
-
-    function deltaSetRep(exIdx, sIdx, delta) {
-      const s = activeSession.exercises[exIdx].sets[sIdx];
-      s.reps = Math.max(1, Number(s.reps) + delta);
-      renderLiveExercises();
-    }
-
-    function addLiveSet(exIdx) {
-      const ex = activeSession.exercises[exIdx];
-      const last = ex.sets[ex.sets.length - 1] || { weight: 2.5, reps: 10 };
-      ex.sets.push({ weight: last.weight, reps: last.reps, done: false });
-      renderLiveExercises();
-    }
-
-    function applyExerciseSubstitute(exIdx) {
-      const ex = activeSession.exercises[exIdx];
-      const sub = SUBSTITUTES[ex.name];
-      if (!sub) return;
-      ex.name = sub.name;
-      ex.note = `🔄 Substitut : ${sub.reason}`;
-      ex.sets.forEach(s => { if (!s.done) s.weight = sub.weight; });
-      renderLiveExercises();
-    }
-
-    function toggleLiveSetCheck(exIdx, sIdx) {
-      const ex = activeSession.exercises[exIdx];
-      const s = ex.sets[sIdx];
-      s.done = !s.done;
-      renderLiveExercises();
-      if (!s.done || !state.autoRest) return;
-      const meta = getCatalogByName(ex.name);
-      const allSetsFinished = ex.sets.every(item => item.done);
-      if (allSetsFinished) {
-        const nextEx = activeSession.exercises.slice(exIdx + 1).find(e => e.sets.some(item => !item.done));
-        if (nextEx) {
-          const nextMeta = getCatalogByName(nextEx.name);
-          const nextW = nextEx.sets[0].weight;
-          launchRestCountdown({
-            sec: 150, isSwitch: true, kind: "🔄 CHANGEMENT D'EXERCICE & MONTAGE", title: "CHANGEMENT D'EXERCICE",
-            nextName: nextEx.name, detail: `Charge : ${nextW === 0 ? "PDC" : nextW + " kg"} · Banc : ${nextMeta.bench}`,
-            montage: `🔩 Préparer : ${KIT_MONTAGES[nextW] || ""}`
-          });
-        }
-        return;
-      }
-      const nextSetIdx = ex.sets.findIndex(item => !item.done);
-      const nextSet = ex.sets[nextSetIdx];
-      launchRestCountdown({
-        sec: meta.rest || 75, isSwitch: false, kind: `⏱️ REPOS ENTRE SÉRIES (S${nextSetIdx + 1}/${ex.sets.length})`,
-        title: "REPRISE DE SÉRIE", nextName: ex.name,
-        detail: `Série ${nextSetIdx + 1}/${ex.sets.length} · ${nextSet.weight === 0 ? "PDC" : nextSet.weight + " kg"} · Cible ${nextSet.reps} reps`, montage: ""
-      });
-    }
-
-    function launchRestCountdown(info) {
-      clearInterval(restTimerId);
-      restInfo = info;
-      restSecLeft = info.sec;
-      const bar = document.getElementById("floatingRestBar");
-      const kind = document.getElementById("restKindLabel");
-      const target = document.getElementById("restNextTargetLabel");
-      const montage = document.getElementById("restMontageHint");
-      const clock = document.getElementById("restClockText");
-      bar.classList.add("active");
-      bar.classList.toggle("switch-mode", Boolean(info.isSwitch));
-      kind.textContent = info.kind;
-      kind.style.color = info.isSwitch ? "var(--mc-gold)" : "var(--mc-diamond)";
-      target.textContent = `${info.nextName} — ${info.detail}`;
-      if (montage) { montage.textContent = info.montage || ""; montage.style.display = info.montage ? "block" : "none"; }
-      clock.textContent = fmtMMSS(restSecLeft);
-      restTimerId = setInterval(() => {
-        restSecLeft -= 1;
-        if (restSecLeft <= 0) { clearInterval(restTimerId); bar.classList.remove("active"); showTimerDoneCenterModal(); }
-        else clock.textContent = fmtMMSS(restSecLeft);
-      }, 1000);
-    }
-
-    function adjustRestTimer(delta) { restSecLeft = Math.max(5, restSecLeft + delta); document.getElementById("restClockText").textContent = fmtMMSS(restSecLeft); }
-    function dismissRestTimer() { clearInterval(restTimerId); document.getElementById("floatingRestBar").classList.remove("active"); }
-
-    function showTimerDoneCenterModal() {
-      if (!restInfo) return;
-      triggerDoubleBeep();
-      document.getElementById("timerDoneKind").textContent = restInfo.title;
-      document.getElementById("timerDoneNextBox").innerHTML = `
-        <div style="font-size:0.7rem; color:var(--text-muted); font-weight:800;">MOUVEMENT SUIVANT :</div>
-        <div style="font-size:1rem; font-weight:900; color:#FFF; margin:3px 0;">${restInfo.nextName}</div>
-        <div style="font-size:0.8rem; color:var(--mc-gold); font-weight:800;">${restInfo.detail}</div>
-      `;
-      document.getElementById("timerDoneModal").classList.add("open");
-    }
-
-    function closeTimerDoneModal() { document.getElementById("timerDoneModal").classList.remove("open"); }
-    function abortActiveWorkout() {
-      clearInterval(warmupTimerId); clearInterval(sessionTimerId); dismissRestTimer(); activeSession = null;
-      document.getElementById("workoutLiveWrapper").style.display = "none";
-      document.getElementById("workoutLobby").style.display = "block";
-    }
-
-    async function completeAndSaveWorkout() {
-      if (!activeSession) return;
-      clearInterval(sessionTimerId); dismissRestTimer();
-      const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
-      let sessionVol = 0, sessionReps = 0;
-      const rows = [], evoSummary = [];
-      const isExpress = Boolean(activeSession.isExpress);
-      activeSession.exercises.forEach(ex => {
-        const sets = ex.sets.filter(s => s.done || Number(s.reps) > 0);
-        if (!sets.length) return;
-        const meta = getCatalogByName(ex.name);
-        const repsList = sets.map(s => Number(s.reps) || 0);
-        const w = Number(sets[0].weight) || 0;
-        const totR = repsList.reduce((a, b) => a + b, 0);
-        const vol = Math.round(w * totR * (meta.coeff || 1));
-        sessionVol += vol; sessionReps += totR;
-        if (!isExpress) {
-          const nextTarget = computeNextDoubleProgression(ex.name, w, repsList, ex.jointStatus);
-          state.targets[ex.name] = nextTarget;
-          evoSummary.push({ name: ex.name, note: nextTarget.note });
-        }
-        rows.push({ date: todayFR, sessionName: activeSession.name, exercise: ex.name, weight: w, reps: repsList, totalReps: totR, volume: vol, jointStatus: ex.jointStatus });
-      });
-      state.history.push({ date: todayFR, sessionName: activeSession.name, totalVolume: sessionVol, totalReps: sessionReps, rows });
-      persistState();
-      lastFormattedReport = [`⛏️ MCMUSCU — ${todayFR} · ${activeSession.name}`, `🏋️ Tonnage total : ${sessionVol} kg | ${sessionReps} reps`, ...rows.map(r => `- ${r.exercise} (${r.weight} kg) : ${r.reps.join("-")} = ${r.volume} kg`)].join("\n");
-      document.getElementById("sessionSummaryContent").innerHTML = `<div class="mc-card liseret-emerald" style="text-align:center;"><strong>${sessionVol} kg · ${sessionReps} reps</strong></div>`;
-      document.getElementById("sessionSummaryModal").classList.add("open");
-      abortActiveWorkout();
-      renderAllViews();
-    }
-
-    function copySessionSummary() { try { navigator.clipboard.writeText(lastFormattedReport); } catch (e) {} }
-    function closeSummaryModal() { document.getElementById("sessionSummaryModal").classList.remove("open"); switchTab("tab-progress"); }
-
-    function openCoachProgramModal() {
-      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller de Séance";
-      document.getElementById("pickerModalBody").innerHTML = `<p style="font-size:0.78rem;">Programme <strong>${state.programName}</strong> actif.</p><button class="mc-btn mc-btn-emerald mc-btn-block" onclick="closePickerModal()">OK</button>`;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
     function selectMusclePill(muscle) {
       state.selectedMusclePill = muscle;
       persistState();
@@ -2808,8 +2484,65 @@
 
     function closeExoDetailModal() { document.getElementById("exoDetailModal").classList.remove("open"); }
     function copyGifRefName() { try { navigator.clipboard.writeText(document.getElementById("modalGifRefName").textContent); } catch (e) {} }
-    function addCurrentModalExoToRoutine() { closeExoDetailModal(); }
-    function openAddBonusExoModal() {}
+    function addCurrentModalExoToRoutine() {
+      const ex = CATALOG.find(e => e.id === currentModalExoId);
+      closeExoDetailModal();
+      if (!ex || !state.routines.length) return;
+      document.getElementById("pickerModalTitle").textContent = "➕ Choisir la séance cible";
+      document.getElementById("pickerModalBody").innerHTML = state.routines.map(r => `
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-bottom:6px;" onclick="targetRoutineForAdd='${r.id}'; addRoutineExoNow('${ex.name.replace(/'/g, "\\'")}')">
+          ${r.name} (${r.dayLabel})
+        </button>
+      `).join("");
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    let targetRoutineForAdd = null;
+
+    function buildExoPickerHtml(list, fnName) {
+      if (!list.length) {
+        return `<div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:10px;">Aucun exercice trouvé.</div>`;
+      }
+      return list.map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#1B1E26; border:1px solid #353945; border-radius:4px; margin-bottom:5px; font-size:0.76rem;">
+          <div>
+            <strong>${c.name}</strong>
+            <div style="font-size:0.68rem; color:var(--text-muted);">${c.muscle} · ${c.defaultW === 0 ? "PDC" : c.defaultW + " kg"}</div>
+          </div>
+          <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" onclick="${fnName}('${c.name.replace(/'/g, "\\'")}')">+</button>
+        </div>
+      `).join("");
+    }
+
+    function openAddBonusExoModal() {
+      if (!activeSession) return;
+      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un exercice (Finisher / Bonus)";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="bonusSearchInput" class="form-input" placeholder="🔍 Rechercher un exercice..." style="margin-bottom:8px;" oninput="filterBonusExoList()" />
+        <div id="bonusExoListBox" style="max-height:55vh; overflow-y:auto;">${buildExoPickerHtml(CATALOG, "addBonusExoNow")}</div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function filterBonusExoList() {
+      const q = (document.getElementById("bonusSearchInput")?.value || "").toLowerCase();
+      const filtered = CATALOG.filter(c => c.name.toLowerCase().includes(q) || c.muscle.toLowerCase().includes(q));
+      document.getElementById("bonusExoListBox").innerHTML = buildExoPickerHtml(filtered, "addBonusExoNow");
+    }
+
+    function addBonusExoNow(name) {
+      if (!activeSession) return;
+      const c = getCatalogByName(name);
+      activeSession.exercises.push({
+        name: c.name,
+        superset: null,
+        note: "⚡ Exercice ajouté en cours de séance",
+        jointStatus: "🟢 RAS",
+        sets: [0, 1, 2].map(() => ({ weight: c.defaultW, reps: c.min, done: false }))
+      });
+      closePickerModal();
+      renderLiveExercises();
+    }
     function closePickerModal() { document.getElementById("pickerModal").classList.remove("open"); }
     function exportBackupJson() {
       const a = document.createElement("a");
@@ -2934,6 +2667,8 @@
       const histEl = document.getElementById("sessionHistoryContainer");
       if (histEl) {
         histEl.innerHTML = [...state.history].reverse().map(s => {
+          const safeDate = formatDateFR(s.date);
+          const safeName = String(s.sessionName || "Séance").replace(/'/g, "\\'");
           const rowsDetail = (s.rows || []).map(r => `
             <div style="padding:5px 0; border-bottom:1px solid #22252D; font-size:0.74rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2950,7 +2685,7 @@
             <details style="background:#1F222A; border:1px solid #353945; border-radius:4px; padding:8px; margin-bottom:7px;">
               <summary style="cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <div>
-                  <span style="font-size:0.68rem; color:var(--mc-gold); font-weight:800;">📅 ${formatDateFR(s.date)}</span>
+                  <span style="font-size:0.68rem; color:var(--mc-gold); font-weight:800;">📅 ${safeDate}</span>
                   <div style="font-weight:900; font-size:0.86rem;">${s.sessionName}</div>
                 </div>
                 <div style="text-align:right;">
@@ -2958,11 +2693,42 @@
                   <div style="font-size:0.68rem; color:var(--text-muted);">${s.totalReps || 0} reps ▾</div>
                 </div>
               </summary>
-              <div style="margin-top:8px; border-top:1px solid #3A3F4B; padding-top:4px;">${rowsDetail}</div>
+              <div style="margin-top:8px; border-top:1px solid #3A3F4B; padding-top:4px;">
+                ${rowsDetail}
+                <button class="mc-btn mc-btn-red mc-btn-sm mc-btn-block" type="button" style="margin-top:8px;" onclick="askDeleteHistorySession('${safeDate}', '${safeName}')">🗑️ Supprimer cette séance</button>
+              </div>
             </details>
           `;
         }).join("");
       }
+    }
+
+    function askDeleteHistorySession(dateFR, sessionName) {
+      document.getElementById("pickerModalTitle").textContent = "🗑️ Supprimer cette séance ?";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-main);">
+          Voulez-vous vraiment supprimer <strong>${sessionName}</strong> du <strong>${dateFR}</strong> ?<br/>
+          <span style="font-size:0.72rem; color:var(--text-muted);">Elle ne réapparaîtra plus lors des rechargements ou synchronisations.</span>
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button class="mc-btn" type="button" onclick="closePickerModal()">Annuler</button>
+          <button class="mc-btn mc-btn-red" type="button" onclick="confirmDeleteHistorySession('${dateFR}', '${sessionName.replace(/'/g, "\\'")}')">🗑️ Supprimer</button>
+        </div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmDeleteHistorySession(dateFR, sessionName) {
+      const key = `${formatDateFR(dateFR)}_${sessionName}`;
+      if (!Array.isArray(state.deletedHistoryKeys)) state.deletedHistoryKeys = [];
+      if (!state.deletedHistoryKeys.includes(key)) state.deletedHistoryKeys.push(key);
+      state.history = state.history.filter(h => !(formatDateFR(h.date) === formatDateFR(dateFR) && h.sessionName === sessionName));
+      if (Array.isArray(state.unlockedBlocks) && state.unlockedBlocks.length > state.history.length) {
+        state.unlockedBlocks = state.unlockedBlocks.slice(0, state.history.length);
+      }
+      persistState();
+      closePickerModal();
+      renderAllViews();
     }
 
     function renderExerciseChart() {
@@ -3053,14 +2819,6 @@
       } else {
         tip.innerHTML = `<div style="display:flex; align-items:center; gap:10px;">${bigPreview}<div><strong style="color:#FFF; font-size:0.86rem;">${b.name}</strong> · <span style="color:var(--mc-gold);">${b.rarity}</span><br/><span style="color:#D8B4FE;">Débloqué le <strong>${formatDateFR(unlocked.date)}</strong> · <em>${unlocked.sessionName}</em></span></div></div>`;
       }
-    }
-    function renderExerciseChart() {}
-    function setChestFilter(mode) { state.chestFilter = mode; persistState(); renderGearAndChestPage(); }
-    function inspectChestBlock(id) {
-      const b = MC_BLOCKS_64.find(x => x.id === id);
-      const u = (state.unlockedBlocks || []).find(x => x.blockId === id);
-      const tip = document.getElementById("chestTooltipBox");
-      if (tip) tip.innerHTML = u && b ? `<strong>${b.name}</strong> · ${u.sessionName}` : `🔒 Bloc #${id} verrouillé`;
     }
 
     function renderDumbbellKitSVG(weight) {
@@ -3164,13 +2922,173 @@
       }
 
       const urlInput = document.getElementById("sheetUrlField");
-      if (urlInput) urlInput.value = state.sheetUrl || "";
+      if (urlInput) urlInput.value = state.sheetUrl || DEFAULT_SHEET_URL;
       updateGifDbStats();
     }
 
-    function openRenameProgramModal() {}
-    function openCreateRoutineModal() {}
-    function openAddExoToRoutineModal() {}
+    function openRenameProgramModal() {
+      document.getElementById("pickerModalTitle").textContent = "✏️ Renommer mon programme";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="renameProgInput" class="form-input" value="${(state.programName || "PPL 3 mois").replace(/"/g, "&quot;")}" style="margin-bottom:8px;" />
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmRenameProgram()">✅ Enregistrer</button>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmRenameProgram() {
+      const val = (document.getElementById("renameProgInput")?.value || "").trim();
+      if (val) { state.programName = val; persistState(); renderWorkoutLobby(); }
+      closePickerModal();
+    }
+
+    function openCreateRoutineModal() {
+      document.getElementById("pickerModalTitle").textContent = "➕ Créer une nouvelle séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Nom de la séance</label>
+        <input id="newRoutineNameInput" class="form-input" placeholder="Ex: Push C, Full Body..." style="margin:4px 0 8px;" />
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Jour de la semaine</label>
+        <select id="newRoutineDaySel" class="form-input" style="margin:4px 0 8px;">
+          <option value="Lundi">Lundi</option>
+          <option value="Mardi">Mardi</option>
+          <option value="Mercredi">Mercredi</option>
+          <option value="Jeudi">Jeudi</option>
+          <option value="Vendredi">Vendredi</option>
+          <option value="Samedi">Samedi</option>
+          <option value="Dimanche">Dimanche</option>
+          <option value="Libre">Rotation libre</option>
+        </select>
+        <label style="font-size:0.72rem; font-weight:800; color:var(--mc-gold);">Type de séance</label>
+        <select id="newRoutineTypeSel" class="form-input" style="margin:4px 0 10px;">
+          <option value="upper">Haut du corps (Upper)</option>
+          <option value="lower">Bas du corps (Lower)</option>
+        </select>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmCreateRoutine()">✅ Créer la séance</button>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function confirmCreateRoutine() {
+      const name = (document.getElementById("newRoutineNameInput")?.value || "").trim();
+      const dayLabel = document.getElementById("newRoutineDaySel")?.value || "Lundi";
+      const type = document.getElementById("newRoutineTypeSel")?.value || "upper";
+      if (!name) return;
+      state.routines.push({
+        id: "custom-" + Date.now(),
+        dayLabel,
+        name,
+        type,
+        accent: type === "lower" ? "liseret-lava" : "liseret-emerald",
+        exercises: []
+      });
+      persistState();
+      closePickerModal();
+      renderWorkoutLobby();
+    }
+
+    function openAddExoToRoutineModal(routineId) {
+      targetRoutineForAdd = routineId;
+      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un exercice à la séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <input id="bonusSearchInput" class="form-input" placeholder="🔍 Rechercher un exercice..." style="margin-bottom:8px;" oninput="filterRoutineExoList()" />
+        <div id="bonusExoListBox" style="max-height:55vh; overflow-y:auto;">${buildExoPickerHtml(CATALOG, "addRoutineExoNow")}</div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function filterRoutineExoList() {
+      const q = (document.getElementById("bonusSearchInput")?.value || "").toLowerCase();
+      const filtered = CATALOG.filter(c => c.name.toLowerCase().includes(q) || c.muscle.toLowerCase().includes(q));
+      document.getElementById("bonusExoListBox").innerHTML = buildExoPickerHtml(filtered, "addRoutineExoNow");
+    }
+
+    function addRoutineExoNow(name) {
+      const r = state.routines.find(x => x.id === targetRoutineForAdd);
+      const c = getCatalogByName(name);
+      if (r) {
+        r.exercises.push({ name: c.name, sets: 3, reps: [c.min, c.min, c.min], weight: c.defaultW });
+        persistState();
+        renderWorkoutLobby();
+      }
+      closePickerModal();
+    }
+
+    function openCoachProgramModal() {
+      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller de Séance";
+      document.getElementById("pickerModalBody").innerHTML = `
+        <p style="margin:0 0 10px; font-size:0.78rem; color:var(--text-muted);">
+          Programme actuel : <strong style="color:#FFF;">${state.programName || "PPL 3 mois"}</strong> (${state.routines.length} séance(s)).<br/>
+          Choisis un modèle ci-dessous pour générer une séance adaptée à ton kit 9 kg + banc :
+        </p>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="generateCoachRoutine('push')">🔥 Générer une séance Push (Pecs/Épaules/Triceps)</button>
+          <button class="mc-btn mc-btn-diamond mc-btn-block" type="button" onclick="generateCoachRoutine('pull')">🛡️ Générer une séance Pull (Dos/Biceps)</button>
+          <button class="mc-btn mc-btn-lava mc-btn-block" type="button" onclick="generateCoachRoutine('legs')">🦵 Générer une séance Legs &amp; Abdos</button>
+          <button class="mc-btn mc-btn-gold mc-btn-block" type="button" onclick="generateCoachRoutine('full')">⚡ Générer un Full Body Express</button>
+        </div>
+      `;
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function generateCoachRoutine(kind) {
+      const presets = {
+        push: {
+          name: "Push Coach",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-emerald",
+          exercises: [
+            { name: "Développé couché à la barre", sets: 4, reps: [8, 8, 8, 8], weight: 5.0 },
+            { name: "Développé incliné haltères", sets: 3, reps: [10, 10, 10], weight: 4.5 },
+            { name: "Élévations latérales haltères", sets: 3, reps: [12, 12, 12], weight: 2.0 },
+            { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 12], weight: 4.5 }
+          ]
+        },
+        pull: {
+          name: "Pull Coach",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-diamond",
+          exercises: [
+            { name: "Rowing barre buste penché", sets: 4, reps: [10, 10, 10, 10], weight: 7.0 },
+            { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+            { name: "Curl concentration unilatéral", sets: 3, reps: [10, 10, 10], weight: 4.0 },
+            { name: "Curl marteau croisé", sets: 3, reps: [10, 10, 10], weight: 4.5 }
+          ]
+        },
+        legs: {
+          name: "Legs & Core Coach",
+          dayLabel: "Libre",
+          type: "lower",
+          accent: "liseret-lava",
+          exercises: [
+            { name: "Squat gobelet tempo lent", sets: 3, reps: [10, 10, 10], weight: 9.0 },
+            { name: "Soulevé de terre roumain (RDL)", sets: 4, reps: [10, 10, 10, 10], weight: 5.0 },
+            { name: "Fentes bulgares (pied sur banc)", sets: 3, reps: [10, 10, 10], weight: 0 },
+            { name: "Crunch lesté sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 }
+          ]
+        },
+        full: {
+          name: "Full Body Express",
+          dayLabel: "Libre",
+          type: "upper",
+          accent: "liseret-gold",
+          exercises: [
+            { name: "Développé couché haltères", sets: 3, reps: [10, 10, 10], weight: 4.5 },
+            { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+            { name: "Squat gobelet tempo lent", sets: 3, reps: [12, 12, 12], weight: 9.0 },
+            { name: "Gainage planche (secondes)", sets: 3, reps: [45, 45, 45], weight: 0 }
+          ]
+        }
+      };
+
+      const tpl = presets[kind];
+      if (!tpl) return;
+      state.routines.push({ id: "coach-" + Date.now(), ...tpl });
+      persistState();
+      closePickerModal();
+      renderWorkoutLobby();
+    }
+
     function switchTab(tabId) {
       document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
