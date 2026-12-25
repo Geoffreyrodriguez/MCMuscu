@@ -32,6 +32,7 @@
       --font-mono: "Cascadia Code", "Consolas", monospace;
     }
 
+    /* Corrigé : * au lieu de - */
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
@@ -987,6 +988,16 @@
     let hasanDatasetList = [];
     let hasanDatasetReady = false;
 
+    /* Variables du lecteur de séance en direct (rétablies) */
+    let activeSession = null;
+    let warmupInterval = null;
+    let warmupSeconds = 0;
+    let sessionInterval = null;
+    let sessionSeconds = 0;
+    let restInterval = null;
+    let restRemaining = 0;
+    let lastSummaryReportText = "";
+
     async function loadHasaneyldrmDataset() {
       try {
         const res = await fetch(EX_DATASET_BASE + "data/exercises.json");
@@ -1083,14 +1094,6 @@
       6.5: "4 × 1,25 kg + 2 × 1,0 kg (unilatéral / barre)",
       7:   "2 × 1,25 kg + 4 × 1,0 kg (unilatéral / barre)",
       9:   "4 × 1,25 kg + 4 × 1,0 kg (tous les disques sur 1 axe)"
-    };
-
-    const SUBSTITUTES = {
-      "Pompes prise neutre (sur haltères)": { name: "Développé couché haltères", weight: 4.5, reason: "Évite que les haltères rondes roulent" },
-      "Rowing coudes ouverts en appui": { name: "Rowing 1 bras coude ouvert en appui", weight: 2.5, reason: "Meilleure liberté d'épaule en unilatéral" },
-      "Curl incliné sur banc": { name: "Curl concentration unilatéral", weight: 4.0, reason: "Soulage l'étirement du coude gauche" },
-      "Extension triceps nuque unilatérale": { name: "Extension triceps nuque (2 mains)", weight: 4.5, reason: "Équilibre les deux bras sans surcharger un coude" },
-      "Développé incliné haltères": { name: "Développé couché haltères", weight: 4.5, reason: "Alternative banc plat si l'épaule fatigue" }
     };
 
     const CATALOG = [
@@ -1574,22 +1577,6 @@
       });
     }
 
-    async function saveGifBlobToDB(exoId, fileBlob) {
-      try {
-        const db = await openGifDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(GIF_STORE, "readwrite");
-          tx.objectStore(GIF_STORE).put(fileBlob, exoId);
-          tx.oncomplete = () => {
-            gifBlobCache[exoId] = URL.createObjectURL(fileBlob);
-            updateGifDbStats();
-            resolve(true);
-          };
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) { return false; }
-    }
-
     async function loadAllGifBlobsFromDB() {
       try {
         const db = await openGifDB();
@@ -1744,8 +1731,8 @@
     }
 
     function fmtMMSS(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
@@ -1819,14 +1806,6 @@
       };
     }
 
-    function getLastExerciseRow(exName) {
-      for (let i = state.history.length - 1; i >= 0; i--) {
-        const found = state.history[i].rows.find(r => r.exercise === exName);
-        if (found) return found;
-      }
-      return null;
-    }
-
     function refreshHeaderHud() {
       const blocksCount = Array.isArray(state.unlockedBlocks) ? state.unlockedBlocks.length : 0;
       const level = blocksCount;
@@ -1856,19 +1835,16 @@
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
       const p = 32;
-
       ctx.fillStyle = "#1B1D22";
       ctx.fillRect(0, 0, 512, 512);
       ctx.fillStyle = "#2B2B2B";
       ctx.fillRect(p, p, 14 * p, 14 * p);
-
       ctx.fillStyle = "#17DD62";
       ctx.fillRect(0, 0, 512, p / 2);
       ctx.fillRect(0, 0, p / 2, 512);
       ctx.fillStyle = "#0D0E11";
       ctx.fillRect(0, 512 - p / 2, 512, p / 2);
       ctx.fillRect(512 - p / 2, 0, p / 2, 512);
-
       const pixels = [
         [3, 2, "#38BDF8"], [4, 2, "#38BDF8"], [5, 2, "#17DD62"], [6, 2, "#17DD62"], [7, 2, "#38BDF8"], [8, 2, "#38BDF8"],
         [2, 3, "#38BDF8"], [9, 3, "#17DD62"], [10, 3, "#38BDF8"],
@@ -1882,7 +1858,6 @@
         ctx.fillStyle = color;
         ctx.fillRect(gx * p, gy * p, p, p);
       });
-
       ctx.fillStyle = "#121212";
       ctx.fillRect(7 * p, 11 * p, 7 * p, 3 * p);
       ctx.strokeStyle = "#FACC15";
@@ -1893,7 +1868,6 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("MC", 10.5 * p, 12.6 * p);
-
       return canvas.toDataURL("image/png");
     }
 
@@ -1939,14 +1913,8 @@
           <rect x="1" y="10" width="2" height="3" fill="#92400E"/>
         </svg>
       `;
-
-      if (btn) {
-        btn.innerHTML = `<img src="${activeLogo}" alt="MCMuscu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />${fallbackSvg}`;
-      }
-      if (prev) {
-        prev.innerHTML = `<img src="${activeLogo}" alt="Aperçu logo" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='${getDefaultMinecraftLogoDataUrl()}'" />`;
-      }
-
+      if (btn) btn.innerHTML = `<img src="${activeLogo}" alt="MCMuscu" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />${fallbackSvg}`;
+      if (prev) prev.innerHTML = `<img src="${activeLogo}" alt="Aperçu logo" style="width:100%; height:100%; object-fit:cover;" onerror="this.src='${getDefaultMinecraftLogoDataUrl()}'" />`;
       if (state.customLogoDataUrl) {
         const appleLink = document.getElementById("appAppleIcon");
         const favLink = document.getElementById("appFavIcon");
@@ -1971,9 +1939,7 @@
         display: "standalone",
         background_color: "#121212",
         theme_color: "#1B1D22",
-        icons: [
-          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
-        ]
+        icons: [{ src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }]
       }, null, 2);
 
       setTimeout(() => {
@@ -1987,9 +1953,7 @@
       }, 350);
 
       const fb = document.getElementById("logoStatusFeedback");
-      if (fb) {
-        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dossier Netlify à côté de index.html.";
-      }
+      if (fb) fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dossier Netlify à côté de index.html.";
     }
 
     function openCustomLogoModal() {
@@ -2001,19 +1965,11 @@
         </div>
         <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
           <strong>Étape 1 :</strong> Choisis ton image (Canva, PNG, JPG).<br/>
-          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur Netlify avec <code>index.html</code> pour que l'icône apparaisse sur ton Pixel 9.
+          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur Netlify avec <code>index.html</code>.
         </p>
-        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="closePickerModal(); document.getElementById('customLogoInput').click();">
-          📁 1. Importer mon logo
-        </button>
-        <button class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:6px;" onclick="downloadCustomIconPack()">
-          ⬇️ 2. Télécharger icon-512.png + manifest.json
-        </button>
-        ${state.customLogoDataUrl ? `
-          <button class="mc-btn mc-btn-red mc-btn-block" type="button" style="margin-top:6px;" onclick="resetCustomLogo(); closePickerModal();">
-            ↺ Revenir au logo par défaut
-          </button>
-        ` : ""}
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="closePickerModal(); document.getElementById('customLogoInput').click();">📁 1. Importer mon logo</button>
+        <button class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:6px;" onclick="downloadCustomIconPack()">⬇️ 2. Télécharger icon-512.png + manifest.json</button>
+        ${state.customLogoDataUrl ? `<button class="mc-btn mc-btn-red mc-btn-block" type="button" style="margin-top:6px;" onclick="resetCustomLogo(); closePickerModal();">↺ Revenir au logo par défaut</button>` : ""}
       `;
       document.getElementById("pickerModal").classList.add("open");
     }
@@ -2104,9 +2060,7 @@
           });
 
           const deletedSet = new Set(state.deletedHistoryKeys || []);
-          const sheetList = Object.values(map).filter(
-            s => !deletedSet.has(`${formatDateFR(s.date)}_${s.sessionName}`)
-          );
+          const sheetList = Object.values(map).filter(s => !deletedSet.has(`${formatDateFR(s.date)}_${s.sessionName}`));
           const merged = [...sheetList];
           state.history.forEach(loc => {
             const key = `${formatDateFR(loc.date)}_${loc.sessionName}`;
@@ -2122,7 +2076,6 @@
           });
           state.history = merged;
 
-          // Déblocage automatique des blocs manquants (1 bloc = 1 séance, 1 niveau = 1 bloc)
           if (!Array.isArray(state.unlockedBlocks)) state.unlockedBlocks = [];
           const ownedIds = new Set(state.unlockedBlocks.map(u => u.blockId));
           const targetBlocks = Math.min(64, state.history.length);
@@ -2178,30 +2131,20 @@
       const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
       const dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
       const todayName = dayNames[new Date().getDay()];
-
-      // 1. Si une séance est prévue aujourd'hui et pas encore faite aujourd'hui -> on la propose
       const todayRoutine = state.routines.find(r => String(r.dayLabel || "").toLowerCase() === todayName.toLowerCase());
       const doneTodayNames = new Set(
         (state.history || [])
           .filter(h => formatDateFR(h.date) === todayFR)
           .map(h => String(h.sessionName || "").toLowerCase())
       );
-
-      if (todayRoutine && !doneTodayNames.has(todayRoutine.name.toLowerCase())) {
-        return todayRoutine;
-      }
-
-      // 2. Sinon, on prend la séance qui suit la dernière séance validée dans l'historique
+      if (todayRoutine && !doneTodayNames.has(todayRoutine.name.toLowerCase())) return todayRoutine;
       if (state.history && state.history.length > 0) {
         for (let i = state.history.length - 1; i >= 0; i--) {
           const lastName = String(state.history[i].sessionName || "").toLowerCase();
           const idx = state.routines.findIndex(r => lastName.includes(r.name.toLowerCase()));
-          if (idx !== -1) {
-            return state.routines[(idx + 1) % state.routines.length];
-          }
+          if (idx !== -1) return state.routines[(idx + 1) % state.routines.length];
         }
       }
-
       return state.routines[0];
     }
 
@@ -2210,7 +2153,6 @@
       const progStrip = document.getElementById("programHeaderStrip");
       const progTitleEl = document.getElementById("programTitleLabel");
       const progName = (state.programName || "PPL 3 mois").trim();
-
       if (progTitleEl) progTitleEl.textContent = `📋 ${progName} ✏️`;
 
       if (!state.routines || state.routines.length === 0) {
@@ -2296,6 +2238,390 @@
           </div>
         `;
       }).join("");
+    }
+
+    /* =====================================================================
+       FONCTIONS DU LECTEUR DE SÉANCE EN DIRECT (RÉTABLIES)
+       ===================================================================== */
+    function launchWorkout(routineId, isExpress = false) {
+      const r = state.routines.find(item => item.id === routineId);
+      if (!r) return;
+
+      activeSession = {
+        routineId: r.id,
+        name: isExpress ? `${r.name} (Express)` : r.name,
+        isExpress,
+        startTime: Date.now(),
+        exercises: (r.exercises || []).map(ex => {
+          const tgt = state.targets[ex.name];
+          const baseW = tgt ? tgt.weight : (ex.weight ?? 0);
+          const baseReps = tgt && Array.isArray(tgt.reps) && tgt.reps.length ? tgt.reps : (Array.isArray(ex.reps) ? ex.reps : [10, 10, 10]);
+          const targetSetsCount = isExpress ? Math.min(2, baseReps.length || 2) : (ex.sets || baseReps.length || 3);
+          const sets = [];
+          for (let i = 0; i < targetSetsCount; i++) {
+            sets.push({
+              weight: Number(baseW) || 0,
+              reps: Number(baseReps[i] ?? baseReps[baseReps.length - 1] ?? 10),
+              done: false
+            });
+          }
+          return {
+            name: ex.name,
+            superset: ex.superset || null,
+            note: tgt?.note || "",
+            jointStatus: "🟢 RAS",
+            sets
+          };
+        })
+      };
+
+      document.getElementById("workoutLobby").style.display = "none";
+      document.getElementById("workoutLiveWrapper").style.display = "block";
+      document.getElementById("warmupStage").style.display = "block";
+      document.getElementById("setsStage").style.display = "none";
+
+      // Checklist d'échauffement dynamique
+      const checklist = [
+        "Rotations articulaires (épaules, coudes, poignets)",
+        "Activation des omoplates & dos (20 reps à vide)",
+        "Montée en rythme / mobilité hanches & genoux",
+        "1 série légère de chauffe sur le 1er exercice"
+      ];
+      document.getElementById("warmupChecklistBox").innerHTML = checklist.map(txt => `
+        <label class="warmup-check"><input type="checkbox" /><span>${txt}</span></label>
+      `).join("");
+
+      const firstExo = activeSession.exercises[0];
+      const firstBox = document.getElementById("warmupFirstExoBox");
+      if (firstExo && firstBox) {
+        const meta = getCatalogByName(firstExo.name);
+        firstBox.innerHTML = `
+          <div style="font-size:0.7rem; font-weight:900; color:var(--mc-gold); text-transform:uppercase;">1er exercice à préparer</div>
+          <div style="font-weight:900; font-size:0.9rem; margin-top:2px;">${firstExo.name}</div>
+          <div style="font-size:0.73rem; color:var(--text-muted); margin-top:2px;">
+            Charge cible : <strong style="color:var(--mc-emerald);">${firstExo.sets[0]?.weight === 0 ? "PDC" : firstExo.sets[0]?.weight + " kg"}</strong> · Banc : ${meta.bench}
+          </div>
+        `;
+      } else if (firstBox) {
+        firstBox.innerHTML = `<div style="font-size:0.76rem; color:var(--text-muted);">Aucun exercice dans cette séance (tu pourras en ajouter).</div>`;
+      }
+
+      // Chrono échauffement
+      clearInterval(warmupInterval);
+      warmupSeconds = 0;
+      document.getElementById("warmupClockDisplay").textContent = "00:00";
+      document.getElementById("warmupProgressFill").style.width = "0%";
+      warmupInterval = setInterval(() => {
+        warmupSeconds++;
+        document.getElementById("warmupClockDisplay").textContent = fmtMMSS(warmupSeconds);
+        const pct = Math.min(100, Math.round((warmupSeconds / 360) * 100));
+        document.getElementById("warmupProgressFill").style.width = `${pct}%`;
+      }, 1000);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startMainSetsPhase() {
+      if (!activeSession) return;
+      clearInterval(warmupInterval);
+      document.getElementById("warmupStage").style.display = "none";
+      document.getElementById("setsStage").style.display = "block";
+      document.getElementById("liveRoutineName").textContent = activeSession.name;
+
+      const toggleBtn = document.getElementById("autoRestToggleBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = `⏱️ Auto-Repos: ${state.autoRest ? "ON" : "OFF"}`;
+        toggleBtn.classList.toggle("mc-btn-diamond", Boolean(state.autoRest));
+      }
+
+      clearInterval(sessionInterval);
+      sessionSeconds = 0;
+      document.getElementById("liveSessionTimer").textContent = "00:00:00";
+      sessionInterval = setInterval(() => {
+        sessionSeconds++;
+        document.getElementById("liveSessionTimer").textContent = fmtHHMMSS(sessionSeconds);
+      }, 1000);
+
+      renderLiveExercises();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleAutoRest() {
+      state.autoRest = !state.autoRest;
+      persistState();
+      const toggleBtn = document.getElementById("autoRestToggleBtn");
+      if (toggleBtn) {
+        toggleBtn.textContent = `⏱️ Auto-Repos: ${state.autoRest ? "ON" : "OFF"}`;
+        toggleBtn.classList.toggle("mc-btn-diamond", state.autoRest);
+      }
+    }
+
+    function renderLiveExercises() {
+      if (!activeSession) return;
+      const container = document.getElementById("liveExercisesContainer");
+      if (!activeSession.exercises.length) {
+        container.innerHTML = `<div class="mc-card" style="text-align:center; color:var(--text-muted); font-size:0.8rem;">Aucun exercice pour le moment. Touche « Ajouter un exercice » ci-dessous.</div>`;
+        return;
+      }
+
+      container.innerHTML = activeSession.exercises.map((ex, ei) => {
+        const meta = getCatalogByName(ex.name);
+        const rowsHtml = ex.sets.map((s, si) => `
+          <tr class="lyfta-row ${s.done ? "done-row" : ""}">
+            <td style="font-weight:900; color:var(--text-muted);">${si + 1}</td>
+            <td>
+              <select class="kg-select" onchange="updateLiveSetWeight(${ei}, ${si}, this.value)">
+                ${KIT_WEIGHTS.map(w => `<option value="${w}" ${Number(s.weight) === w ? "selected" : ""}>${w === 0 ? "PDC" : w + " kg"}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <div class="rep-stepper">
+                <button class="rep-btn" type="button" onclick="adjustLiveSetReps(${ei}, ${si}, -1)">−</button>
+                <span class="rep-num">${s.reps}</span>
+                <button class="rep-btn" type="button" onclick="adjustLiveSetReps(${ei}, ${si}, 1)">+</button>
+              </div>
+            </td>
+            <td>
+              <button class="set-check-btn" type="button" onclick="toggleLiveSetDone(${ei}, ${si})">${s.done ? "✓" : "○"}</button>
+            </td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="mc-card liseret-diamond">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div>
+                <div style="font-weight:900; font-size:0.94rem; cursor:pointer;" onclick="openExoDetailModal('${meta.id}', 'golem')">${ex.name}</div>
+                <div style="font-size:0.7rem; color:var(--mc-diamond); font-weight:700;">${meta.bench} · ${meta.mode} · Repos ${meta.rest}s</div>
+                ${ex.note ? `<div style="font-size:0.69rem; color:var(--mc-emerald); margin-top:2px;">${ex.note}</div>` : ""}
+              </div>
+              <select class="form-input" style="width:auto; padding:3px 5px; font-size:0.68rem;" onchange="updateLiveJointStatus(${ei}, this.value)">
+                <option value="🟢 RAS" ${ex.jointStatus === "🟢 RAS" ? "selected" : ""}>🟢 RAS</option>
+                <option value="🟡 Vigilance" ${ex.jointStatus === "🟡 Vigilance" ? "selected" : ""}>🟡 Vigilance</option>
+                <option value="🔴 Douleur" ${ex.jointStatus === "🔴 Douleur" ? "selected" : ""}>🔴 Douleur</option>
+              </select>
+            </div>
+            <table class="lyfta-table">
+              <thead><tr><th>Sér.</th><th>Charge</th><th>Reps</th><th>OK</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <button class="mc-btn mc-btn-sm" type="button" style="flex:1;" onclick="addLiveSet(${ei})">+ Série</button>
+              <button class="mc-btn mc-btn-sm" type="button" onclick="openExoDetailModal('${meta.id}', 'gif')">🎞️ GIF</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateLiveSetWeight(ei, si, val) {
+      if (!activeSession) return;
+      activeSession.exercises[ei].sets[si].weight = Number(val) || 0;
+    }
+
+    function adjustLiveSetReps(ei, si, delta) {
+      if (!activeSession) return;
+      const s = activeSession.exercises[ei].sets[si];
+      s.reps = Math.max(0, (Number(s.reps) || 0) + delta);
+      renderLiveExercises();
+    }
+
+    function updateLiveJointStatus(ei, val) {
+      if (!activeSession) return;
+      activeSession.exercises[ei].jointStatus = val;
+    }
+
+    function addLiveSet(ei) {
+      if (!activeSession) return;
+      const ex = activeSession.exercises[ei];
+      const last = ex.sets[ex.sets.length - 1] || { weight: 0, reps: 10 };
+      ex.sets.push({ weight: last.weight, reps: last.reps, done: false });
+      renderLiveExercises();
+    }
+
+    function toggleLiveSetDone(ei, si) {
+      if (!activeSession) return;
+      const ex = activeSession.exercises[ei];
+      const s = ex.sets[si];
+      s.done = !s.done;
+      renderLiveExercises();
+
+      if (s.done && state.autoRest) {
+        const meta = getCatalogByName(ex.name);
+        const isLastSetOfExo = si === ex.sets.length - 1;
+        const nextExo = activeSession.exercises[ei + 1];
+        if (isLastSetOfExo && nextExo) {
+          startRestTimer(meta.rest || 90, `🔄 Prochain exo : ${nextExo.name}`, true, nextExo.sets[0]?.weight);
+        } else {
+          startRestTimer(meta.rest || 90, `Série ${si + 2} · ${ex.name}`, false, s.weight);
+        }
+      }
+    }
+
+    function startRestTimer(seconds, nextLabel, isSwitch = false, nextWeight = 0) {
+      clearInterval(restInterval);
+      restRemaining = Math.max(5, Number(seconds) || 90);
+
+      const bar = document.getElementById("floatingRestBar");
+      bar.classList.add("active");
+      bar.classList.toggle("switch-mode", isSwitch);
+
+      document.getElementById("restKindLabel").textContent = isSwitch ? "🔄 TRANSITION D'EXERCICE" : "⏱️ REPOS ENTRE SÉRIES";
+      document.getElementById("restNextTargetLabel").textContent = nextLabel || "";
+      document.getElementById("restMontageHint").textContent = nextWeight > 0 ? `🔩 ${nextWeight} kg : ${KIT_MONTAGES[nextWeight] || ""}` : "PDC";
+      document.getElementById("restClockText").textContent = fmtMMSS(restRemaining);
+
+      restInterval = setInterval(() => {
+        restRemaining--;
+        document.getElementById("restClockText").textContent = fmtMMSS(restRemaining);
+        if (restRemaining <= 0) {
+          clearInterval(restInterval);
+          bar.classList.remove("active");
+          triggerDoubleBeep();
+          try { if (navigator.vibrate) navigator.vibrate([150, 80, 150]); } catch (e) {}
+          document.getElementById("timerDoneKind").textContent = isSwitch ? "🔄 C'est l'heure de changer d'exercice !" : "💪 Série suivante prête !";
+          document.getElementById("timerDoneNextBox").innerHTML = `<strong>${nextLabel}</strong>${nextWeight > 0 ? `<div style="font-size:0.74rem; color:var(--mc-gold); margin-top:4px;">🔩 ${nextWeight} kg — ${KIT_MONTAGES[nextWeight] || ""}</div>` : ""}`;
+          document.getElementById("timerDoneModal").classList.add("open");
+        }
+      }, 1000);
+    }
+
+    function adjustRestTimer(delta) {
+      restRemaining = Math.max(0, restRemaining + delta);
+      document.getElementById("restClockText").textContent = fmtMMSS(restRemaining);
+    }
+
+    function dismissRestTimer() {
+      clearInterval(restInterval);
+      document.getElementById("floatingRestBar").classList.remove("active");
+    }
+
+    function closeTimerDoneModal() {
+      document.getElementById("timerDoneModal").classList.remove("open");
+    }
+
+    function abortActiveWorkout() {
+      clearInterval(warmupInterval);
+      clearInterval(sessionInterval);
+      dismissRestTimer();
+      activeSession = null;
+      document.getElementById("workoutLiveWrapper").style.display = "none";
+      document.getElementById("workoutLobby").style.display = "block";
+    }
+
+    function completeAndSaveWorkout() {
+      if (!activeSession) return;
+      clearInterval(warmupInterval);
+      clearInterval(sessionInterval);
+      dismissRestTimer();
+
+      const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
+      let totalVol = 0;
+      let totalReps = 0;
+      const rows = [];
+
+      activeSession.exercises.forEach(ex => {
+        const meta = getCatalogByName(ex.name);
+        const doneSets = ex.sets.filter(s => s.done);
+        const usedSets = doneSets.length ? doneSets : ex.sets;
+        if (!usedSets.length) return;
+
+        const maxW = Math.max(...usedSets.map(s => Number(s.weight) || 0));
+        const repsArr = usedSets.map(s => Number(s.reps) || 0);
+        const sumReps = repsArr.reduce((a, b) => a + b, 0);
+        const vol = Math.round(usedSets.reduce((a, s) => a + (Number(s.weight) || 0) * (Number(s.reps) || 0) * (meta.coeff || 1), 0));
+
+        totalReps += sumReps;
+        totalVol += vol;
+        rows.push({
+          exercise: ex.name,
+          weight: maxW,
+          reps: repsArr,
+          totalReps: sumReps,
+          volume: vol,
+          jointStatus: ex.jointStatus || "🟢 RAS"
+        });
+
+        // Mise à jour de la double progression
+        state.targets[ex.name] = computeNextDoubleProgression(ex.name, maxW, repsArr, ex.jointStatus);
+      });
+
+      const savedSession = {
+        date: todayFR,
+        sessionName: activeSession.name,
+        totalVolume: totalVol,
+        totalReps,
+        rows
+      };
+
+      state.history.push(savedSession);
+
+      // Déblocage d'un bloc Minecraft
+      if (!Array.isArray(state.unlockedBlocks)) state.unlockedBlocks = [];
+      const owned = new Set(state.unlockedBlocks.map(u => u.blockId));
+      const newBlock = MC_BLOCKS_64.find(b => !owned.has(b.id));
+      if (newBlock) {
+        state.unlockedBlocks.push({
+          blockId: newBlock.id,
+          date: todayFR,
+          sessionName: `${activeSession.name} (${totalVol.toLocaleString("fr-FR")} kg)`
+        });
+      }
+
+      // Envoi asynchrone vers Google Sheet si configuré
+      if (state.sheetUrl) {
+        const payload = { date: todayFR, sessionName: activeSession.name, rows };
+        state.pendingSync = state.pendingSync || [];
+        state.pendingSync.push(payload);
+        flushPendingQueue();
+      }
+
+      lastSummaryReportText = `🏆 ${activeSession.name} (${todayFR})\nTonnage : ${totalVol.toLocaleString("fr-FR")} kg | Reps : ${totalReps}\n` +
+        rows.map(r => `- ${r.exercise} : ${r.weight === 0 ? "PDC" : r.weight + " kg"} · [${r.reps.join("-")}] (${r.volume} kg)`).join("\n");
+
+      document.getElementById("sessionSummaryContent").innerHTML = `
+        <div class="mc-card liseret-emerald" style="margin-bottom:8px;">
+          <div style="font-weight:900; font-size:0.96rem;">${activeSession.name} · ${todayFR}</div>
+          <div style="font-size:0.82rem; color:var(--mc-gold); margin-top:3px;">
+            Tonnage : <strong>${totalVol.toLocaleString("fr-FR")} kg</strong> · Reps : <strong>${totalReps}</strong>
+          </div>
+          ${newBlock ? `<div style="font-size:0.78rem; color:var(--mc-diamond); margin-top:4px;">🎁 Nouveau bloc débloqué : <strong>${newBlock.name}</strong> (${newBlock.rarity}) !</div>` : ""}
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">
+          ${rows.map(r => `<div style="padding:3px 0; border-bottom:1px solid #22252D;"><strong>${r.exercise}</strong> — ${r.weight === 0 ? "PDC" : r.weight + " kg"} · ${r.reps.join("-")} (${r.volume} kg)</div>`).join("")}
+        </div>
+      `;
+
+      activeSession = null;
+      document.getElementById("workoutLiveWrapper").style.display = "none";
+      document.getElementById("workoutLobby").style.display = "block";
+      persistState();
+      renderAllViews();
+      document.getElementById("sessionSummaryModal").classList.add("open");
+    }
+
+    function copySessionSummary() {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      const btn = document.getElementById("copySummaryBtn");
+      if (btn) { btn.textContent = "✅ Rapport copié !"; setTimeout(() => { btn.textContent = "📋 Copier le rapport complet"; }, 2000); }
+    }
+
+    function closeSummaryModal() {
+      document.getElementById("sessionSummaryModal").classList.remove("open");
+      switchTab("tab-progress");
+    }
+
+    function removeExoFromRoutine(routineId, idx) {
+      const r = state.routines.find(x => x.id === routineId);
+      if (!r) return;
+      r.exercises.splice(idx, 1);
+      persistState();
+      renderWorkoutLobby();
     }
 
     function askDeleteRoutine(routineId) {
@@ -2434,7 +2760,6 @@
     function renderModalGifPreview(ex) {
       const box = document.getElementById("modalGifPreviewArea");
       const instBox = document.getElementById("modalFrInstructionsBox");
-
       const match = findDatasetMatch(ex);
       const datasetGifUrl = match && match.gif_url ? EX_DATASET_BASE + match.gif_url : "";
       const datasetThumbUrl = match && match.image ? EX_DATASET_BASE + match.image : "";
@@ -2483,7 +2808,6 @@
     }
 
     function closeExoDetailModal() { document.getElementById("exoDetailModal").classList.remove("open"); }
-    function copyGifRefName() { try { navigator.clipboard.writeText(document.getElementById("modalGifRefName").textContent); } catch (e) {} }
     function addCurrentModalExoToRoutine() {
       const ex = CATALOG.find(e => e.id === currentModalExoId);
       closeExoDetailModal();
@@ -2500,9 +2824,7 @@
     let targetRoutineForAdd = null;
 
     function buildExoPickerHtml(list, fnName) {
-      if (!list.length) {
-        return `<div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:10px;">Aucun exercice trouvé.</div>`;
-      }
+      if (!list.length) return `<div style="font-size:0.76rem; color:var(--text-muted); text-align:center; padding:10px;">Aucun exercice trouvé.</div>`;
       return list.map(c => `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; background:#1B1E26; border:1px solid #353945; border-radius:4px; margin-bottom:5px; font-size:0.76rem;">
           <div>
@@ -2550,6 +2872,7 @@
       a.download = "MCMuscu_backup.json";
       a.click();
     }
+
     function renderProgressPage() {
       const totalSessions = state.history.length;
       const totalVol = state.history.reduce((a, s) => a + (Number(s.totalVolume) || 0), 0);
@@ -2601,10 +2924,7 @@
       if (hmEl) {
         hmEl.innerHTML = `
           ${renderGolemFrontAndBackSVG(sortedZones.slice(0, 3).map(z => z[0]), sortedZones.slice(3, 6).map(z => z[0]), "heat", "")}
-          <div class="legend-row">
-            <span><i class="dot-pri"></i>Zones dominantes</span>
-            <span><i class="dot-syn"></i>Zones secondaires</span>
-          </div>
+          <div class="legend-row"><span><i class="dot-pri"></i>Zones dominantes</span><span><i class="dot-syn"></i>Zones secondaires</span></div>
           <div style="margin-top:8px;">
             ${Object.entries(muscleVols).sort((a, b) => b[1] - a[1]).map(([mName, vol]) => {
               const pct = Math.round((vol / sumAll) * 100);
