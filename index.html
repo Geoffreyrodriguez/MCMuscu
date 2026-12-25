@@ -56,7 +56,6 @@
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
     }
 
-    /* EN-TÊTE COLLANT MINECRAFT & HUD XP */
     .mc-header {
       position: sticky;
       top: 0;
@@ -167,7 +166,6 @@
       transition: width 0.35s ease;
     }
 
-    /* CONTENEURS & CARTES PIERRE TAILLÉE */
     .main-view { padding: 10px 11px; }
     .tab-page { display: none; }
     .tab-page.active { display: block; }
@@ -208,7 +206,6 @@
     .liseret-amethyst{ border-left: 5px solid var(--mc-amethyst); }
     .liseret-red     { border-left: 5px solid var(--mc-redstone); }
 
-    /* TIROIRS REPLIABLES PROPRES (<details>) */
     details.mc-drawer {
       background: var(--bg-stone);
       border-top: 2px solid var(--border-light);
@@ -266,7 +263,6 @@
     }
     details.mc-subdrawer > summary::-webkit-details-marker { display: none; }
 
-    /* PILULES DE FILTRE RAPIDE */
     .pill-row {
       display: flex;
       gap: 5px;
@@ -293,7 +289,6 @@
       border-color: #22C55E;
     }
 
-    /* BOUTONS MINECRAFT */
     .mc-btn {
       background: #3A3F4B;
       color: #FFF;
@@ -320,7 +315,6 @@
     .mc-btn-sm      { padding: 5px 8px; font-size: 0.72rem; }
     .mc-btn-block   { width: 100%; }
 
-    /* DOUBLE SILHOUETTE GOLEM DE FER (FACE + DOS) */
     .golem-duo-mini {
       background: #14161D;
       border: 1px solid #0B0C0F;
@@ -359,7 +353,6 @@
     .dot-pri { display:inline-block; width:9px; height:9px; background:var(--mc-redstone); border-radius:2px; margin-right:4px; }
     .dot-syn { display:inline-block; width:9px; height:9px; background:var(--mc-lava); border-radius:2px; margin-right:4px; }
 
-    /* PHASE 1 : ÉCHAUFFEMENT */
     .warmup-panel {
       background: var(--bg-deepslate);
       border: 2px solid var(--mc-lava);
@@ -391,7 +384,6 @@
     }
     .warmup-check input { width: 19px; height: 19px; accent-color: var(--mc-emerald); }
 
-    /* LECTEUR TABULAIRE ZÉRO CLAVIER */
     .reader-top-bar {
       background: var(--bg-deepslate);
       border: 2px solid var(--border-light);
@@ -491,7 +483,6 @@
       color: #052E16;
     }
 
-    /* MINUTEUR FLOTTANT & MODALE CENTRALE ASSOMBRIE */
     .rest-bar {
       position: fixed;
       bottom: 66px;
@@ -539,7 +530,6 @@
       padding: 14px;
     }
 
-    /* CARROUSEL EXERCICE : SLIDE 1 GOLEM / SLIDE 2 STUDIO GIF BLANC PUR */
     .carousel-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -568,7 +558,6 @@
       background: #FFFFFF;
     }
 
-    /* COFFRE 64 BLOCS PIXEL-ART */
     .chest-8x8 {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -596,7 +585,6 @@
       color: #F3F4F6;
     }
 
-    /* NAVIGATION BASSE FIXE */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -645,7 +633,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- EN-TÊTE COLLANT MINECRAFT & HUD XP -->
     <header class="mc-header">
       <div class="mc-top-row">
         <div class="brand-box">
@@ -672,8 +659,8 @@
 
       <button id="xpHudBtn" class="xp-hud-btn" type="button" onclick="switchTab('tab-gear')">
         <div class="xp-hud-labels">
-          <span id="xpRankText">⛏️ NIV. 14 · FORGERON</span>
-          <span id="xpBlocksText">📦 8 / 64 BLOCS ▸</span>
+          <span id="xpRankText">⛏️ NIV. 11 · FORGERON</span>
+          <span id="xpBlocksText">📦 5 / 64 BLOCS ▸</span>
         </div>
         <div class="xp-bar-bg">
           <div id="xpBarFill" class="xp-bar-fill" style="width: 55%;"></div>
@@ -682,28 +669,21 @@
     </header>
 
     <main class="main-view">
-
-      <!-- ================================================================
-           ONGLET 1 : ENTRAÎNEMENT (ÉPURÉ + TIROIRS + CONSEILLER)
-           ================================================================ -->
+      <!-- ONGLET 1 : ENTRAÎNEMENT -->
       <section id="tab-workout" class="tab-page active">
         <div id="workoutLobby">
           <div id="nextSessionCard" class="mc-card liseret-diamond"></div>
-
           <div id="programHeaderStrip" class="section-strip">
-            <span id="programTitleLabel" onclick="openRenameProgramModal()" style="cursor:pointer;" title="Toucher pour renommer le programme">📋 PPL 3 mois ✏️</span>
+            <span id="programTitleLabel" onclick="openRenameProgramModal()" style="cursor:pointer;" title="Toucher pour renommer le programme">📋 Mon Programme ✏️</span>
             <div style="display:flex; gap:5px;">
               <button class="mc-btn mc-btn-gold mc-btn-sm" type="button" onclick="openCoachProgramModal()">🧠 Conseiller</button>
               <button class="mc-btn mc-btn-emerald mc-btn-sm" type="button" onclick="openCreateRoutineModal()">+ Séance</button>
             </div>
           </div>
-
           <div id="routinesContainer"></div>
         </div>
 
-        <!-- LECTEUR DE SÉANCE ACTIF -->
         <div id="workoutLiveWrapper" style="display:none;">
-          <!-- PHASE 1 : ÉCHAUFFEMENT -->
           <div id="warmupStage" class="warmup-panel">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="color:var(--mc-lava); font-size:0.86rem;">🔥 PHASE 1 · ÉCHAUFFEMENT</strong>
@@ -723,7 +703,6 @@
             </button>
           </div>
 
-          <!-- PHASE 2 : LECTEUR TABULAIRE ZÉRO CLAVIER -->
           <div id="setsStage" style="display:none;">
             <div class="reader-top-bar">
               <div>
@@ -736,9 +715,7 @@
                 <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" onclick="completeAndSaveWorkout()">✅ Terminer</button>
               </div>
             </div>
-
             <div id="liveExercisesContainer"></div>
-
             <button class="mc-btn mc-btn-diamond mc-btn-block" type="button" style="margin-bottom:8px;" onclick="openAddBonusExoModal()">
               ➕ Ajouter un exercice (Finisher / Bonus)
             </button>
@@ -752,32 +729,17 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           ONGLET 2 : EXERCICES (RECHERCHE + PILULES PUSH/PULL/LEG + GOLEM)
-           ================================================================ -->
+      <!-- ONGLET 2 : EXERCICES -->
       <section id="tab-exercises" class="tab-page">
         <div class="section-strip" style="margin-top:2px;">
           <span id="catalogHeaderTitle">📖 Catalogue (45 Exos)</span>
-          <button class="mc-btn mc-btn-gold mc-btn-sm" type="button" onclick="document.getElementById('batchGifInput').click()">🎞️ Import GIFs</button>
         </div>
-        <input id="batchGifInput" type="file" accept="image/gif,image/webp,image/png" multiple style="display:none;" />
         <input id="customLogoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" />
 
-        <!-- Recherche instantanée -->
         <div style="margin-bottom:7px;">
-          <input id="catalogSearchInput" class="form-input" type="search" placeholder="🔍 Rechercher un exo, muscle ou push / pull / leg..." oninput="renderCatalogPage()" />
+          <input id="catalogSearchInput" class="form-input" type="search" placeholder="🔍 Rechercher un exercice (ex: développé, curl, squat)..." oninput="renderCatalogPage()" />
         </div>
 
-        <!-- Pilules rapides par TYPE PPL (PUSH / PULL / LEG / CORE) -->
-        <div id="pplPillsRow" class="pill-row">
-          <button class="mc-pill active" data-ppl="ALL" type="button" onclick="selectPplPill('ALL')">⚡ Tout PPL</button>
-          <button class="mc-pill" data-ppl="PUSH" type="button" onclick="selectPplPill('PUSH')">🔴 PUSH</button>
-          <button class="mc-pill" data-ppl="PULL" type="button" onclick="selectPplPill('PULL')">🔵 PULL</button>
-          <button class="mc-pill" data-ppl="LEG" type="button" onclick="selectPplPill('LEG')">🟢 LEG</button>
-          <button class="mc-pill" data-ppl="CORE" type="button" onclick="selectPplPill('CORE')">🟡 CORE</button>
-        </div>
-
-        <!-- Pilules rapides par muscle -->
         <div id="musclePillsRow" class="pill-row">
           <button class="mc-pill active" data-muscle="ALL" type="button" onclick="selectMusclePill('ALL')">Tous</button>
           <button class="mc-pill" data-muscle="Pectoraux" type="button" onclick="selectMusclePill('Pectoraux')">Pecs</button>
@@ -789,7 +751,6 @@
           <button class="mc-pill" data-muscle="Abdos" type="button" onclick="selectMusclePill('Abdos')">Abdos</button>
         </div>
 
-        <!-- Tiroir repliable : Golem de Fer interactif + Filtres avancés -->
         <details id="golemFilterDrawer" class="mc-drawer liseret-amethyst">
           <summary>
             <span>🗿 Golem de Fer &amp; Filtres avancés</span>
@@ -826,9 +787,7 @@
         <div id="catalogCardsContainer"></div>
       </section>
 
-      <!-- ================================================================
-           ONGLET 3 : PROGRÈS (100 % TIROIRS REPLIABLES PROPRES)
-           ================================================================ -->
+      <!-- ONGLET 3 : PROGRÈS -->
       <section id="tab-progress" class="tab-page">
         <div class="section-strip" style="margin-top:2px;">
           <span>📈 Progrès &amp; Historique</span>
@@ -836,20 +795,12 @@
         </div>
 
         <details class="mc-drawer liseret-emerald">
-          <summary>
-            <span>📊 Tableau de Bord &amp; Records</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
-          <div class="drawer-body">
-            <div id="progressKpiGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:7px;"></div>
-          </div>
+          <summary><span>📊 Tableau de Bord &amp; Records</span><span class="drawer-arrow">▼</span></summary>
+          <div class="drawer-body"><div id="progressKpiGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:7px;"></div></div>
         </details>
 
         <details class="mc-drawer liseret-diamond" open>
-          <summary>
-            <span>📈 Courbe de Progression (Global / Séance / Exo)</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>📈 Courbe de Progression (Global / Séance / Exo)</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body">
             <select id="chartExoSelect" class="form-input" style="margin-bottom:7px; padding:5px 7px; font-size:0.76rem;" onchange="renderExerciseChart()"></select>
             <div id="exerciseChartBox"></div>
@@ -857,119 +808,80 @@
         </details>
 
         <details class="mc-drawer liseret-lava">
-          <summary>
-            <span>🤖 Heatmap Corporelle Golem de Fer</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>🤖 Heatmap Corporelle Golem de Fer</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body" id="heatmapGolemContainer"></div>
         </details>
 
         <details class="mc-drawer liseret-gold">
-          <summary>
-            <span>🚀 Double Progression &amp; Paliers Kit 9 kg</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>🚀 Double Progression &amp; Paliers Kit 9 kg</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body" id="progressionAlertsBox"></div>
         </details>
 
         <details class="mc-drawer liseret-amethyst">
-          <summary>
-            <span id="historyDrawerSummaryTitle">📜 Historique des Séances (8)</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span id="historyDrawerSummaryTitle">📜 Historique des Séances (5)</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body" id="sessionHistoryContainer"></div>
         </details>
       </section>
 
-      <!-- ================================================================
-           ONGLET 4 : MATOS (100 % TIROIRS REPLIABLES PROPRES)
-           ================================================================ -->
+      <!-- ONGLET 4 : MATOS -->
       <section id="tab-gear" class="tab-page">
-        <div class="section-strip" style="margin-top:2px;">
-          <span>⚙️ Équipement, Coffre &amp; Réglages</span>
-        </div>
+        <div class="section-strip" style="margin-top:2px;"><span>⚙️ Équipement, Coffre &amp; Réglages</span></div>
 
         <details class="mc-drawer liseret-gold">
-          <summary>
-            <span id="chestHeaderCounter">📦 Coffre aux 64 Blocs Minecraft (8/64)</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span id="chestHeaderCounter">📦 Coffre aux 64 Blocs Minecraft (5/64)</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body">
             <div style="background:#14161D; border:1px solid #353945; border-radius:4px; padding:7px 9px; margin-bottom:8px;">
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem; font-weight:800; margin-bottom:4px;">
                 <span style="color:var(--mc-emerald);" id="chestPaceLabel">🎯 Objectif 3 mois (5 séa./sem.)</span>
-                <span style="color:var(--mc-gold);" id="chestEtaLabel">56 restants (~12 sem.)</span>
+                <span style="color:var(--mc-gold);" id="chestEtaLabel">59 blocs restants (~12 sem.)</span>
               </div>
-              <div class="xp-bar-bg" style="height:6px;">
-                <div id="chestProgressFill" class="xp-bar-fill" style="width:13%;"></div>
-              </div>
+              <div class="xp-bar-bg" style="height:6px;"><div id="chestProgressFill" class="xp-bar-fill" style="width:8%;"></div></div>
             </div>
             <div style="display:flex; gap:4px; margin-bottom:8px;">
               <button id="chestFilterAll" class="mc-btn mc-btn-sm mc-btn-gold" type="button" onclick="setChestFilter('all')">Tous (64)</button>
-              <button id="chestFilterUnlocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('unlocked')">Débloqués (8)</button>
-              <button id="chestFilterLocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('locked')">À découvrir (56)</button>
+              <button id="chestFilterUnlocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('unlocked')">Débloqués (5)</button>
+              <button id="chestFilterLocked" class="mc-btn mc-btn-sm" type="button" onclick="setChestFilter('locked')">À découvrir (59)</button>
             </div>
             <div id="chestGrid8x8" class="chest-8x8"></div>
-            <div id="chestTooltipBox" class="mc-tooltip">
-              Touchez un bloc du coffre pour afficher son nom, sa rareté et la séance qui l'a débloqué.
-            </div>
+            <div id="chestTooltipBox" class="mc-tooltip">Touchez un bloc du coffre pour afficher son nom, sa rareté et la séance qui l'a débloqué.</div>
           </div>
         </details>
 
         <details class="mc-drawer liseret-lava">
-          <summary>
-            <span>🏋️ Simulateur Kit 9 kg &amp; Banc 0°→100°</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>🏋️ Simulateur Kit 9 kg &amp; Banc 0°→100°</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body" id="kitSimulatorCard"></div>
         </details>
 
         <details class="mc-drawer liseret-emerald" open>
-          <summary>
-            <span>🎨 Logo &amp; Icône Écran d'Accueil Pixel 9</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>🎨 Logo &amp; Icône Écran d'Accueil Pixel 9</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body">
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; background:#14161D; padding:8px; border-radius:4px; border:1px solid #353945;">
               <div id="logoSettingsPreview" style="width:52px; height:52px; border-radius:8px; overflow:hidden; border:2px solid var(--mc-emerald); background:#1B1D22; flex-shrink:0; display:flex; align-items:center; justify-content:center;"></div>
               <div style="font-size:0.73rem; color:var(--text-muted); line-height:1.3;">
                 <strong style="color:#FFF; display:block;">Icône d'accueil Android / Pixel 9</strong>
                 1. Importe ton image (Canva, PNG, JPG).<br/>
-                2. Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et place-les dans ton dépôt GitHub à côté de <code>index.html</code>.
+                2. Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et place-les dans ton dossier Netlify à côté de <code>index.html</code>.
               </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
               <button class="mc-btn mc-btn-emerald mc-btn-sm" type="button" onclick="document.getElementById('customLogoInput').click()">📁 1. Choisir mon logo</button>
               <button class="mc-btn mc-btn-sm" type="button" onclick="resetCustomLogo()">↺ Logo par défaut</button>
             </div>
-            <button class="mc-btn mc-btn-gold mc-btn-block" type="button" onclick="downloadCustomIconPack()">
-              ⬇️ 2. Télécharger icon-512.png + manifest.json
-            </button>
+            <button class="mc-btn mc-btn-gold mc-btn-block" type="button" onclick="downloadCustomIconPack()">⬇️ 2. Télécharger icon-512.png + manifest.json</button>
             <div id="logoStatusFeedback" style="margin-top:6px; font-size:0.73rem; color:var(--mc-emerald);"></div>
           </div>
         </details>
 
         <details class="mc-drawer liseret-diamond">
-          <summary>
-            <span>☁️ Synchronisation &amp; Sauvegarde</span>
-            <span class="drawer-arrow">▼</span>
-          </summary>
+          <summary><span>☁️ Synchronisation &amp; Sauvegarde</span><span class="drawer-arrow">▼</span></summary>
           <div class="drawer-body">
-            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:5px;">
-              URL Web App Google Apps Script (<code>.../exec</code>) :
-            </div>
-            <input id="sheetUrlField" class="form-input" type="url" value="https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:7px;" />
-            <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="saveAndTestSheetUrl()">
-              💾 Connecter &amp; Synchroniser le Sheet
-            </button>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:5px;">URL Web App Google Apps Script (<code>.../exec</code>) :</div>
+            <input id="sheetUrlField" class="form-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:7px;" />
+            <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="saveAndTestSheetUrl()">💾 Connecter &amp; Synchroniser le Sheet</button>
             <div id="sheetFeedbackText" style="margin-top:6px; font-size:0.74rem; color:var(--mc-emerald);"></div>
-
             <div style="border-top:1px solid #353945; margin:10px 0; padding-top:8px;">
-              <div id="gifDbStats" style="font-size:0.74rem; color:var(--text-muted); margin-bottom:7px;">
-                Base locale IndexedDB : 0 animation GIF 3D liée
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
-                <button class="mc-btn mc-btn-gold mc-btn-sm" type="button" onclick="document.getElementById('batchGifInput').click()">🎞️ GIFs</button>
+              <div id="gifDbStats" style="font-size:0.74rem; color:var(--text-muted); margin-bottom:7px;">Catalogue GIF en ligne : chargement...</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
                 <button class="mc-btn mc-btn-sm" type="button" onclick="exportBackupJson()">⬇️ Export</button>
                 <button class="mc-btn mc-btn-sm" type="button" onclick="document.getElementById('importJsonInput').click()">⬆️ Import</button>
               </div>
@@ -978,15 +890,12 @@
           </div>
         </details>
       </section>
-
     </main>
 
-    <!-- BARRE FLOTTANTE DU MINUTEUR DE REPOS -->
+    <!-- BARRE FLOTTANTE REPOS -->
     <div id="floatingRestBar" class="rest-bar">
       <div style="min-width:0; flex:1;">
-        <div id="restKindLabel" style="font-size:0.66rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">
-          ⏱️ REPOS ENTRE SÉRIES
-        </div>
+        <div id="restKindLabel" style="font-size:0.66rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">⏱️ REPOS ENTRE SÉRIES</div>
         <div id="restNextTargetLabel" style="font-size:0.76rem; font-weight:800; color:#FFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
         <div id="restMontageHint" style="font-size:0.68rem; font-weight:800; color:var(--mc-gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
       </div>
@@ -998,21 +907,17 @@
       </div>
     </div>
 
-    <!-- MODALE CENTRALE ASSOMBRIE : MINUTEUR TERMINÉ À 00:00 -->
+    <!-- MODALE REPOS TERMINÉ -->
     <div id="timerDoneModal" class="backdrop-dark">
       <div id="timerDoneDialog" class="mc-dialog" style="text-align:center;">
-        <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold); text-shadow:2px 2px 0 #000;">
-          ⏱️ MINUTEUR TERMINÉ
-        </div>
+        <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold); text-shadow:2px 2px 0 #000;">⏱️ MINUTEUR TERMINÉ</div>
         <div id="timerDoneKind" style="font-size:0.86rem; font-weight:900; color:var(--mc-emerald); margin-top:4px;"></div>
         <div id="timerDoneNextBox" class="mc-card liseret-diamond" style="margin:12px 0; text-align:left;"></div>
-        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="padding:13px; font-size:0.95rem;" onclick="closeTimerDoneModal()">
-          ▶ REPRENDRE MAINTENANT
-        </button>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="padding:13px; font-size:0.95rem;" onclick="closeTimerDoneModal()">▶ REPRENDRE MAINTENANT</button>
       </div>
     </div>
 
-    <!-- MODALE DÉTAILLÉE EXERCICE : CARROUSEL GOLEM FACE+DOS / STUDIO GIF 3D -->
+    <!-- MODALE EXERCICE : GOLEM FACE+DOS / STUDIO GIF 3D -->
     <div id="exoDetailModal" class="backdrop-dark">
       <div class="mc-dialog">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -1035,18 +940,7 @@
 
         <div id="modalSlideGif" style="display:none;">
           <div class="gif-studio-white" id="modalGifPreviewArea"></div>
-          <div style="margin-top:8px; background:#14161B; padding:8px; border-radius:4px; border:1px solid var(--border-light);">
-            <div style="font-size:0.68rem; color:var(--text-muted); font-weight:800;">FICHIER GIF ATTENDU (DOSSIER gifs/) :</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:3px;">
-              <code id="modalGifRefName" style="font-size:0.76rem; color:var(--mc-gold); font-weight:800;"></code>
-              <button class="mc-btn mc-btn-sm mc-btn-gold" type="button" onclick="copyGifRefName()">📋 Copier</button>
-            </div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px;">
-            <button class="mc-btn mc-btn-diamond" type="button" onclick="document.getElementById('singleGifFile').click()">📁 Importer GIF</button>
-            <button class="mc-btn" type="button" onclick="promptGifUrl()">🔗 Coller URL .gif</button>
-          </div>
-          <input id="singleGifFile" type="file" accept="image/gif,image/webp,image/png" style="display:none;" />
+          <div id="modalFrInstructionsBox" class="mc-card liseret-emerald" style="margin-top:8px; font-size:0.75rem; display:none;"></div>
         </div>
 
         <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-top:10px; padding:11px;" onclick="addCurrentModalExoToRoutine()">
@@ -1055,7 +949,6 @@
       </div>
     </div>
 
-    <!-- MODALE CRÉATION ROUTINE / CONSEILLER / AJOUT EXERCICE -->
     <div id="pickerModal" class="backdrop-dark">
       <div class="mc-dialog">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -1066,48 +959,118 @@
       </div>
     </div>
 
-    <!-- MODALE DE BILAN DE FIN DE SÉANCE -->
     <div id="sessionSummaryModal" class="backdrop-dark">
       <div class="mc-dialog">
-        <div style="font-size:1.1rem; font-weight:900; color:var(--mc-gold); text-align:center; margin-bottom:8px; text-shadow:2px 2px 0 #000;">
-          🏆 SÉANCE VALIDÉE &amp; ENREGISTRÉE
-        </div>
+        <div style="font-size:1.1rem; font-weight:900; color:var(--mc-gold); text-align:center; margin-bottom:8px; text-shadow:2px 2px 0 #000;">🏆 SÉANCE VALIDÉE &amp; ENREGISTRÉE</div>
         <div id="sessionSummaryContent"></div>
-        <button id="copySummaryBtn" class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:8px;" onclick="copySessionSummary()">
-          📋 Copier le rapport complet
-        </button>
-        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-top:6px;" onclick="closeSummaryModal()">
-          ✅ Fermer &amp; Voir mes Progrès
-        </button>
+        <button id="copySummaryBtn" class="mc-btn mc-btn-gold mc-btn-block" type="button" style="margin-top:8px;" onclick="copySessionSummary()">📋 Copier le rapport complet</button>
+        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" style="margin-top:6px;" onclick="closeSummaryModal()">✅ Fermer &amp; Voir mes Progrès</button>
       </div>
     </div>
 
-    <!-- BARRE DE NAVIGATION BASSE FIXE (4 ONGLETS) -->
     <nav class="bottom-bar">
-      <button class="nav-item active" data-tab="tab-workout" type="button" onclick="switchTab('tab-workout')">
-        <span style="font-size:1.05rem;">🏋️</span><span>Entraînement</span>
-      </button>
-      <button class="nav-item" data-tab="tab-exercises" type="button" onclick="switchTab('tab-exercises')">
-        <span style="font-size:1.05rem;">📖</span><span>Exercices</span>
-      </button>
-      <button class="nav-item" data-tab="tab-progress" type="button" onclick="switchTab('tab-progress')">
-        <span style="font-size:1.05rem;">📈</span><span>Progrès</span>
-      </button>
-      <button class="nav-item" data-tab="tab-gear" type="button" onclick="switchTab('tab-gear')">
-        <span style="font-size:1.05rem;">⚙️</span><span>Matos</span>
-      </button>
+      <button class="nav-item active" data-tab="tab-workout" type="button" onclick="switchTab('tab-workout')"><span style="font-size:1.05rem;">🏋️</span><span>Entraînement</span></button>
+      <button class="nav-item" data-tab="tab-exercises" type="button" onclick="switchTab('tab-exercises')"><span style="font-size:1.05rem;">📖</span><span>Exercices</span></button>
+      <button class="nav-item" data-tab="tab-progress" type="button" onclick="switchTab('tab-progress')"><span style="font-size:1.05rem;">📈</span><span>Progrès</span></button>
+      <button class="nav-item" data-tab="tab-gear" type="button" onclick="switchTab('tab-gear')"><span style="font-size:1.05rem;">⚙️</span><span>Matos</span></button>
     </nav>
   </div>
 
   <script>
-    /* ==========================================================================
-       1. DONNÉES MÉTIER : KIT 9 KG, CATALOGUE 45 EXOS (GIFS EN FRANÇAIS) & ROUTINES
-       ========================================================================== */
     const STORAGE_KEY = "lyfta_minecraft_v3_state";
     const APP_IDB_NAME = "LyftaPersonalMcEditionDB_v5";
     const APP_STATE_STORE = "app_state";
-    const DEFAULT_SHEET_URL = "https://script.google.com/macros/s/AKfycbz-U0uz2q0Gi31MlfQx_rv37A9GPvl40FpE-1wLKfxVkGMfFAWs4kx9BQx1_VSPOOcobA/exec";
+    const EX_DATASET_BASE = "https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/";
     const KIT_WEIGHTS = [0, 2, 2.5, 4, 4.5, 5, 6.5, 7, 9];
+
+    let hasanDatasetList = [];
+    let hasanDatasetReady = false;
+
+    async function loadHasaneyldrmDataset() {
+      try {
+        const res = await fetch(EX_DATASET_BASE + "data/exercises.json");
+        if (!res.ok) return;
+        const arr = await res.json();
+        if (Array.isArray(arr)) {
+          hasanDatasetList = arr;
+          hasanDatasetReady = true;
+          updateGifDbStats();
+        }
+      } catch (e) {}
+    }
+
+    const EXO_EN_MAP = {
+      "dc-hal": "dumbbell bench press",
+      "di-hal": "dumbbell incline bench press",
+      "dc-barre": "barbell bench press",
+      "di-barre": "barbell incline bench press",
+      "dc-neutre": "dumbbell bench press",
+      "floor-press-barre": "barbell floor press",
+      "pullover-barre": "barbell pullover",
+      "pullover-hal": "dumbbell pullover",
+      "pompes-neutre": "push-up",
+      "row-1b": "dumbbell one arm bent-over row",
+      "row-1b-ouv": "dumbbell rear delt row",
+      "row-barre": "barbell bent over row",
+      "seal-row-barre": "barbell incline row",
+      "shrugs-hal": "dumbbell shrug",
+      "arnold": "dumbbell arnold press",
+      "ohp-barre-assis": "barbell seated overhead press",
+      "ohp-hal-neutre": "dumbbell seated shoulder press",
+      "elev-lat-hal": "dumbbell lateral raise",
+      "upright-row-barre": "barbell upright row",
+      "curl-inc": "dumbbell incline biceps curl",
+      "curl-mart": "dumbbell seated hammer curl",
+      "curl-croise": "dumbbell cross body hammer curl",
+      "curl-conc": "dumbbell concentration curl",
+      "curl-barre": "barbell curl",
+      "spider-curl-barre": "barbell preacher curl",
+      "reverse-curl-barre": "barbell reverse curl",
+      "curl-alt-hal": "dumbbell alternating biceps curl",
+      "curl-zottman": "dumbbell zottman curl",
+      "wrist-curl-barre": "barbell wrist curl",
+      "ext-tri-1b": "dumbbell one arm triceps extension",
+      "ext-tri-2m": "dumbbell seated triceps extension",
+      "dc-serre-barre": "barbell close-grip bench press",
+      "barre-front": "barbell lying triceps extension",
+      "kickback-hal": "dumbbell kickback",
+      "pompes-serree": "close-grip push-up",
+      "fentes-bulg": "dumbbell single leg split squat",
+      "rdl-barre": "barbell romanian deadlift",
+      "hip-thrust": "barbell glute bridge",
+      "goblet-squat": "dumbbell goblet squat",
+      "rdl-1j": "dumbbell single leg deadlift",
+      "fentes-arr": "dumbbell reverse lunge",
+      "mollets-1j": "dumbbell single leg calf raise",
+      "releves-jambes": "seated leg raise",
+      "crunch-leste-banc": "weighted crunch",
+      "gainage": "front plank"
+    };
+
+    function findDatasetMatch(ex) {
+      if (!hasanDatasetList.length) return null;
+      const target = String(EXO_EN_MAP[ex.id] || "").toLowerCase().trim();
+      if (!target) return null;
+      let hit = hasanDatasetList.find(d => String(d.name || "").toLowerCase().trim() === target);
+      if (hit) return hit;
+      hit = hasanDatasetList.find(d => String(d.name || "").toLowerCase().includes(target));
+      if (hit) return hit;
+      const words = target.split(/\s+/).filter(w => w.length > 2);
+      if (words.length >= 2) {
+        let bestScore = 0;
+        let best = null;
+        for (const d of hasanDatasetList) {
+          const dn = String(d.name || "").toLowerCase();
+          const score = words.reduce((acc, w) => acc + (dn.includes(w) ? 1 : 0), 0);
+          if (score > bestScore && score >= Math.min(2, words.length)) {
+            bestScore = score;
+            best = d;
+          }
+        }
+        return best;
+      }
+      return null;
+    }
 
     const KIT_MONTAGES = {
       0:   "Poids du corps (aucun disque)",
@@ -1130,62 +1093,56 @@
     };
 
     const CATALOG = [
-      // ==================== PECTORAUX (9) ====================
-      { id: "dc-hal", name: "Développé couché haltères", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères.gif", gifFile: "gifs/Développé couché haltères.gif" },
-      { id: "di-hal", name: "Développé incliné haltères", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Incliné (30–45°)", sensitive: true, gifRef: "Développé incliné haltères.gif", gifFile: "gifs/Développé incliné haltères.gif" },
-      { id: "dc-barre", name: "Développé couché à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché à la barre.gif", gifFile: "gifs/Développé couché à la barre.gif" },
-      { id: "di-barre", name: "Développé incliné à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30–45°)", sensitive: false, gifRef: "Développé incliné à la barre.gif", gifFile: "gifs/Développé incliné à la barre.gif" },
-      { id: "dc-neutre", name: "Développé couché haltères prise neutre", muscle: "Pectoraux", ppl: "PUSH", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["triceps", "shoulders_front"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères prise neutre.gif", gifFile: "gifs/Développé couché haltères prise neutre.gif" },
-      { id: "floor-press-barre", name: "Floor Press à la barre", muscle: "Pectoraux", ppl: "PUSH", equip: "Barre", primary: ["pecs", "triceps"], synergists: ["shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Floor Press à la barre.gif", gifFile: "gifs/Floor Press à la barre.gif" },
-      { id: "pullover-barre", name: "Pull-over à la barre sur banc plat", muscle: "Pectoraux", ppl: "PULL", equip: "Barre + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over à la barre sur banc plat.gif", gifFile: "gifs/Pull-over à la barre sur banc plat.gif" },
-      { id: "pullover-hal", name: "Pull-over haltère sur banc plat", muscle: "Pectoraux", ppl: "PULL", equip: "Haltères + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over haltère sur banc plat.gif", gifFile: "gifs/Pull-over haltère sur banc plat.gif" },
-      { id: "pompes-neutre", name: "Pompes prise neutre (sur haltères)", muscle: "Pectoraux", ppl: "PUSH", equip: "Poids du corps", primary: ["pecs"], synergists: ["triceps", "shoulders_front", "abs"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise neutre (sur haltères).gif", gifFile: "gifs/Pompes prise neutre (sur haltères).gif" },
+      { id: "dc-hal", name: "Développé couché haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères.gif", gifFile: "gifs/Développé couché haltères.gif" },
+      { id: "di-hal", name: "Développé incliné haltères", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Incliné (30–45°)", sensitive: true, gifRef: "Développé incliné haltères.gif", gifFile: "gifs/Développé incliné haltères.gif" },
+      { id: "dc-barre", name: "Développé couché à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché à la barre.gif", gifFile: "gifs/Développé couché à la barre.gif" },
+      { id: "di-barre", name: "Développé incliné à la barre", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs"], synergists: ["shoulders_front", "triceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30–45°)", sensitive: false, gifRef: "Développé incliné à la barre.gif", gifFile: "gifs/Développé incliné à la barre.gif" },
+      { id: "dc-neutre", name: "Développé couché haltères prise neutre", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs"], synergists: ["triceps", "shoulders_front"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché haltères prise neutre.gif", gifFile: "gifs/Développé couché haltères prise neutre.gif" },
+      { id: "floor-press-barre", name: "Floor Press à la barre", muscle: "Pectoraux", equip: "Barre", primary: ["pecs", "triceps"], synergists: ["shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Floor Press à la barre.gif", gifFile: "gifs/Floor Press à la barre.gif" },
+      { id: "pullover-barre", name: "Pull-over à la barre sur banc plat", muscle: "Pectoraux", equip: "Barre + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over à la barre sur banc plat.gif", gifFile: "gifs/Pull-over à la barre sur banc plat.gif" },
+      { id: "pullover-hal", name: "Pull-over haltère sur banc plat", muscle: "Pectoraux", equip: "Haltères + Banc", primary: ["pecs", "lats"], synergists: ["triceps"], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Pull-over haltère sur banc plat.gif", gifFile: "gifs/Pull-over haltère sur banc plat.gif" },
+      { id: "pompes-neutre", name: "Pompes prise neutre (sur haltères)", muscle: "Pectoraux", equip: "Poids du corps", primary: ["pecs"], synergists: ["triceps", "shoulders_front", "abs"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise neutre (sur haltères).gif", gifFile: "gifs/Pompes prise neutre (sur haltères).gif" },
 
-      // ==================== DOS & TRAPÈZES (5) ====================
-      { id: "row-1b", name: "Rowing haltère 1 bras en appui", muscle: "Dos", ppl: "PULL", equip: "Haltères + Banc", primary: ["lats"], synergists: ["biceps", "shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing haltère 1 bras en appui.gif", gifFile: "gifs/Rowing haltère 1 bras en appui.gif" },
-      { id: "row-1b-ouv", name: "Rowing 1 bras coude ouvert en appui", muscle: "Dos", ppl: "PULL", equip: "Haltères + Banc", primary: ["shoulders_rear", "lats"], synergists: ["biceps"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing 1 bras coude ouvert en appui.gif", gifFile: "gifs/Rowing 1 bras coude ouvert en appui.gif" },
-      { id: "row-barre", name: "Rowing barre buste penché", muscle: "Dos", ppl: "PULL", equip: "Barre", primary: ["lats"], synergists: ["biceps", "shoulders_rear", "forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Rowing barre buste penché.gif", gifFile: "gifs/Rowing barre buste penché.gif" },
-      { id: "seal-row-barre", name: "Rowing Seal à la barre sur banc incliné", muscle: "Dos", ppl: "PULL", equip: "Barre + Banc", primary: ["lats", "shoulders_rear"], synergists: ["biceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30°)", sensitive: false, gifRef: "Rowing Seal à la barre sur banc incliné.gif", gifFile: "gifs/Rowing Seal à la barre sur banc incliné.gif" },
-      { id: "shrugs-hal", name: "Shrugs haltères", muscle: "Dos", ppl: "PULL", equip: "Haltères", primary: ["lats"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Debout", sensitive: false, gifRef: "Shrugs haltères.gif", gifFile: "gifs/Shrugs haltères.gif" },
+      { id: "row-1b", name: "Rowing haltère 1 bras en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["lats"], synergists: ["biceps", "shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing haltère 1 bras en appui.gif", gifFile: "gifs/Rowing haltère 1 bras en appui.gif" },
+      { id: "row-1b-ouv", name: "Rowing 1 bras coude ouvert en appui", muscle: "Dos", equip: "Haltères + Banc", primary: ["shoulders_rear", "lats"], synergists: ["biceps"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Plat (0°)", sensitive: false, gifRef: "Rowing 1 bras coude ouvert en appui.gif", gifFile: "gifs/Rowing 1 bras coude ouvert en appui.gif" },
+      { id: "row-barre", name: "Rowing barre buste penché", muscle: "Dos", equip: "Barre", primary: ["lats"], synergists: ["biceps", "shoulders_rear", "forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 7.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Rowing barre buste penché.gif", gifFile: "gifs/Rowing barre buste penché.gif" },
+      { id: "seal-row-barre", name: "Rowing Seal à la barre sur banc incliné", muscle: "Dos", equip: "Barre + Banc", primary: ["lats", "shoulders_rear"], synergists: ["biceps"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Incliné (30°)", sensitive: false, gifRef: "Rowing Seal à la barre sur banc incliné.gif", gifFile: "gifs/Rowing Seal à la barre sur banc incliné.gif" },
+      { id: "shrugs-hal", name: "Shrugs haltères", muscle: "Dos", equip: "Haltères", primary: ["lats"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Debout", sensitive: false, gifRef: "Shrugs haltères.gif", gifFile: "gifs/Shrugs haltères.gif" },
 
-      // ==================== ÉPAULES (5) ====================
-      { id: "arnold", name: "Développé Arnold assis", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: true, gifRef: "Développé Arnold assis.gif", gifFile: "gifs/Développé Arnold assis.gif" },
-      { id: "ohp-barre-assis", name: "Développé militaire à la barre assis sur banc", muscle: "Épaules", ppl: "PUSH", equip: "Barre + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 8, max: 12, defaultW: 5.0, rest: 90, bench: "Assis (85–90°)", sensitive: false, gifRef: "Développé militaire à la barre assis sur banc.gif", gifFile: "gifs/Développé militaire à la barre assis sur banc.gif" },
-      { id: "ohp-hal-neutre", name: "Développé épaules haltères assis prise neutre", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: false, gifRef: "Développé épaules haltères assis prise neutre.gif", gifFile: "gifs/Développé épaules haltères assis prise neutre.gif" },
-      { id: "elev-lat-hal", name: "Élévations latérales haltères", muscle: "Épaules", ppl: "PUSH", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.0, rest: 60, bench: "Assis (85°)", sensitive: true, gifRef: "Élévations latérales haltères.gif", gifFile: "gifs/Élévations latérales haltères.gif" },
-      { id: "upright-row-barre", name: "Rowing menton prise large à la barre", muscle: "Épaules", ppl: "PULL", equip: "Barre", primary: ["shoulders_front", "shoulders_rear"], synergists: ["biceps", "lats"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: true, gifRef: "Rowing menton prise large à la barre.gif", gifFile: "gifs/Rowing menton prise large à la barre.gif" },
+      { id: "arnold", name: "Développé Arnold assis", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: true, gifRef: "Développé Arnold assis.gif", gifFile: "gifs/Développé Arnold assis.gif" },
+      { id: "ohp-barre-assis", name: "Développé militaire à la barre assis sur banc", muscle: "Épaules", equip: "Barre + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Barre (x1)", coeff: 1, min: 8, max: 12, defaultW: 5.0, rest: 90, bench: "Assis (85–90°)", sensitive: false, gifRef: "Développé militaire à la barre assis sur banc.gif", gifFile: "gifs/Développé militaire à la barre assis sur banc.gif" },
+      { id: "ohp-hal-neutre", name: "Développé épaules haltères assis prise neutre", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front"], synergists: ["triceps"], mode: "Bilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 2.5, rest: 90, bench: "Assis (85°)", sensitive: false, gifRef: "Développé épaules haltères assis prise neutre.gif", gifFile: "gifs/Développé épaules haltères assis prise neutre.gif" },
+      { id: "elev-lat-hal", name: "Élévations latérales haltères", muscle: "Épaules", equip: "Haltères + Banc", primary: ["shoulders_front", "shoulders_rear"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.0, rest: 60, bench: "Assis (85°)", sensitive: true, gifRef: "Élévations latérales haltères.gif", gifFile: "gifs/Élévations latérales haltères.gif" },
+      { id: "upright-row-barre", name: "Rowing menton prise large à la barre", muscle: "Épaules", equip: "Barre", primary: ["shoulders_front", "shoulders_rear"], synergists: ["biceps", "lats"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: true, gifRef: "Rowing menton prise large à la barre.gif", gifFile: "gifs/Rowing menton prise large à la barre.gif" },
 
-      // ==================== BICEPS & AVANT-BRAS (10) ====================
-      { id: "curl-inc", name: "Curl incliné sur banc", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Incliné (60°)", sensitive: true, gifRef: "Curl incliné sur banc.gif", gifFile: "gifs/Curl incliné sur banc.gif" },
-      { id: "curl-mart", name: "Curl assis prise marteau", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Curl assis prise marteau.gif", gifFile: "gifs/Curl assis prise marteau.gif" },
-      { id: "curl-croise", name: "Curl marteau croisé", muscle: "Biceps", ppl: "PULL", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl marteau croisé.gif", gifFile: "gifs/Curl marteau croisé.gif" },
-      { id: "curl-conc", name: "Curl concentration unilatéral", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 4.0, rest: 75, bench: "Assis (90°)", sensitive: false, gifRef: "Curl concentration unilatéral.gif", gifFile: "gifs/Curl concentration unilatéral.gif" },
-      { id: "curl-barre", name: "Curl biceps à la barre droite", muscle: "Biceps", ppl: "PULL", equip: "Barre", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl biceps à la barre droite.gif", gifFile: "gifs/Curl biceps à la barre droite.gif" },
-      { id: "spider-curl-barre", name: "Curl pupitre / Spider Curl à la barre sur banc incliné", muscle: "Biceps", ppl: "PULL", equip: "Barre + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Incliné (45–60°)", sensitive: false, gifRef: "Curl pupitre / Spider Curl à la barre sur banc incliné.gif", gifFile: "gifs/Curl pupitre / Spider Curl à la barre sur banc incliné.gif" },
-      { id: "reverse-curl-barre", name: "Curl inversé à la barre", muscle: "Biceps", ppl: "PULL", equip: "Barre", primary: ["forearms", "biceps"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 60, bench: "Debout", sensitive: false, gifRef: "Curl inversé à la barre.gif", gifFile: "gifs/Curl inversé à la barre.gif" },
-      { id: "curl-alt-hal", name: "Curl alterné supination haltères", muscle: "Biceps", ppl: "PULL", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 2.5, rest: 75, bench: "Assis (85°)", sensitive: false, gifRef: "Curl alterné supination haltères.gif", gifFile: "gifs/Curl alterné supination haltères.gif" },
-      { id: "curl-zottman", name: "Curl Zottman haltères", muscle: "Biceps", ppl: "PULL", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl Zottman haltères.gif", gifFile: "gifs/Curl Zottman haltères.gif" },
-      { id: "wrist-curl-barre", name: "Extensions poignets à la barre sur banc", muscle: "Biceps", ppl: "PULL", equip: "Barre + Banc", primary: ["forearms"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 15, max: 20, defaultW: 5.0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Extensions poignets à la barre sur banc.gif", gifFile: "gifs/Extensions poignets à la barre sur banc.gif" },
+      { id: "curl-inc", name: "Curl incliné sur banc", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Incliné (60°)", sensitive: true, gifRef: "Curl incliné sur banc.gif", gifFile: "gifs/Curl incliné sur banc.gif" },
+      { id: "curl-mart", name: "Curl assis prise marteau", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Curl assis prise marteau.gif", gifFile: "gifs/Curl assis prise marteau.gif" },
+      { id: "curl-croise", name: "Curl marteau croisé", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl marteau croisé.gif", gifFile: "gifs/Curl marteau croisé.gif" },
+      { id: "curl-conc", name: "Curl concentration unilatéral", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 4.0, rest: 75, bench: "Assis (90°)", sensitive: false, gifRef: "Curl concentration unilatéral.gif", gifFile: "gifs/Curl concentration unilatéral.gif" },
+      { id: "curl-barre", name: "Curl biceps à la barre droite", muscle: "Biceps", equip: "Barre", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl biceps à la barre droite.gif", gifFile: "gifs/Curl biceps à la barre droite.gif" },
+      { id: "spider-curl-barre", name: "Curl pupitre / Spider Curl à la barre sur banc incliné", muscle: "Biceps", equip: "Barre + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Incliné (45–60°)", sensitive: false, gifRef: "Curl pupitre / Spider Curl à la barre sur banc incliné.gif", gifFile: "gifs/Curl pupitre / Spider Curl à la barre sur banc incliné.gif" },
+      { id: "reverse-curl-barre", name: "Curl inversé à la barre", muscle: "Biceps", equip: "Barre", primary: ["forearms", "biceps"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 5.0, rest: 60, bench: "Debout", sensitive: false, gifRef: "Curl inversé à la barre.gif", gifFile: "gifs/Curl inversé à la barre.gif" },
+      { id: "curl-alt-hal", name: "Curl alterné supination haltères", muscle: "Biceps", equip: "Haltères + Banc", primary: ["biceps"], synergists: ["forearms"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 14, defaultW: 2.5, rest: 75, bench: "Assis (85°)", sensitive: false, gifRef: "Curl alterné supination haltères.gif", gifFile: "gifs/Curl alterné supination haltères.gif" },
+      { id: "curl-zottman", name: "Curl Zottman haltères", muscle: "Biceps", equip: "Haltères", primary: ["biceps", "forearms"], synergists: [], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Curl Zottman haltères.gif", gifFile: "gifs/Curl Zottman haltères.gif" },
+      { id: "wrist-curl-barre", name: "Extensions poignets à la barre sur banc", muscle: "Biceps", equip: "Barre + Banc", primary: ["forearms"], synergists: [], mode: "Barre (x1)", coeff: 1, min: 15, max: 20, defaultW: 5.0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Extensions poignets à la barre sur banc.gif", gifFile: "gifs/Extensions poignets à la barre sur banc.gif" },
 
-      // ==================== TRICEPS (6) ====================
-      { id: "ext-tri-1b", name: "Extension triceps nuque unilatérale", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: true, gifRef: "Extension triceps nuque unilatérale.gif", gifFile: "gifs/Extension triceps nuque unilatérale.gif" },
-      { id: "ext-tri-2m", name: "Extension triceps nuque (2 mains)", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 4.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Extension triceps nuque (2 mains).gif", gifFile: "gifs/Extension triceps nuque (2 mains).gif" },
-      { id: "dc-serre-barre", name: "Développé couché prise serrée à la barre", muscle: "Triceps", ppl: "PUSH", equip: "Barre + Banc", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché prise serrée à la barre.gif", gifFile: "gifs/Développé couché prise serrée à la barre.gif" },
-      { id: "barre-front", name: "Barre au front sur banc plat", muscle: "Triceps", ppl: "PUSH", equip: "Barre + Banc", primary: ["triceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: true, gifRef: "Barre au front sur banc plat.gif", gifFile: "gifs/Barre au front sur banc plat.gif" },
-      { id: "kickback-hal", name: "Kickback triceps haltère en appui sur banc", muscle: "Triceps", ppl: "PUSH", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Kickback triceps haltère en appui sur banc.gif", gifFile: "gifs/Kickback triceps haltère en appui sur banc.gif" },
-      { id: "pompes-serree", name: "Pompes prise serrée (sur haltères)", muscle: "Triceps", ppl: "PUSH", equip: "Poids du corps", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise serrée (sur haltères).gif", gifFile: "gifs/Pompes prise serrée (sur haltères).gif" },
+      { id: "ext-tri-1b", name: "Extension triceps nuque unilatérale", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 15, defaultW: 2.5, rest: 75, bench: "Assis (85–90°)", sensitive: true, gifRef: "Extension triceps nuque unilatérale.gif", gifFile: "gifs/Extension triceps nuque unilatérale.gif" },
+      { id: "ext-tri-2m", name: "Extension triceps nuque (2 mains)", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_front"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 4.5, rest: 75, bench: "Assis (85–90°)", sensitive: false, gifRef: "Extension triceps nuque (2 mains).gif", gifFile: "gifs/Extension triceps nuque (2 mains).gif" },
+      { id: "dc-serre-barre", name: "Développé couché prise serrée à la barre", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Plat (0°)", sensitive: false, gifRef: "Développé couché prise serrée à la barre.gif", gifFile: "gifs/Développé couché prise serrée à la barre.gif" },
+      { id: "barre-front", name: "Barre au front sur banc plat", muscle: "Triceps", equip: "Barre + Banc", primary: ["triceps"], synergists: ["forearms"], mode: "Barre (x1)", coeff: 1, min: 10, max: 14, defaultW: 5.0, rest: 75, bench: "Plat (0°)", sensitive: true, gifRef: "Barre au front sur banc plat.gif", gifFile: "gifs/Barre au front sur banc plat.gif" },
+      { id: "kickback-hal", name: "Kickback triceps haltère en appui sur banc", muscle: "Triceps", equip: "Haltères + Banc", primary: ["triceps"], synergists: ["shoulders_rear"], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 2.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Kickback triceps haltère en appui sur banc.gif", gifFile: "gifs/Kickback triceps haltère en appui sur banc.gif" },
+      { id: "pompes-serree", name: "Pompes prise serrée (sur haltères)", muscle: "Triceps", equip: "Poids du corps", primary: ["triceps"], synergists: ["pecs", "shoulders_front"], mode: "PDC (x1)", coeff: 1, min: 8, max: 15, defaultW: 0, rest: 90, bench: "Au sol", sensitive: false, gifRef: "Pompes prise serrée (sur haltères).gif", gifFile: "gifs/Pompes prise serrée (sur haltères).gif" },
 
-      // ==================== JAMBES & ABDOS (10) ====================
-      { id: "fentes-bulg", name: "Fentes bulgares (pied sur banc)", muscle: "Jambes", ppl: "LEG", equip: "Haltères + Banc", primary: ["quads", "glutes"], synergists: ["hamstrings", "abs"], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 0, rest: 90, bench: "Pied sur banc", sensitive: false, gifRef: "Fentes bulgares (pied sur banc).gif", gifFile: "gifs/Fentes bulgares (pied sur banc).gif" },
-      { id: "rdl-barre", name: "Soulevé de terre roumain (RDL)", muscle: "Jambes", ppl: "LEG", equip: "Barre", primary: ["hamstrings", "glutes"], synergists: ["lats"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain (RDL).gif", gifFile: "gifs/Soulevé de terre roumain (RDL).gif" },
-      { id: "hip-thrust", name: "Hip Thrust dos au banc", muscle: "Jambes", ppl: "LEG", equip: "Barre + Banc", primary: ["glutes"], synergists: ["hamstrings", "abs"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 9.0, rest: 90, bench: "Dos au banc", sensitive: false, gifRef: "Hip Thrust dos au banc.gif", gifFile: "gifs/Hip Thrust dos au banc.gif" },
-      { id: "goblet-squat", name: "Squat gobelet tempo lent", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["abs"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 9.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Squat gobelet tempo lent.gif", gifFile: "gifs/Squat gobelet tempo lent.gif" },
-      { id: "rdl-1j", name: "Soulevé de terre roumain 1 jambe", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["hamstrings", "glutes"], synergists: ["abs"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain 1 jambe.gif", gifFile: "gifs/Soulevé de terre roumain 1 jambe.gif" },
-      { id: "fentes-arr", name: "Fentes arrière alternées", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["hamstrings"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Fentes arrière alternées.gif", gifFile: "gifs/Fentes arrière alternées.gif" },
-      { id: "mollets-1j", name: "Mollets debout 1 jambe", muscle: "Jambes", ppl: "LEG", equip: "Haltères", primary: ["calves"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Marche / Livre", sensitive: false, gifRef: "Mollets debout 1 jambe.gif", gifFile: "gifs/Mollets debout 1 jambe.gif" },
-      { id: "releves-jambes", name: "Relevés de jambes assis", muscle: "Abdos", ppl: "CORE", equip: "Poids du corps", primary: ["abs"], synergists: ["quads"], mode: "PDC (x1)", coeff: 1, min: 10, max: 15, defaultW: 0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Relevés de jambes assis.gif", gifFile: "gifs/Relevés de jambes assis.gif" },
-      { id: "crunch-leste-banc", name: "Crunch lesté sur banc plat", muscle: "Abdos", ppl: "CORE", equip: "Haltères + Banc", primary: ["abs"], synergists: [], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Crunch lesté sur banc plat.gif", gifFile: "gifs/Crunch lesté sur banc plat.gif" },
-      { id: "gainage", name: "Gainage planche (secondes)", muscle: "Abdos", ppl: "CORE", equip: "Poids du corps", primary: ["abs"], synergists: ["shoulders_front", "glutes"], mode: "PDC (x1)", coeff: 1, min: 45, max: 60, defaultW: 0, rest: 60, bench: "Au sol", sensitive: false, gifRef: "Gainage planche (secondes).gif", gifFile: "gifs/Gainage planche (secondes).gif" }
+      { id: "fentes-bulg", name: "Fentes bulgares (pied sur banc)", muscle: "Jambes", equip: "Haltères + Banc", primary: ["quads", "glutes"], synergists: ["hamstrings", "abs"], mode: "Unilatéral (x2)", coeff: 2, min: 8, max: 12, defaultW: 0, rest: 90, bench: "Pied sur banc", sensitive: false, gifRef: "Fentes bulgares (pied sur banc).gif", gifFile: "gifs/Fentes bulgares (pied sur banc).gif" },
+      { id: "rdl-barre", name: "Soulevé de terre roumain (RDL)", muscle: "Jambes", equip: "Barre", primary: ["hamstrings", "glutes"], synergists: ["lats"], mode: "Barre (x1)", coeff: 1, min: 10, max: 15, defaultW: 5.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain (RDL).gif", gifFile: "gifs/Soulevé de terre roumain (RDL).gif" },
+      { id: "hip-thrust", name: "Hip Thrust dos au banc", muscle: "Jambes", equip: "Barre + Banc", primary: ["glutes"], synergists: ["hamstrings", "abs"], mode: "Barre (x1)", coeff: 1, min: 12, max: 15, defaultW: 9.0, rest: 90, bench: "Dos au banc", sensitive: false, gifRef: "Hip Thrust dos au banc.gif", gifFile: "gifs/Hip Thrust dos au banc.gif" },
+      { id: "goblet-squat", name: "Squat gobelet tempo lent", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["abs"], mode: "2 mains (x1)", coeff: 1, min: 10, max: 15, defaultW: 9.0, rest: 90, bench: "Debout", sensitive: false, gifRef: "Squat gobelet tempo lent.gif", gifFile: "gifs/Squat gobelet tempo lent.gif" },
+      { id: "rdl-1j", name: "Soulevé de terre roumain 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["hamstrings", "glutes"], synergists: ["abs"], mode: "Unilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 4.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Soulevé de terre roumain 1 jambe.gif", gifFile: "gifs/Soulevé de terre roumain 1 jambe.gif" },
+      { id: "fentes-arr", name: "Fentes arrière alternées", muscle: "Jambes", equip: "Haltères", primary: ["quads", "glutes"], synergists: ["hamstrings"], mode: "Bilatéral (x2)", coeff: 2, min: 10, max: 12, defaultW: 2.5, rest: 75, bench: "Debout", sensitive: false, gifRef: "Fentes arrière alternées.gif", gifFile: "gifs/Fentes arrière alternées.gif" },
+      { id: "mollets-1j", name: "Mollets debout 1 jambe", muscle: "Jambes", equip: "Haltères", primary: ["calves"], synergists: [], mode: "Unilatéral (x2)", coeff: 2, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Marche / Livre", sensitive: false, gifRef: "Mollets debout 1 jambe.gif", gifFile: "gifs/Mollets debout 1 jambe.gif" },
+      { id: "releves-jambes", name: "Relevés de jambes assis", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["quads"], mode: "PDC (x1)", coeff: 1, min: 10, max: 15, defaultW: 0, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Relevés de jambes assis.gif", gifFile: "gifs/Relevés de jambes assis.gif" },
+      { id: "crunch-leste-banc", name: "Crunch lesté sur banc plat", muscle: "Abdos", equip: "Haltères + Banc", primary: ["abs"], synergists: [], mode: "2 mains (x1)", coeff: 1, min: 12, max: 15, defaultW: 4.5, rest: 60, bench: "Plat (0°)", sensitive: false, gifRef: "Crunch lesté sur banc plat.gif", gifFile: "gifs/Crunch lesté sur banc plat.gif" },
+      { id: "gainage", name: "Gainage planche (secondes)", muscle: "Abdos", equip: "Poids du corps", primary: ["abs"], synergists: ["shoulders_front", "glutes"], mode: "PDC (x1)", coeff: 1, min: 45, max: 60, defaultW: 0, rest: 60, bench: "Au sol", sensitive: false, gifRef: "Gainage planche (secondes).gif", gifFile: "gifs/Gainage planche (secondes).gif" }
     ];
 
     const DEFAULT_ROUTINES = [
@@ -1196,10 +1153,10 @@
         type: "upper",
         accent: "liseret-emerald",
         exercises: [
-          { name: "Développé couché à la barre", sets: 4, reps: [8, 10, 14, 15], weight: 9.0 },
-          { name: "Développé incliné haltères", sets: 4, reps: [8, 11, 11, 11], weight: 4.5 },
-          { name: "Élévations latérales haltères", sets: 3, reps: [13, 13, 13], weight: 2.0 },
-          { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 11], weight: 4.5 },
+          { name: "Développé couché à la barre", sets: 4, reps: [8, 8, 8, 8], weight: 5.0 },
+          { name: "Développé incliné haltères", sets: 3, reps: [8, 8, 8], weight: 4.5 },
+          { name: "Élévations latérales haltères", sets: 3, reps: [12, 12, 12], weight: 2.0 },
+          { name: "Extension triceps nuque (2 mains)", sets: 3, reps: [12, 12, 12], weight: 4.5 },
           { name: "Crunch lesté sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 }
         ]
       },
@@ -1211,10 +1168,10 @@
         accent: "liseret-diamond",
         exercises: [
           { name: "Rowing barre buste penché", sets: 4, reps: [8, 8, 8, 8], weight: 7.0 },
-          { name: "Pull-over haltère sur banc plat", sets: 3, reps: [12, 12, 12], weight: 4.5 },
+          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
           { name: "Rowing 1 bras coude ouvert en appui", sets: 3, reps: [12, 12, 12], weight: 2.5 },
           { name: "Curl incliné sur banc", sets: 3, reps: [10, 10, 10], weight: 2.5 },
-          { name: "Gainage planche (secondes)", sets: 3, reps: [45, 45, 45], weight: 0 }
+          { name: "Gainage planche (secondes)", sets: 3, reps: [35, 35, 35], weight: 0 }
         ]
       },
       {
@@ -1253,10 +1210,10 @@
         type: "upper",
         accent: "liseret-amethyst",
         exercises: [
-          { name: "Rowing Seal à la barre sur banc incliné", sets: 3, reps: [10, 10, 10], weight: 7.0 },
-          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 7.0 },
+          { name: "Rowing Seal à la barre sur banc incliné", sets: 3, reps: [10, 10, 10], weight: 5.0 },
+          { name: "Rowing haltère 1 bras en appui", sets: 3, reps: [10, 10, 10], weight: 6.5 },
           { name: "Curl concentration unilatéral", sets: 3, reps: [10, 10, 10], weight: 4.0 },
-          { name: "Curl marteau croisé", sets: 3, reps: [8, 8, 10], weight: 5.0 },
+          { name: "Curl marteau croisé", sets: 3, reps: [8, 8, 8], weight: 5.0 },
           { name: "Relevés de jambes assis", sets: 3, reps: [12, 12, 12], weight: 0 }
         ]
       }
@@ -1453,9 +1410,6 @@
       { id: 64, name: "Stack Complet 64/64", rarity: "Mythique", type: "enchant", c1: "#FACC15", c2: "#17DD62", c3: "#38BDF8" }
     ];
 
-    /* ==========================================================================
-       2. FORMAT DE DATE FRANÇAIS (JJ-MM-AAAA) & PERSISTANCE DOUBLE
-       ========================================================================== */
     function formatDateFR(dateInput) {
       if (!dateInput) {
         const now = new Date();
@@ -1532,10 +1486,9 @@
     function initAppState() {
       const defaults = {
         programName: "PPL 3 mois",
-        sheetUrl: DEFAULT_SHEET_URL,
+        sheetUrl: "",
         autoRest: true,
         customLogoDataUrl: "",
-        selectedPplPill: "ALL",
         selectedMusclePill: "ALL",
         chestFilter: "all",
         selectedKitW: 4.5,
@@ -1579,7 +1532,6 @@
         return {
           ...defaults,
           ...parsed,
-          sheetUrl: parsed.sheetUrl || defaults.sheetUrl,
           programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
           routines: defaults.routines,
           deletedHistoryKeys: [...deletedSet],
@@ -1602,9 +1554,6 @@
       refreshHeaderHud();
     }
 
-    /* ==========================================================================
-       3. INDEXEDDB « LyftaPersonalGifsDB » POUR LES GIFS 3D LOCAUX
-       ========================================================================== */
     const GIF_DB_NAME = "LyftaPersonalGifsDB";
     const GIF_STORE = "gifs";
     let gifBlobCache = {};
@@ -1661,14 +1610,12 @@
     function updateGifDbStats() {
       const el = document.getElementById("gifDbStats");
       if (el) {
-        const count = Object.keys(gifBlobCache).length + Object.keys(state.gifUrls || {}).length;
-        el.textContent = `Base locale IndexedDB : ${count} animation(s) GIF 3D liée(s)`;
+        el.textContent = hasanDatasetReady
+          ? `Catalogue GIF en ligne actif : ${hasanDatasetList.length} animations (hasaneyldrm)`
+          : `Catalogue GIF en ligne : chargement...`;
       }
     }
 
-    /* ==========================================================================
-       4. MOTEUR SVG « GOLEM DE FER » (VUE FACE + VUE DOS)
-       ========================================================================== */
     function renderGolemFrontAndBackSVG(primaryList = [], synergistList = [], size = "mini", clickCallbackName = "") {
       const pri = new Set(primaryList || []);
       const syn = new Set(synergistList || []);
@@ -1773,15 +1720,11 @@
       calves: "Mollets (Gastrocnémiens & soléaire)"
     };
 
-    /* ==========================================================================
-       5. UTILITAIRES : DOUBLE PROGRESSION, CHRONOS & BIP SONORE
-       ========================================================================== */
     function getCatalogByName(name) {
       return CATALOG.find(e => e.name === name) || {
         id: "custom-" + name,
         name,
         muscle: "Biceps",
-        ppl: "PULL",
         equip: "Haltères",
         primary: ["biceps"],
         synergists: [],
@@ -1882,16 +1825,13 @@
       return null;
     }
 
-    /* ==========================================================================
-       6. SYNCHRONISATION GOOGLE SHEET & LOGO PERSONNALISÉ (PIXEL 9 + CANVA)
-       ========================================================================== */
     function refreshHeaderHud() {
-      const totalSessions = state.history.length;
-      const level = 6 + totalSessions;
-      const pct = Math.min(100, ((totalSessions % 5) / 5) * 100 + 20);
-      document.getElementById("xpRankText").textContent = `⛏️ NIV. ${level} · FORGERON`;
-      document.getElementById("xpBlocksText").textContent = `📦 ${state.unlockedBlocks.length} / 64 BLOCS ▸`;
-      document.getElementById("xpBarFill").style.width = `${pct}%`;
+      const blocksCount = Array.isArray(state.unlockedBlocks) ? state.unlockedBlocks.length : 0;
+      const level = blocksCount;
+      const pct = Math.min(100, Math.round((blocksCount / 64) * 100));
+      document.getElementById("xpRankText").textContent = `⛏️ NIV. ${level} · ${level} BLOC${level > 1 ? "S" : ""}`;
+      document.getElementById("xpBlocksText").textContent = `📦 ${blocksCount} / 64 BLOCS ▸`;
+      document.getElementById("xpBarFill").style.width = `${Math.max(4, pct)}%`;
 
       const pill = document.getElementById("syncStatusPill");
       if (!state.sheetUrl) {
@@ -2046,7 +1986,7 @@
 
       const fb = document.getElementById("logoStatusFeedback");
       if (fb) {
-        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dépôt GitHub à côté de index.html.";
+        fb.textContent = "✅ icon-512.png et manifest.json téléchargés ! Place-les dans ton dossier Netlify à côté de index.html.";
       }
     }
 
@@ -2059,7 +1999,7 @@
         </div>
         <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
           <strong>Étape 1 :</strong> Choisis ton image (Canva, PNG, JPG).<br/>
-          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur GitHub avec <code>index.html</code>.
+          <strong>Étape 2 :</strong> Télécharge <code>icon-512.png</code> + <code>manifest.json</code> et glisse-les sur Netlify avec <code>index.html</code> pour que l'icône apparaisse sur ton Pixel 9.
         </p>
         <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="closePickerModal(); document.getElementById('customLogoInput').click();">
           📁 1. Importer mon logo
@@ -2179,10 +2119,29 @@
             return (da && db) ? da - db : 0;
           });
           state.history = merged;
+
+          // Déblocage automatique des blocs manquants (1 bloc = 1 séance, 1 niveau = 1 bloc)
+          if (!Array.isArray(state.unlockedBlocks)) state.unlockedBlocks = [];
+          const ownedIds = new Set(state.unlockedBlocks.map(u => u.blockId));
+          const targetBlocks = Math.min(64, state.history.length);
+          let addedBlocks = 0;
+          while (state.unlockedBlocks.length < targetBlocks) {
+            const nextBlock = MC_BLOCKS_64.find(b => !ownedIds.has(b.id));
+            if (!nextBlock) break;
+            const sess = state.history[state.unlockedBlocks.length] || {};
+            ownedIds.add(nextBlock.id);
+            state.unlockedBlocks.push({
+              blockId: nextBlock.id,
+              date: formatDateFR(sess.date),
+              sessionName: `${sess.sessionName || "Séance"} (${Number(sess.totalVolume || 0).toLocaleString("fr-FR")} kg)`
+            });
+            addedBlocks++;
+          }
+
           persistState();
           renderAllViews();
           if (topBtn) topBtn.textContent = `✅ Lié (${sheetList.length})`;
-          if (fb) fb.textContent = `✅ Synchronisation réussie : ${sheetList.length} séance(s) dans Google Sheet.`;
+          if (fb) fb.textContent = `✅ Synchro OK : ${sheetList.length} séance(s) · ${state.unlockedBlocks.length}/64 blocs${addedBlocks ? ` (+${addedBlocks} débloqué${addedBlocks > 1 ? "s" : ""})` : ""}.`;
         } else {
           if (topBtn) topBtn.textContent = "⚠️ Erreur Sheet";
           if (fb) fb.textContent = "⚠️ Réponse invalide : vérifie que l'onglet « Journal des Séances » existe.";
@@ -2201,18 +2160,47 @@
       if (val) await syncWithGoogleSheet();
     }
 
-    /* ==========================================================================
-       7. ONGLET 1 : ENTRAÎNEMENT, CONSEILLER INTELLIGENT & MODE EXPRESS (RIR 2)
-       ========================================================================== */
     function getRoutineMuscles(routine) {
       const pri = new Set();
       const syn = new Set();
-      routine.exercises.forEach(ex => {
+      (routine.exercises || []).forEach(ex => {
         const meta = getCatalogByName(ex.name);
         (meta.primary || []).forEach(p => pri.add(p));
         (meta.synergists || []).forEach(s => { if (!pri.has(s)) syn.add(s); });
       });
       return { pri: [...pri], syn: [...syn] };
+    }
+
+    function getNextScheduledRoutine() {
+      if (!state.routines || !state.routines.length) return null;
+      const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
+      const dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+      const todayName = dayNames[new Date().getDay()];
+
+      // 1. Si une séance est prévue aujourd'hui et pas encore faite aujourd'hui -> on la propose
+      const todayRoutine = state.routines.find(r => String(r.dayLabel || "").toLowerCase() === todayName.toLowerCase());
+      const doneTodayNames = new Set(
+        (state.history || [])
+          .filter(h => formatDateFR(h.date) === todayFR)
+          .map(h => String(h.sessionName || "").toLowerCase())
+      );
+
+      if (todayRoutine && !doneTodayNames.has(todayRoutine.name.toLowerCase())) {
+        return todayRoutine;
+      }
+
+      // 2. Sinon, on prend la séance qui suit la dernière séance validée dans l'historique
+      if (state.history && state.history.length > 0) {
+        for (let i = state.history.length - 1; i >= 0; i--) {
+          const lastName = String(state.history[i].sessionName || "").toLowerCase();
+          const idx = state.routines.findIndex(r => lastName.includes(r.name.toLowerCase()));
+          if (idx !== -1) {
+            return state.routines[(idx + 1) % state.routines.length];
+          }
+        }
+      }
+
+      return state.routines[0];
     }
 
     function renderWorkoutLobby() {
@@ -2221,20 +2209,14 @@
       const progTitleEl = document.getElementById("programTitleLabel");
       const progName = (state.programName || "PPL 3 mois").trim();
 
-      if (progTitleEl) {
-        progTitleEl.textContent = `📋 ${progName} ✏️`;
-      }
+      if (progTitleEl) progTitleEl.textContent = `📋 ${progName} ✏️`;
 
       if (!state.routines || state.routines.length === 0) {
         if (progStrip) progStrip.style.display = "none";
         nextCard.innerHTML = `
           <div style="text-align:center; padding:12px 6px;">
-            <div style="font-size:0.7rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase; letter-spacing:0.04em;">
-              PROGRAMME ACTIF
-            </div>
-            <div style="font-weight:900; font-size:1.08rem; color:#FFF; margin:3px 0 4px;">
-              ${progName}
-            </div>
+            <div style="font-size:0.7rem; font-weight:900; color:var(--mc-diamond); text-transform:uppercase;">PROGRAMME ACTIF</div>
+            <div style="font-weight:900; font-size:1.08rem; color:#FFF; margin:3px 0 4px;">${progName}</div>
             <p style="font-size:0.76rem; color:var(--text-muted); margin:0 0 10px;">
               Aucune séance dans ce programme pour le moment. Crée tes séances jour par jour ou génère-les avec le Conseiller.
             </p>
@@ -2242,9 +2224,7 @@
               <button class="mc-btn mc-btn-emerald" type="button" onclick="openCreateRoutineModal()">+ Créer une séance</button>
               <button class="mc-btn mc-btn-gold" type="button" onclick="openCoachProgramModal()">🧠 Conseiller IA</button>
             </div>
-            <button class="mc-btn mc-btn-sm" type="button" style="width:100%;" onclick="openRenameProgramModal()">
-              ✏️ Renommer mon programme
-            </button>
+            <button class="mc-btn mc-btn-sm" type="button" style="width:100%;" onclick="openRenameProgramModal()">✏️ Renommer mon programme</button>
           </div>
         `;
         document.getElementById("routinesContainer").innerHTML = "";
@@ -2252,7 +2232,7 @@
       }
 
       if (progStrip) progStrip.style.display = "flex";
-      const nextR = state.routines.find(r => r.id === "pull-a") || state.routines[0];
+      const nextR = getNextScheduledRoutine();
       const nextMuscles = getRoutineMuscles(nextR);
 
       nextCard.innerHTML = `
@@ -2265,12 +2245,8 @@
           ${renderGolemFrontAndBackSVG(nextMuscles.pri, nextMuscles.syn, "mini")}
         </div>
         <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:6px; margin-top:9px;">
-          <button class="mc-btn mc-btn-emerald" type="button" style="padding:11px;" onclick="launchWorkout('${nextR.id}', false)">
-            ▶ LANCER ${nextR.name.toUpperCase()}
-          </button>
-          <button class="mc-btn mc-btn-gold" type="button" style="padding:11px; font-size:0.74rem;" onclick="launchWorkout('${nextR.id}', true)" title="Version allégée 2 séries par exercice (RIR 2)">
-            ⚡ EXPRESS (2 sér.)
-          </button>
+          <button class="mc-btn mc-btn-emerald" type="button" style="padding:11px;" onclick="launchWorkout('${nextR.id}', false)">▶ LANCER ${nextR.name.toUpperCase()}</button>
+          <button class="mc-btn mc-btn-gold" type="button" style="padding:11px; font-size:0.74rem;" onclick="launchWorkout('${nextR.id}', true)">⚡ EXPRESS (2 sér.)</button>
         </div>
       `;
 
@@ -2303,10 +2279,7 @@
             </div>
 
             <details class="mc-subdrawer">
-              <summary>
-                <span>📋 Détails des ${r.exercises.length} exercices</span>
-                <span>▾</span>
-              </summary>
+              <summary><span>📋 Détails des ${r.exercises.length} exercices</span><span>▾</span></summary>
               <div style="padding-top:4px;">
                 ${exoRows}
                 <button class="mc-btn mc-btn-sm" type="button" style="margin-top:6px; width:100%;" onclick="openAddExoToRoutineModal('${r.id}')">+ Ajouter un exercice</button>
@@ -2354,7 +2327,6 @@
       renderWorkoutLobby();
     }
 
-    /* LECTEUR DE SÉANCE : PHASE 1 ÉCHAUFFEMENT & PHASE 2 SÉRIES */
     let activeSession = null;
     let warmupTimerId = null;
     let warmupSec = 0;
@@ -2389,16 +2361,8 @@
           const w = tgt ? tgt.weight : ex.weight;
           const baseReps = tgt ? [...tgt.reps] : [...ex.reps];
           const repsArr = isExpress ? baseReps.slice(0, 2) : baseReps;
-          const note = isExpress
-            ? "⚡ Mode Express : 2 séries · Garder 2 reps en réserve (RIR 2)"
-            : (tgt ? tgt.note : "");
-          return {
-            name: ex.name,
-            superset: ex.superset || null,
-            note,
-            jointStatus: "🟢 RAS",
-            sets: repsArr.map(rep => ({ weight: w, reps: rep, done: false }))
-          };
+          const note = isExpress ? "⚡ Mode Express : 2 séries · Garder 2 reps en réserve (RIR 2)" : (tgt ? tgt.note : "");
+          return { name: ex.name, superset: ex.superset || null, note, jointStatus: "🟢 RAS", sets: repsArr.map(rep => ({ weight: w, reps: rep, done: false })) };
         })
       };
 
@@ -2408,23 +2372,10 @@
       document.getElementById("setsStage").style.display = "none";
 
       const checks = activeSession.type === "lower"
-        ? [
-            "Mobilité chevilles, genoux et rotations de hanches (02:00)",
-            "10 squats au poids du corps lents + fentes sans charge (02:00)",
-            "1 série de chauffe légère (12 reps) sur le 1er exercice (02:00)"
-          ]
-        : [
-            "Rotations poignets + flexion/extension douce des coudes (02:00)",
-            "Cercles d'épaules + ouvertures thoraciques (02:00)",
-            "1 série de chauffe à vide ou à 2 kg (12–15 reps) sur le 1er exo (02:00)"
-          ];
+        ? ["Mobilité chevilles, genoux et rotations de hanches (02:00)", "10 squats au poids du corps lents + fentes sans charge (02:00)", "1 série de chauffe légère (12 reps) sur le 1er exercice (02:00)"]
+        : ["Rotations poignets + flexion/extension douce des coudes (02:00)", "Cercles d'épaules + ouvertures thoraciques (02:00)", "1 série de chauffe à vide ou à 2 kg (12–15 reps) sur le 1er exo (02:00)"];
 
-      document.getElementById("warmupChecklistBox").innerHTML = checks.map(txt => `
-        <label class="warmup-check">
-          <input type="checkbox" />
-          <span>${txt}</span>
-        </label>
-      `).join("");
+      document.getElementById("warmupChecklistBox").innerHTML = checks.map(txt => `<label class="warmup-check"><input type="checkbox" /><span>${txt}</span></label>`).join("");
 
       const first = activeSession.exercises[0];
       const meta = getCatalogByName(first.name);
@@ -2433,12 +2384,8 @@
           <div>
             <div style="font-size:0.68rem; font-weight:900; color:var(--mc-gold);">1ER EXERCICE À PRÉPARER</div>
             <div style="font-weight:900; font-size:0.9rem;">${first.name}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-              Charge : <strong>${first.sets[0].weight === 0 ? "PDC" : first.sets[0].weight + " kg"}</strong> · Banc : <strong>${meta.bench}</strong>
-            </div>
-            <div style="font-size:0.72rem; color:var(--mc-diamond); margin-top:2px;">
-              🔩 ${KIT_MONTAGES[first.sets[0].weight] || ""}
-            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Charge : <strong>${first.sets[0].weight === 0 ? "PDC" : first.sets[0].weight + " kg"}</strong> · Banc : <strong>${meta.bench}</strong></div>
+            <div style="font-size:0.72rem; color:var(--mc-diamond); margin-top:2px;">🔩 ${KIT_MONTAGES[first.sets[0].weight] || ""}</div>
           </div>
           ${renderGolemFrontAndBackSVG(meta.primary, meta.synergists, "mini")}
         </div>
@@ -2460,7 +2407,6 @@
       document.getElementById("warmupStage").style.display = "none";
       document.getElementById("setsStage").style.display = "block";
       document.getElementById("liveRoutineName").textContent = activeSession.name;
-
       sessionSec = 0;
       document.getElementById("liveSessionTimer").textContent = "00:00:00";
       clearInterval(sessionTimerId);
@@ -2468,7 +2414,6 @@
         sessionSec += 1;
         document.getElementById("liveSessionTimer").textContent = fmtHHMMSS(sessionSec);
       }, 1000);
-
       requestScreenWakeLock();
       renderLiveExercises();
     }
@@ -2494,17 +2439,12 @@
 
         const rowsHtml = ex.sets.map((s, sIdx) => {
           const prevSetVal = lastRow && lastRow.reps[sIdx] != null ? `${lastRow.weight}×${lastRow.reps[sIdx]}` : "—";
-          const kgOptions = KIT_WEIGHTS.map(w =>
-            `<option value="${w}" ${Number(s.weight) === w ? "selected" : ""}>${w === 0 ? "PDC" : w + " kg"}</option>`
-          ).join("");
-
+          const kgOptions = KIT_WEIGHTS.map(w => `<option value="${w}" ${Number(s.weight) === w ? "selected" : ""}>${w === 0 ? "PDC" : w + " kg"}</option>`).join("");
           return `
             <tr class="lyfta-row ${s.done ? "done-row" : ""}">
               <td><strong>S${sIdx + 1}</strong></td>
               <td style="font-size:0.7rem; color:var(--text-muted);">${prevSetVal}</td>
-              <td>
-                <select class="kg-select" onchange="changeSetKg(${exIdx}, ${sIdx}, this.value)">${kgOptions}</select>
-              </td>
+              <td><select class="kg-select" onchange="changeSetKg(${exIdx}, ${sIdx}, this.value)">${kgOptions}</select></td>
               <td>
                 <div class="rep-stepper">
                   <button class="rep-btn" type="button" onclick="deltaSetRep(${exIdx}, ${sIdx}, -1)">−</button>
@@ -2512,9 +2452,7 @@
                   <button class="rep-btn" type="button" onclick="deltaSetRep(${exIdx}, ${sIdx}, 1)">+</button>
                 </div>
               </td>
-              <td>
-                <button class="set-check-btn" type="button" onclick="toggleLiveSetCheck(${exIdx}, ${sIdx})">✓</button>
-              </td>
+              <td><button class="set-check-btn" type="button" onclick="toggleLiveSetCheck(${exIdx}, ${sIdx})">✓</button></td>
             </tr>
           `;
         }).join("");
@@ -2525,39 +2463,21 @@
               <div style="min-width:0; flex:1;">
                 ${ex.superset ? `<span style="background:var(--mc-amethyst); color:#FFF; font-size:0.66rem; font-weight:900; padding:2px 5px; border-radius:3px;">🔗 SUPERSET ${ex.superset}</span> ` : ""}
                 <strong style="font-size:0.9rem;">${ex.name}</strong>
-                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
-                  Banc : <strong>${meta.bench}</strong> · Préc. : ${prevTxt}
-                </div>
+                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Banc : <strong>${meta.bench}</strong> · Préc. : ${prevTxt}</div>
                 ${ex.note ? `<div style="font-size:0.71rem; color:var(--mc-gold); margin-top:2px;">${ex.note}</div>` : ""}
               </div>
               ${renderGolemFrontAndBackSVG(meta.primary, meta.synergists, "mini")}
             </div>
-
-            ${hasJumpAlert ? `
-              <div style="margin-top:6px; background:rgba(249,115,22,0.16); border:1px solid var(--mc-lava); border-radius:3px; padding:5px 8px; font-size:0.72rem; color:#FDBA74;">
-                ⚠️ <strong>Saut +80 % (2,5 → ${currentW} kg) :</strong> mouvement sensible — démarre à 6–8 reps strictes, tempo lent et zéro verrouillage coude/épaule.
-              </div>
-            ` : ""}
-
+            ${hasJumpAlert ? `<div style="margin-top:6px; background:rgba(249,115,22,0.16); border:1px solid var(--mc-lava); border-radius:3px; padding:5px 8px; font-size:0.72rem; color:#FDBA74;">⚠️ <strong>Saut +80 % (2,5 → ${currentW} kg) :</strong> mouvement sensible — démarre à 6–8 reps strictes.</div>` : ""}
             <div style="display:flex; gap:5px; margin-top:6px; flex-wrap:wrap;">
               <button class="mc-btn mc-btn-sm mc-btn-diamond" type="button" onclick="openExoDetailModal('${meta.id}', 'gif')">🎞️ GIF</button>
               <button class="mc-btn mc-btn-sm" type="button" onclick="openExoDetailModal('${meta.id}', 'golem')">🤖 Muscles</button>
               ${sub ? `<button class="mc-btn mc-btn-sm mc-btn-lava" type="button" onclick="applyExerciseSubstitute(${exIdx})">🔄 Substitut</button>` : ""}
             </div>
-
             <table class="lyfta-table">
-              <thead>
-                <tr>
-                  <th style="width:34px;">Série</th>
-                  <th style="width:52px;">Préc.</th>
-                  <th style="width:74px;">Kg</th>
-                  <th>Reps</th>
-                  <th style="width:42px;">✓</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:34px;">Série</th><th style="width:52px;">Préc.</th><th style="width:74px;">Kg</th><th>Reps</th><th style="width:42px;">✓</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
-
             <div style="display:flex; gap:5px; margin-top:7px;">
               <button class="mc-btn mc-btn-sm" type="button" onclick="addLiveSet(${exIdx})">➕ Série</button>
               <select class="form-input" style="padding:4px 6px; font-size:0.74rem;" onchange="activeSession.exercises[${exIdx}].jointStatus = this.value">
@@ -2579,14 +2499,10 @@
       for (let i = sIdx + 1; i < ex.sets.length; i++) {
         if (!ex.sets[i].done) {
           ex.sets[i].weight = w;
-          if (meta.sensitive && w >= 4.5 && ex.sets[i].reps > 8) {
-            ex.sets[i].reps = 8;
-          }
+          if (meta.sensitive && w >= 4.5 && ex.sets[i].reps > 8) ex.sets[i].reps = 8;
         }
       }
-      if (meta.sensitive && w >= 4.5 && ex.sets[sIdx].reps > 8) {
-        ex.sets[sIdx].reps = 8;
-      }
+      if (meta.sensitive && w >= 4.5 && ex.sets[sIdx].reps > 8) ex.sets[sIdx].reps = 8;
       renderLiveExercises();
     }
 
@@ -2618,60 +2534,28 @@
       const s = ex.sets[sIdx];
       s.done = !s.done;
       renderLiveExercises();
-
       if (!s.done || !state.autoRest) return;
-
       const meta = getCatalogByName(ex.name);
       const allSetsFinished = ex.sets.every(item => item.done);
-
-      if (ex.superset === "5A") {
-        const pIdx = activeSession.exercises.findIndex(e => e.superset === "5B");
-        if (pIdx !== -1 && activeSession.exercises[pIdx].sets.some(item => !item.done)) {
-          const partner = activeSession.exercises[pIdx];
-          const pMeta = getCatalogByName(partner.name);
-          const nextNum = partner.sets.findIndex(item => !item.done) + 1;
-          const nextW = partner.sets[nextNum - 1].weight;
-          launchRestCountdown({
-            sec: 30,
-            isSwitch: true,
-            kind: "⚡ SUPERSET 5A ⇄ 5B",
-            title: "TRANSITION SUPERSET",
-            nextName: partner.name,
-            detail: `Série ${nextNum}/${partner.sets.length} · ${nextW === 0 ? "PDC" : nextW + " kg"} · Banc : ${pMeta.bench}`,
-            montage: `🔩 ${KIT_MONTAGES[nextW] || ""}`
-          });
-          return;
-        }
-      }
-
       if (allSetsFinished) {
         const nextEx = activeSession.exercises.slice(exIdx + 1).find(e => e.sets.some(item => !item.done));
         if (nextEx) {
           const nextMeta = getCatalogByName(nextEx.name);
           const nextW = nextEx.sets[0].weight;
           launchRestCountdown({
-            sec: 150,
-            isSwitch: true,
-            kind: "🔄 CHANGEMENT D'EXERCICE & MONTAGE",
-            title: "CHANGEMENT D'EXERCICE",
-            nextName: nextEx.name,
-            detail: `Charge : ${nextW === 0 ? "PDC" : nextW + " kg"} · Banc : ${nextMeta.bench}`,
+            sec: 150, isSwitch: true, kind: "🔄 CHANGEMENT D'EXERCICE & MONTAGE", title: "CHANGEMENT D'EXERCICE",
+            nextName: nextEx.name, detail: `Charge : ${nextW === 0 ? "PDC" : nextW + " kg"} · Banc : ${nextMeta.bench}`,
             montage: `🔩 Préparer : ${KIT_MONTAGES[nextW] || ""}`
           });
         }
         return;
       }
-
       const nextSetIdx = ex.sets.findIndex(item => !item.done);
       const nextSet = ex.sets[nextSetIdx];
       launchRestCountdown({
-        sec: meta.rest || 75,
-        isSwitch: false,
-        kind: `⏱️ REPOS ENTRE SÉRIES (S${nextSetIdx + 1}/${ex.sets.length})`,
-        title: "REPRISE DE SÉRIE",
-        nextName: ex.name,
-        detail: `Série ${nextSetIdx + 1}/${ex.sets.length} · ${nextSet.weight === 0 ? "PDC" : nextSet.weight + " kg"} · Cible ${nextSet.reps} reps`,
-        montage: ""
+        sec: meta.rest || 75, isSwitch: false, kind: `⏱️ REPOS ENTRE SÉRIES (S${nextSetIdx + 1}/${ex.sets.length})`,
+        title: "REPRISE DE SÉRIE", nextName: ex.name,
+        detail: `Série ${nextSetIdx + 1}/${ex.sets.length} · ${nextSet.weight === 0 ? "PDC" : nextSet.weight + " kg"} · Cible ${nextSet.reps} reps`, montage: ""
       });
     }
 
@@ -2679,86 +2563,54 @@
       clearInterval(restTimerId);
       restInfo = info;
       restSecLeft = info.sec;
-
       const bar = document.getElementById("floatingRestBar");
       const kind = document.getElementById("restKindLabel");
       const target = document.getElementById("restNextTargetLabel");
       const montage = document.getElementById("restMontageHint");
       const clock = document.getElementById("restClockText");
-
       bar.classList.add("active");
       bar.classList.toggle("switch-mode", Boolean(info.isSwitch));
       kind.textContent = info.kind;
       kind.style.color = info.isSwitch ? "var(--mc-gold)" : "var(--mc-diamond)";
       target.textContent = `${info.nextName} — ${info.detail}`;
-      if (montage) {
-        montage.textContent = info.montage || "";
-        montage.style.display = info.montage ? "block" : "none";
-      }
+      if (montage) { montage.textContent = info.montage || ""; montage.style.display = info.montage ? "block" : "none"; }
       clock.textContent = fmtMMSS(restSecLeft);
-
       restTimerId = setInterval(() => {
         restSecLeft -= 1;
-        if (restSecLeft <= 0) {
-          clearInterval(restTimerId);
-          bar.classList.remove("active");
-          showTimerDoneCenterModal();
-        } else {
-          clock.textContent = fmtMMSS(restSecLeft);
-        }
+        if (restSecLeft <= 0) { clearInterval(restTimerId); bar.classList.remove("active"); showTimerDoneCenterModal(); }
+        else clock.textContent = fmtMMSS(restSecLeft);
       }, 1000);
     }
 
-    function adjustRestTimer(delta) {
-      restSecLeft = Math.max(5, restSecLeft + delta);
-      document.getElementById("restClockText").textContent = fmtMMSS(restSecLeft);
-    }
-
-    function dismissRestTimer() {
-      clearInterval(restTimerId);
-      document.getElementById("floatingRestBar").classList.remove("active");
-    }
+    function adjustRestTimer(delta) { restSecLeft = Math.max(5, restSecLeft + delta); document.getElementById("restClockText").textContent = fmtMMSS(restSecLeft); }
+    function dismissRestTimer() { clearInterval(restTimerId); document.getElementById("floatingRestBar").classList.remove("active"); }
 
     function showTimerDoneCenterModal() {
       if (!restInfo) return;
       triggerDoubleBeep();
-      const dialog = document.getElementById("timerDoneDialog");
-      dialog.style.borderColor = restInfo.isSwitch ? "var(--mc-diamond)" : "var(--mc-gold)";
       document.getElementById("timerDoneKind").textContent = restInfo.title;
       document.getElementById("timerDoneNextBox").innerHTML = `
         <div style="font-size:0.7rem; color:var(--text-muted); font-weight:800;">MOUVEMENT SUIVANT :</div>
         <div style="font-size:1rem; font-weight:900; color:#FFF; margin:3px 0;">${restInfo.nextName}</div>
         <div style="font-size:0.8rem; color:var(--mc-gold); font-weight:800;">${restInfo.detail}</div>
-        ${restInfo.montage ? `<div style="font-size:0.76rem; color:var(--mc-emerald); font-weight:800; margin-top:4px;">${restInfo.montage}</div>` : ""}
       `;
       document.getElementById("timerDoneModal").classList.add("open");
     }
 
-    function closeTimerDoneModal() {
-      document.getElementById("timerDoneModal").classList.remove("open");
-    }
-
+    function closeTimerDoneModal() { document.getElementById("timerDoneModal").classList.remove("open"); }
     function abortActiveWorkout() {
-      clearInterval(warmupTimerId);
-      clearInterval(sessionTimerId);
-      dismissRestTimer();
-      activeSession = null;
+      clearInterval(warmupTimerId); clearInterval(sessionTimerId); dismissRestTimer(); activeSession = null;
       document.getElementById("workoutLiveWrapper").style.display = "none";
       document.getElementById("workoutLobby").style.display = "block";
     }
 
     async function completeAndSaveWorkout() {
       if (!activeSession) return;
-      clearInterval(sessionTimerId);
-      dismissRestTimer();
-
+      clearInterval(sessionTimerId); dismissRestTimer();
       const todayFR = formatDateFR(new Date().toISOString().slice(0, 10));
-      let sessionVol = 0;
-      let sessionReps = 0;
-      const rows = [];
-      const evoSummary = [];
+      let sessionVol = 0, sessionReps = 0;
+      const rows = [], evoSummary = [];
       const isExpress = Boolean(activeSession.isExpress);
-
       activeSession.exercises.forEach(ex => {
         const sets = ex.sets.filter(s => s.done || Number(s.reps) > 0);
         if (!sets.length) return;
@@ -2767,394 +2619,50 @@
         const w = Number(sets[0].weight) || 0;
         const totR = repsList.reduce((a, b) => a + b, 0);
         const vol = Math.round(w * totR * (meta.coeff || 1));
-
-        sessionVol += vol;
-        sessionReps += totR;
-
+        sessionVol += vol; sessionReps += totR;
         if (!isExpress) {
           const nextTarget = computeNextDoubleProgression(ex.name, w, repsList, ex.jointStatus);
           state.targets[ex.name] = nextTarget;
           evoSummary.push({ name: ex.name, note: nextTarget.note });
-        } else {
-          evoSummary.push({ name: ex.name, note: "⚡ Séance Express (RIR 2) : paliers principaux conservés" });
         }
-
-        rows.push({
-          date: todayFR,
-          sessionName: activeSession.name,
-          exercise: ex.name,
-          weight: w,
-          s1: repsList[0] ?? "",
-          s2: repsList[1] ?? "",
-          s3: repsList[2] ?? "",
-          s4: repsList[3] ?? "",
-          reps: repsList,
-          totalReps: totR,
-          volume: vol,
-          jointStatus: ex.jointStatus,
-          notes: `${repsList.join("-")} à ${w} kg`
-        });
+        rows.push({ date: todayFR, sessionName: activeSession.name, exercise: ex.name, weight: w, reps: repsList, totalReps: totR, volume: vol, jointStatus: ex.jointStatus });
       });
-
-      const histKey = `${todayFR}_${activeSession.name}`;
-      if (Array.isArray(state.deletedHistoryKeys)) {
-        state.deletedHistoryKeys = state.deletedHistoryKeys.filter(k => k !== histKey);
-      }
-
-      state.history.push({
-        date: todayFR,
-        sessionName: activeSession.name,
-        totalVolume: sessionVol,
-        totalReps: sessionReps,
-        rows
-      });
-
-      const owned = new Set(state.unlockedBlocks.map(u => u.blockId));
-      const candidates = MC_BLOCKS_64.filter(b => !owned.has(b.id));
-      const newBlocks = [];
-      const hasLevelUp = evoSummary.some(e => String(e.note || "").includes("🚀"));
-      const unlockCount = (!isExpress && hasLevelUp && candidates.length >= 2) ? 2 : (candidates.length >= 1 ? 1 : 0);
-
-      for (let i = 0; i < unlockCount; i++) {
-        const blk = candidates[i];
-        newBlocks.push(blk);
-        state.unlockedBlocks.push({
-          blockId: blk.id,
-          date: todayFR,
-          sessionName: `${activeSession.name} (${sessionVol} kg)`
-        });
-      }
-      const newBlock = newBlocks[0] || null;
-      const bonusBlock = newBlocks[1] || null;
-
-      // Envoi automatique vers Google Apps Script (/exec)
-      const payload = {
-        action: "appendSession",
-        date: todayFR,
-        sessionName: activeSession.name,
-        totalSessionVolume: sessionVol,
-        totalSessionReps: sessionReps,
-        rows
-      };
-      if (!Array.isArray(state.pendingSync)) state.pendingSync = [];
-      state.pendingSync.push(payload);
+      state.history.push({ date: todayFR, sessionName: activeSession.name, totalVolume: sessionVol, totalReps: sessionReps, rows });
       persistState();
-      flushPendingQueue();
-
-      lastFormattedReport = [
-        `⛏️ MCMUSCU — ${todayFR} · ${activeSession.name}`,
-        `🏋️ Tonnage total : ${sessionVol} kg | Répétitions : ${sessionReps} reps`,
-        ...rows.map(r => `- ${r.exercise} (${r.weight} kg) : ${r.reps.join(" - ")} = ${r.volume} kg [${r.jointStatus}]`)
-      ].join("\n");
-
-      document.getElementById("sessionSummaryContent").innerHTML = `
-        <div class="mc-card liseret-emerald" style="text-align:center;">
-          <div style="font-size:1.15rem; font-weight:900; color:var(--mc-emerald);">${sessionVol} kg soulevés · ${sessionReps} reps</div>
-          ${newBlock ? `<div style="font-size:0.8rem; color:var(--mc-gold); margin-top:4px;">📦 Nouveau bloc débloqué : <strong>${newBlock.name}</strong>${bonusBlock ? ` + <strong>${bonusBlock.name}</strong> (Bonus palier 🚀)` : ""} (${state.unlockedBlocks.length}/64)</div>` : `<div style="font-size:0.8rem; color:var(--mc-gold); margin-top:4px;">👑 Stack complet 64/64 débloqué !</div>`}
-        </div>
-        <div style="font-size:0.78rem; margin-bottom:8px;">
-          ${rows.map(r => `<div style="padding:4px 0; border-bottom:1px solid #22252D;"><strong>${r.exercise}</strong> (${r.weight} kg) : ${r.reps.join("-")} → <strong>${r.volume} kg</strong></div>`).join("")}
-        </div>
-        <div class="mc-card liseret-gold" style="font-size:0.74rem; margin-bottom:7px;">
-          <strong>🎯 Prochaines cibles programmées :</strong>
-          <ul style="margin:4px 0 0; padding-left:16px;">
-            ${evoSummary.map(e => `<li><strong>${e.name}</strong> : ${e.note}</li>`).join("")}
-          </ul>
-        </div>
-        <div class="mc-card liseret-diamond" style="font-size:0.74rem; margin-bottom:0;">
-          <strong>🍗 Mémo Récupération Prise de Masse (50 kg) :</strong>
-          <div style="color:var(--text-muted); margin-top:2px;">
-            Viser <strong>~30–40 g de protéines + glucides</strong> dans les 2 h post-séance pour soutenir ton objectif journalier (~100 g protéines / 2 000–2 300+ kcal).
-          </div>
-        </div>
-      `;
-
+      lastFormattedReport = [`⛏️ MCMUSCU — ${todayFR} · ${activeSession.name}`, `🏋️ Tonnage total : ${sessionVol} kg | ${sessionReps} reps`, ...rows.map(r => `- ${r.exercise} (${r.weight} kg) : ${r.reps.join("-")} = ${r.volume} kg`)].join("\n");
+      document.getElementById("sessionSummaryContent").innerHTML = `<div class="mc-card liseret-emerald" style="text-align:center;"><strong>${sessionVol} kg · ${sessionReps} reps</strong></div>`;
       document.getElementById("sessionSummaryModal").classList.add("open");
       abortActiveWorkout();
       renderAllViews();
     }
 
-    function copySessionSummary() {
-      try {
-        navigator.clipboard.writeText(lastFormattedReport);
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = lastFormattedReport;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      document.getElementById("copySummaryBtn").textContent = "✅ Rapport copié !";
-    }
-
-    function closeSummaryModal() {
-      document.getElementById("sessionSummaryModal").classList.remove("open");
-      switchTab("tab-progress");
-    }
-
-    /* ==========================================================================
-       CONSEILLER DE PROGRAMME INTELLIGENT (FATIGUE, 48-72H & ARTICULATIONS)
-       ========================================================================== */
-    const POLYARTICULAR_IDS = new Set([
-      "dc-hal", "di-hal", "dc-barre", "di-barre", "dc-neutre", "floor-press-barre", "pompes-neutre",
-      "row-1b", "row-1b-ouv", "row-barre", "seal-row-barre",
-      "arnold", "ohp-barre-assis", "ohp-hal-neutre",
-      "dc-serre-barre", "pompes-serree",
-      "fentes-bulg", "rdl-barre", "hip-thrust", "goblet-squat", "rdl-1j", "fentes-arr"
-    ]);
-
-    const FOCUS_SYNERGISTS = {
-      "Pectoraux": ["Pectoraux", "Épaules", "Triceps"],
-      "Dos": ["Dos", "Biceps"],
-      "Épaules": ["Épaules", "Pectoraux", "Triceps"],
-      "Biceps": ["Biceps", "Dos"],
-      "Triceps": ["Triceps", "Pectoraux", "Épaules"],
-      "Jambes": ["Jambes"],
-      "FullBody": ["Pectoraux", "Dos", "Jambes"]
-    };
-
-    function getRecentRecoveryAnalysis(focus) {
-      const painfulExos = new Set();
-      const vigilanceExos = new Set();
-      const recentMuscles = new Set();
-      let lastSessionInfo = null;
-
-      if (state.history.length > 0) {
-        const last = state.history[state.history.length - 1];
-        const lastDate = parseDateFR(last.date);
-        const now = new Date();
-        const diffHours = lastDate ? Math.round((now - lastDate) / (1000 * 60 * 60)) : 72;
-        lastSessionInfo = { date: last.date, name: last.sessionName, diffHours };
-
-        if (diffHours <= 48) {
-          (last.rows || []).forEach(r => {
-            const meta = getCatalogByName(r.exercise);
-            recentMuscles.add(meta.muscle);
-          });
-        }
-      }
-
-      state.history.slice(-4).forEach(s => {
-        (s.rows || []).forEach(r => {
-          if (String(r.jointStatus || "").includes("🔴")) painfulExos.add(r.exercise);
-          if (String(r.jointStatus || "").includes("🟡")) vigilanceExos.add(r.exercise);
-        });
-      });
-
-      const related = FOCUS_SYNERGISTS[focus] || [focus];
-      const fatiguedOverlap = related.filter(m => recentMuscles.has(m));
-      const freshGroups = ["Pectoraux", "Dos", "Épaules", "Jambes"].filter(m => !recentMuscles.has(m));
-
-      return { painfulExos, vigilanceExos, lastSessionInfo, fatiguedOverlap, freshGroups };
-    }
-
-    let coachDraftExercises = [];
+    function copySessionSummary() { try { navigator.clipboard.writeText(lastFormattedReport); } catch (e) {} }
+    function closeSummaryModal() { document.getElementById("sessionSummaryModal").classList.remove("open"); switchTab("tab-progress"); }
 
     function openCoachProgramModal() {
-      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller de Séance Intelligent";
-      document.getElementById("pickerModalBody").innerHTML = `
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:7px;">
-          <div>
-            <label style="font-size:0.68rem; color:var(--text-muted); font-weight:800;">1. MUSCLE CIBLE</label>
-            <select id="coachFocusSel" class="form-input" onchange="buildCoachProgramPreview()">
-              <option value="Pectoraux">Spécial Pectoraux</option>
-              <option value="Dos">Spécial Dos &amp; Arrière ép.</option>
-              <option value="Épaules">Spécial Épaules</option>
-              <option value="Biceps">Spécial Biceps &amp; Av.-bras</option>
-              <option value="Triceps">Spécial Triceps</option>
-              <option value="Jambes">Spécial Jambes &amp; Fessiers</option>
-              <option value="FullBody">Full Body Express</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:0.68rem; color:var(--text-muted); font-weight:800;">2. STYLE D'EFFORT</label>
-            <select id="coachStyleSel" class="form-input" onchange="buildCoachProgramPreview()">
-              <option value="poly">Polyarticulaire priorité</option>
-              <option value="balanced">Équilibré (Poly + Iso)</option>
-              <option value="rappel">Rappel léger (2 sér. RIR 2)</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-bottom:8px;">
-          <label style="font-size:0.68rem; color:var(--text-muted); font-weight:800;">3. MATÉRIEL DISPONIBLE</label>
-          <select id="coachEquipSel" class="form-input" onchange="buildCoachProgramPreview()">
-            <option value="ALL">Tout mon matos (Kit 9 kg + Banc)</option>
-            <option value="DUMBBELLS">Haltères + Banc uniquement</option>
-            <option value="BARBELL">Barre + Banc uniquement</option>
-          </select>
-        </div>
-        <div id="coachPreviewArea"></div>
-      `;
+      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller de Séance";
+      document.getElementById("pickerModalBody").innerHTML = `<p style="font-size:0.78rem;">Programme <strong>${state.programName}</strong> actif.</p><button class="mc-btn mc-btn-emerald mc-btn-block" onclick="closePickerModal()">OK</button>`;
       document.getElementById("pickerModal").classList.add("open");
-      buildCoachProgramPreview();
-    }
-
-    function switchCoachToFreshGroup(freshGroup) {
-      const sel = document.getElementById("coachFocusSel");
-      if (sel) {
-        sel.value = freshGroup;
-        buildCoachProgramPreview();
-      }
-    }
-
-    function buildCoachProgramPreview() {
-      const focus = document.getElementById("coachFocusSel").value;
-      const style = document.getElementById("coachStyleSel").value;
-      const equip = document.getElementById("coachEquipSel").value;
-      const analysis = getRecentRecoveryAnalysis(focus);
-
-      let pool = CATALOG.filter(ex => {
-        if (analysis.painfulExos.has(ex.name)) return false;
-        if (equip === "DUMBBELLS" && ex.equip.includes("Barre")) return false;
-        if (equip === "BARBELL" && ex.equip.includes("Haltères")) return false;
-        if (focus === "FullBody") return POLYARTICULAR_IDS.has(ex.id);
-        return ex.muscle === focus;
-      });
-
-      pool.sort((a, b) => {
-        const vigA = analysis.vigilanceExos.has(a.name) ? 1 : 0;
-        const vigB = analysis.vigilanceExos.has(b.name) ? 1 : 0;
-        if (vigA !== vigB) return vigA - vigB;
-        const polyA = POLYARTICULAR_IDS.has(a.id) ? 0 : 1;
-        const polyB = POLYARTICULAR_IDS.has(b.id) ? 0 : 1;
-        if (style === "poly" && polyA !== polyB) return polyA - polyB;
-        return 0;
-      });
-
-      const isFatigued = analysis.fatiguedOverlap.length > 0;
-      const effectiveRappel = style === "rappel" || isFatigued;
-      const maxExos = focus === "FullBody" ? 5 : 4;
-      const chosen = pool.slice(0, maxExos);
-
-      let remainingSeriesBudget = effectiveRappel ? 8 : 13;
-      coachDraftExercises = chosen.map((ex, idx) => {
-        const tgt = state.targets[ex.name];
-        const w = tgt ? tgt.weight : ex.defaultW;
-        let setsCount = effectiveRappel ? 2 : (idx === 0 && POLYARTICULAR_IDS.has(ex.id) ? 4 : 3);
-        if (setsCount > remainingSeriesBudget) setsCount = Math.max(2, remainingSeriesBudget);
-        remainingSeriesBudget = Math.max(0, remainingSeriesBudget - setsCount);
-        const repVal = tgt && tgt.reps[0] ? tgt.reps[0] : ex.min;
-        return {
-          name: ex.name,
-          sets: setsCount,
-          reps: Array(setsCount).fill(repVal),
-          weight: w,
-          isVigilance: analysis.vigilanceExos.has(ex.name)
-        };
-      });
-
-      const totalSets = coachDraftExercises.reduce((a, b) => a + b.sets, 0);
-      const alertHtml = isFatigued ? `
-        <div style="background:rgba(249,115,22,0.16); border:1px solid var(--mc-lava); border-radius:4px; padding:7px; margin-bottom:8px; font-size:0.73rem;">
-          ⚠️ <strong>Récupération 48 h :</strong> tu as déjà sollicité <strong>${analysis.fatiguedOverlap.join(", ")}</strong> lors de ta dernière séance (${analysis.lastSessionInfo.date}).
-          La séance passe automatiquement en <strong>Rappel léger (2 sér. · RIR 2)</strong>.
-          ${analysis.freshGroups.length ? `<div style="margin-top:5px;"><button class="mc-btn mc-btn-sm mc-btn-emerald" type="button" onclick="switchCoachToFreshGroup('${analysis.freshGroups[0]}')">💡 Basculer sur groupe frais : ${analysis.freshGroups[0]}</button></div>` : ""}
-        </div>
-      ` : `
-        <div style="background:rgba(23,221,98,0.12); border:1px solid var(--mc-emerald); border-radius:4px; padding:6px 8px; margin-bottom:8px; font-size:0.72rem; color:#86EFAC;">
-          🟢 <strong>Feu vert récupération :</strong> muscles frais · Budget fatigue calibré à <strong>${totalSets} séries effectives</strong> (plafond anti-saturation).
-        </div>
-      `;
-
-      document.getElementById("coachPreviewArea").innerHTML = `
-        ${alertHtml}
-        <div class="mc-card liseret-gold" style="padding:8px;">
-          <div style="font-size:0.74rem; font-weight:900; color:var(--mc-gold); margin-bottom:5px;">
-            📋 SÉANCE PROPOSÉE (${coachDraftExercises.length} exos · ${totalSets} séries) :
-          </div>
-          ${coachDraftExercises.map((e, i) => `
-            <div style="padding:4px 0; border-bottom:1px solid #22252D; font-size:0.75rem; display:flex; justify-content:space-between;">
-              <span><strong>${i + 1}. ${e.name}</strong> ${e.isVigilance ? "🟡" : ""}</span>
-              <span style="color:var(--mc-diamond); font-weight:800;">${e.sets}×${e.reps[0]} · ${e.weight === 0 ? "PDC" : e.weight + " kg"}</span>
-            </div>
-          `).join("")}
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-          <button class="mc-btn mc-btn-diamond" type="button" onclick="saveCoachRoutine(false)">💾 Enregistrer</button>
-          <button class="mc-btn mc-btn-emerald" type="button" onclick="saveCoachRoutine(true)">▶ Lancer direct</button>
-        </div>
-      `;
-    }
-
-    function saveCoachRoutine(launchImmediately) {
-      if (!coachDraftExercises.length) return;
-      const focus = document.getElementById("coachFocusSel").value;
-      const newId = "coach-" + Date.now();
-      const newRoutine = {
-        id: newId,
-        dayLabel: "Conseiller IA",
-        name: `Spécial ${focus}`,
-        type: focus === "Jambes" ? "lower" : "upper",
-        accent: "liseret-gold",
-        exercises: coachDraftExercises.map(e => ({
-          name: e.name,
-          sets: e.sets,
-          reps: e.reps,
-          weight: e.weight
-        }))
-      };
-      state.routines.push(newRoutine);
-      persistState();
-      closePickerModal();
-      renderWorkoutLobby();
-      if (launchImmediately) {
-        launchWorkout(newId, false);
-      }
-    }
-
-    /* ==========================================================================
-       8. ONGLET 2 : EXERCICES (RECHERCHE, PILULES PPL, MUSCLE, GOLEM & STUDIO GIF)
-       ========================================================================== */
-    function selectPplPill(pplType) {
-      state.selectedPplPill = pplType;
-      persistState();
-      document.querySelectorAll("#pplPillsRow .mc-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-ppl") === pplType);
-      });
-      renderCatalogPage();
-    }
-
-    function getPplBadgeHtml(ppl) {
-      const map = {
-        PUSH: { label: "🔴 PUSH", bg: "#7F1D1D", color: "#FCA5A5" },
-        PULL: { label: "🔵 PULL", bg: "#1E3A8A", color: "#93C5FD" },
-        LEG:  { label: "🟢 LEG",  bg: "#14532D", color: "#86EFAC" },
-        CORE: { label: "🟡 CORE", bg: "#78350F", color: "#FDE047" }
-      };
-      const cfg = map[ppl] || { label: ppl || "EXO", bg: "#1F2937", color: "#FFF" };
-      return `<span style="background:${cfg.bg}; color:${cfg.color}; font-size:0.63rem; font-weight:900; padding:2px 6px; border-radius:3px; display:inline-block;">${cfg.label}</span>`;
     }
 
     function selectMusclePill(muscle) {
       state.selectedMusclePill = muscle;
       persistState();
-      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-muscle") === muscle);
-      });
+      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-muscle") === muscle));
       renderCatalogPage();
     }
 
     function getFilteredCatalog() {
-      const pplFilter = state.selectedPplPill || "ALL";
       const mFilter = state.selectedMusclePill || "ALL";
       const eFilter = document.getElementById("filterEquipSel")?.value || "ALL";
       const rFilter = document.getElementById("filterRoutineSel")?.value || "ALL";
       const searchQ = (document.getElementById("catalogSearchInput")?.value || "").trim().toLowerCase();
-
       const allProgramNames = new Set();
       state.routines.forEach(r => r.exercises.forEach(e => allProgramNames.add(e.name)));
-
       return CATALOG.filter(ex => {
-        if (pplFilter !== "ALL" && ex.ppl !== pplFilter) return false;
         if (mFilter !== "ALL" && ex.muscle !== mFilter) return false;
         if (eFilter !== "ALL" && ex.equip !== eFilter) return false;
-        if (
-          searchQ &&
-          !ex.name.toLowerCase().includes(searchQ) &&
-          !ex.muscle.toLowerCase().includes(searchQ) &&
-          !(ex.ppl || "").toLowerCase().includes(searchQ)
-        ) return false;
+        if (searchQ && !ex.name.toLowerCase().includes(searchQ) && !ex.muscle.toLowerCase().includes(searchQ)) return false;
         if (rFilter === "hors") return !allProgramNames.has(ex.name);
         if (rFilter !== "ALL") {
           const rObj = state.routines.find(r => r.id === rFilter);
@@ -3165,46 +2673,17 @@
     }
 
     function selectCatalogTopMuscle(zoneKey) {
-      const zoneToMuscle = {
-        pecs: "Pectoraux",
-        lats: "Dos",
-        shoulders_front: "Épaules",
-        shoulders_rear: "Épaules",
-        biceps: "Biceps",
-        forearms: "Biceps",
-        triceps: "Triceps",
-        quads: "Jambes",
-        glutes: "Jambes",
-        hamstrings: "Jambes",
-        calves: "Jambes",
-        abs: "Abdos"
-      };
-      const targetM = zoneToMuscle[zoneKey] || "ALL";
-      const nextM = (state.selectedMusclePill === targetM) ? "ALL" : targetM;
-      selectMusclePill(nextM);
+      const zMap = { pecs: "Pectoraux", lats: "Dos", shoulders_front: "Épaules", shoulders_rear: "Épaules", biceps: "Biceps", forearms: "Biceps", triceps: "Triceps", quads: "Jambes", glutes: "Jambes", hamstrings: "Jambes", calves: "Jambes", abs: "Abdos" };
+      const targetM = zMap[zoneKey] || "ALL";
+      selectMusclePill(state.selectedMusclePill === targetM ? "ALL" : targetM);
     }
 
     function renderCatalogTopGolem(selectedMuscle) {
-      const muscleToZones = {
-        Pectoraux: ["pecs"],
-        Dos: ["lats", "shoulders_rear"],
-        Épaules: ["shoulders_front", "shoulders_rear"],
-        Biceps: ["biceps", "forearms"],
-        Triceps: ["triceps"],
-        Jambes: ["quads", "glutes", "hamstrings", "calves"],
-        Abdos: ["abs"]
-      };
-      const activeZones = muscleToZones[selectedMuscle] || [];
-      const topGolemEl = document.getElementById("catalogTopGolem");
-      if (topGolemEl) {
-        topGolemEl.innerHTML = renderGolemFrontAndBackSVG(activeZones, [], "heat", "selectCatalogTopMuscle");
-      }
-      const badgeEl = document.getElementById("golemFilterActiveBadge");
-      if (badgeEl) {
-        badgeEl.textContent = selectedMuscle === "ALL"
-          ? "Tous les groupes affichés (touche une zone rouge/grise)"
-          : `🎯 Filtre actif : ${selectedMuscle} (retouche la zone pour réinitialiser)`;
-      }
+      const mZones = { Pectoraux: ["pecs"], Dos: ["lats", "shoulders_rear"], Épaules: ["shoulders_front", "shoulders_rear"], Biceps: ["biceps", "forearms"], Triceps: ["triceps"], Jambes: ["quads", "glutes", "hamstrings", "calves"], Abdos: ["abs"] };
+      const el = document.getElementById("catalogTopGolem");
+      if (el) el.innerHTML = renderGolemFrontAndBackSVG(mZones[selectedMuscle] || [], [], "heat", "selectCatalogTopMuscle");
+      const badge = document.getElementById("golemFilterActiveBadge");
+      if (badge) badge.textContent = selectedMuscle === "ALL" ? "Tous les groupes affichés" : `🎯 Filtre actif : ${selectedMuscle}`;
     }
 
     function getEquipBadgeHtml(equip) {
@@ -3220,39 +2699,26 @@
     }
 
     function renderCatalogPage() {
-      const pplFilter = state.selectedPplPill || "ALL";
-      document.querySelectorAll("#pplPillsRow .mc-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-ppl") === pplFilter);
-      });
-
       const mFilter = state.selectedMusclePill || "ALL";
-      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-muscle") === mFilter);
-      });
+      document.querySelectorAll("#musclePillsRow .mc-pill").forEach(btn => btn.classList.toggle("active", btn.getAttribute("data-muscle") === mFilter));
       renderCatalogTopGolem(mFilter);
-
       const items = getFilteredCatalog();
       const titleEl = document.getElementById("catalogHeaderTitle");
       if (titleEl) titleEl.textContent = `📖 Exercices (${items.length}/${CATALOG.length})`;
-
       document.getElementById("catalogCardsContainer").innerHTML = items.map(ex => {
         const tgt = state.targets[ex.name];
-        const hasGif = Boolean(gifBlobCache[ex.id] || state.gifUrls[ex.id]);
-
+        const hasGif = Boolean(gifBlobCache[ex.id] || state.gifUrls[ex.id] || findDatasetMatch(ex));
         return `
           <div class="mc-card liseret-amethyst" onclick="openExoDetailModal('${ex.id}', 'golem')" style="cursor:pointer; padding:9px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div style="min-width:0; flex:1;">
                 <div style="margin-bottom:4px; display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
-                  ${getPplBadgeHtml(ex.ppl)}
                   ${getEquipBadgeHtml(ex.equip)}
                   <span style="font-size:0.68rem; color:var(--mc-diamond); font-weight:800;">${ex.muscle}</span>
                   ${hasGif ? `<span style="font-size:0.7rem;" title="Animation GIF liée">🎞️</span>` : ""}
                 </div>
                 <strong style="font-size:0.9rem; display:block;">${ex.name}</strong>
-                <div style="font-size:0.73rem; color:var(--text-muted); margin-top:3px;">
-                  ${ex.min}–${ex.max} reps · <strong>${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</strong> · ${ex.bench}
-                </div>
+                <div style="font-size:0.73rem; color:var(--text-muted); margin-top:3px;">${ex.min}–${ex.max} reps · <strong>${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</strong> · ${ex.bench}</div>
                 ${tgt ? `<div style="font-size:0.71rem; color:var(--mc-emerald); margin-top:2px;">${tgt.note}</div>` : ""}
               </div>
               ${renderGolemFrontAndBackSVG(ex.primary, ex.synergists, "mini")}
@@ -3267,13 +2733,11 @@
     function openExoDetailModal(exoId, initialSlide = "golem") {
       const ex = CATALOG.find(e => e.id === exoId) || CATALOG[0];
       currentModalExoId = ex.id;
-
       document.getElementById("modalExoTitle").textContent = ex.name;
-      document.getElementById("modalExoSub").textContent = `${ex.ppl} · ${ex.muscle} · Banc : ${ex.bench} · Cible ${ex.min}–${ex.max} reps`;
+      document.getElementById("modalExoSub").textContent = `${ex.muscle} · Banc : ${ex.bench} · Cible ${ex.min}–${ex.max} reps`;
       document.getElementById("modalGolemCanvas").innerHTML =
         renderGolemFrontAndBackSVG(ex.primary, ex.synergists, "large", "inspectGolemZone") +
         `<div class="legend-row"><span><i class="dot-pri"></i>Primaire (Redstone)</span><span><i class="dot-syn"></i>Synergiste (Lave)</span></div>`;
-
       const priNames = (ex.primary || []).map(z => ZONE_LABELS[z] || z).join(", ") || "—";
       const synNames = (ex.synergists || []).map(z => ZONE_LABELS[z] || z).join(", ") || "Aucun";
       document.getElementById("modalGolemMusclesInfo").innerHTML = `
@@ -3281,8 +2745,6 @@
         <div style="margin-top:4px;"><strong style="color:var(--mc-lava);">🟠 Synergistes :</strong> ${synNames}</div>
         <div id="golemClickFeedback" style="margin-top:5px; color:var(--mc-diamond); font-size:0.72rem;">Touchez une zone sur le Golem pour identifier le muscle.</div>
       `;
-
-      document.getElementById("modalGifRefName").textContent = ex.gifFile;
       renderModalGifPreview(ex);
       switchModalSlide(initialSlide);
       document.getElementById("exoDetailModal").classList.add("open");
@@ -3295,20 +2757,44 @@
 
     function renderModalGifPreview(ex) {
       const box = document.getElementById("modalGifPreviewArea");
-      const src = gifBlobCache[ex.id] || state.gifUrls[ex.id] || encodeURI(ex.gifFile);
-      if (src) {
+      const instBox = document.getElementById("modalFrInstructionsBox");
+
+      const match = findDatasetMatch(ex);
+      const datasetGifUrl = match && match.gif_url ? EX_DATASET_BASE + match.gif_url : "";
+      const datasetThumbUrl = match && match.image ? EX_DATASET_BASE + match.image : "";
+
+      if (datasetGifUrl) {
         box.innerHTML = `
-          <img src="${src}" alt="${ex.name}"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <img src="${datasetGifUrl}" alt="${ex.name}"
+            onerror="if(this.dataset.triedThumb!=='1' && '${datasetThumbUrl}'){this.dataset.triedThumb='1';this.src='${datasetThumbUrl}';}else{this.style.display='none';this.nextElementSibling.style.display='block';}" />
           <div style="display:none; padding:12px;">
             <div style="font-weight:900; font-size:0.9rem; color:#111827;">🎞️ ${ex.name}</div>
-            <div style="font-size:0.76rem; color:#4B5563; margin-top:4px;">
-              Place le fichier <code>${ex.gifFile}</code> dans ton dossier <code>gifs/</code> ou clique sur <strong>📁 Importer GIF</strong> ci-dessous.
-            </div>
+            <div style="font-size:0.76rem; color:#4B5563; margin-top:4px;">Animation temporairement indisponible hors-ligne.</div>
           </div>
         `;
       } else {
-        box.innerHTML = `<div style="font-weight:900; color:#111827;">🎞️ ${ex.name}</div>`;
+        box.innerHTML = `
+          <div style="padding:12px;">
+            <div style="font-weight:900; font-size:0.9rem; color:#111827;">🎞️ ${ex.name}</div>
+            <div style="font-size:0.76rem; color:#4B5563; margin-top:4px;">
+              ${hasanDatasetReady ? "Aperçu non trouvé dans le catalogue en ligne." : "Chargement des animations GIF en cours..."}
+            </div>
+          </div>
+        `;
+      }
+
+      if (instBox) {
+        const frSteps = match?.instruction_steps?.fr;
+        const frText = match?.instructions?.fr;
+        if (Array.isArray(frSteps) && frSteps.length) {
+          instBox.style.display = "block";
+          instBox.innerHTML = `<strong style="color:var(--mc-emerald);">📋 Exécution (FR) :</strong><ol style="margin:4px 0 0;padding-left:16px;">${frSteps.map(s => `<li>${s}</li>`).join("")}</ol>`;
+        } else if (frText) {
+          instBox.style.display = "block";
+          instBox.innerHTML = `<strong style="color:var(--mc-emerald);">📋 Exécution (FR) :</strong><div style="margin-top:3px;">${frText}</div>`;
+        } else {
+          instBox.style.display = "none";
+        }
       }
     }
 
@@ -3320,134 +2806,41 @@
       document.getElementById("slideBtnGif").classList.toggle("mc-btn-diamond", !isGolem);
     }
 
-    function closeExoDetailModal() {
-      document.getElementById("exoDetailModal").classList.remove("open");
-    }
-
-    function copyGifRefName() {
-      const txt = document.getElementById("modalGifRefName").textContent;
-      try { navigator.clipboard.writeText(txt); } catch (e) {}
-    }
-
-    function promptGifUrl() {
-      if (!currentModalExoId) return;
-      const url = prompt("Colle l'URL directe de l'animation (.gif) :");
-      if (!url) return;
-      state.gifUrls[currentModalExoId] = url.trim();
-      persistState();
-      const ex = CATALOG.find(e => e.id === currentModalExoId);
-      if (ex) renderModalGifPreview(ex);
-      updateGifDbStats();
-      renderCatalogPage();
-    }
-
-    function addCurrentModalExoToRoutine() {
-      const ex = CATALOG.find(e => e.id === currentModalExoId);
-      if (!ex) return;
-      closeExoDetailModal();
-      document.getElementById("pickerModalTitle").textContent = `➕ Ajouter « ${ex.name} »`;
-      document.getElementById("pickerModalBody").innerHTML = state.routines.map(r => `
-        <div class="mc-card liseret-emerald" style="padding:8px 10px; margin-bottom:6px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"
-          onclick="confirmAddExoToRoutine('${r.id}', '${ex.name.replace(/'/g, "\\'")}')">
-          <div>
-            <strong style="font-size:0.84rem;">${r.name}</strong>
-            <div style="font-size:0.72rem; color:var(--text-muted);">${r.dayLabel} · ${r.exercises.length} exercice(s)</div>
-          </div>
-          <span style="color:var(--mc-emerald); font-weight:900;">+ Ajouter</span>
-        </div>
-      `).join("");
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    function confirmAddExoToRoutine(routineId, exoName) {
-      const r = state.routines.find(item => item.id === routineId);
-      const meta = getCatalogByName(exoName);
-      if (r) {
-        r.exercises.push({ name: exoName, sets: 3, reps: [meta.min, meta.min, meta.min], weight: meta.defaultW });
-        persistState();
-        renderWorkoutLobby();
-      }
-      closePickerModal();
-    }
-
-    function openAddBonusExoModal() {
-      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un Finisher / Bonus";
-      document.getElementById("pickerModalBody").innerHTML = CATALOG.map(ex => `
-        <div class="mc-card" style="padding:7px 9px; margin-bottom:5px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"
-          onclick="confirmAddBonusExo('${ex.name.replace(/'/g, "\\'")}')">
-          <div>
-            <strong style="font-size:0.8rem;">${ex.name}</strong>
-            <div style="font-size:0.7rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
-          </div>
-          <span style="color:var(--mc-diamond); font-weight:900;">+</span>
-        </div>
-      `).join("");
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    function confirmAddBonusExo(exoName) {
-      if (!activeSession) return;
-      const meta = getCatalogByName(exoName);
-      activeSession.exercises.push({
-        name: exoName,
-        superset: null,
-        note: "⭐ Exercice Bonus",
-        jointStatus: "🟢 RAS",
-        sets: [{ weight: meta.defaultW, reps: meta.min, done: false }]
-      });
-      closePickerModal();
-      renderLiveExercises();
-    }
-
-    function closePickerModal() {
-      document.getElementById("pickerModal").classList.remove("open");
-    }
-
+    function closeExoDetailModal() { document.getElementById("exoDetailModal").classList.remove("open"); }
+    function copyGifRefName() { try { navigator.clipboard.writeText(document.getElementById("modalGifRefName").textContent); } catch (e) {} }
+    function addCurrentModalExoToRoutine() { closeExoDetailModal(); }
+    function openAddBonusExoModal() {}
+    function closePickerModal() { document.getElementById("pickerModal").classList.remove("open"); }
     function exportBackupJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `MCMuscu_backup_${formatDateFR(new Date().toISOString().slice(0, 10))}.json`;
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+      a.download = "MCMuscu_backup.json";
       a.click();
     }
-
-    /* ==========================================================================
-       9. HELPER D'ISOLATION STRICT (safeRender)
-       ========================================================================== */
-    function safeRender(fnName, fn) {
-      try { fn(); } catch (err) { console.warn("[safeRender] Erreur isolée dans " + fnName + " :", err); }
-    }
-
-    /* ==========================================================================
-       10. ONGLET 3 : PROGRÈS, HEATMAP GOLEM, COURBE SVG & JOURNAL HISTORIQUE
-       ========================================================================== */
     function renderProgressPage() {
-      safeRender("KPIs", () => {
-        const totalSessions = state.history.length;
-        const totalVolume = state.history.reduce((acc, s) => acc + (Number(s.totalVolume) || 0), 0);
-        const recordSession = state.history.reduce((max, s) => Math.max(max, Number(s.totalVolume) || 0), 0);
-        const totalReps = state.history.reduce((acc, s) => acc + (Number(s.totalReps) || 0), 0);
-        const totalSets = state.history.reduce((acc, s) => {
-          return acc + (s.rows || []).reduce((rAcc, r) => rAcc + (Array.isArray(r.reps) ? r.reps.length : 0), 0);
-        }, 0);
+      const totalSessions = state.history.length;
+      const totalVol = state.history.reduce((a, s) => a + (Number(s.totalVolume) || 0), 0);
+      const record = state.history.reduce((m, s) => Math.max(m, Number(s.totalVolume) || 0), 0);
+      const totalReps = state.history.reduce((a, s) => a + (Number(s.totalReps) || 0), 0);
+      const totalSets = state.history.reduce((a, s) => a + (s.rows || []).reduce((rA, r) => rA + (Array.isArray(r.reps) ? r.reps.length : 0), 0), 0);
 
-        const kpiEl = document.getElementById("progressKpiGrid");
-        if (!kpiEl) return;
+      const kpiEl = document.getElementById("progressKpiGrid");
+      if (kpiEl) {
         kpiEl.innerHTML = `
           <div class="mc-card liseret-emerald" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">SÉANCES VALIDÉES</div>
             <div style="font-size:1.25rem; font-weight:900; color:var(--mc-emerald);">${totalSessions}</div>
-            <div style="font-size:0.68rem; color:var(--text-muted);">Moy. ${totalSessions ? Math.round(totalVolume / totalSessions).toLocaleString("fr-FR") : 0} kg/séa.</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Moy. ${totalSessions ? Math.round(totalVol / totalSessions).toLocaleString("fr-FR") : 0} kg/séa.</div>
           </div>
           <div class="mc-card liseret-gold" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">TONNAGE CUMULÉ</div>
-            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold);">${totalVolume.toLocaleString("fr-FR")} kg</div>
-            <div style="font-size:0.68rem; color:var(--text-muted);">Cap 10 tonnes franchi 🎉</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-gold);">${totalVol.toLocaleString("fr-FR")} kg</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Objectif 10 tonnes</div>
           </div>
           <div class="mc-card liseret-diamond" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">SÉANCE RECORD</div>
-            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-diamond);">${recordSession.toLocaleString("fr-FR")} kg</div>
-            <div style="font-size:0.68rem; color:var(--text-muted);">Haut A · 14-12-2026</div>
+            <div style="font-size:1.25rem; font-weight:900; color:var(--mc-diamond);">${record.toLocaleString("fr-FR")} kg</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Meilleure séance</div>
           </div>
           <div class="mc-card liseret-lava" style="margin-bottom:0; padding:9px;">
             <div style="font-size:0.66rem; color:var(--text-muted); font-weight:800;">REPS &amp; SÉRIES</div>
@@ -3455,142 +2848,92 @@
             <div style="font-size:0.68rem; color:var(--text-muted);">${totalSets} séries validées</div>
           </div>
         `;
-      });
+      }
 
-      safeRender("HeatmapGolem", () => {
-        const muscleVols = { Pectoraux: 0, Dos: 0, Épaules: 0, Biceps: 0, Triceps: 0, Jambes: 0, Abdos: 0 };
-        const zoneVols = {};
-
-        state.history.forEach(s => {
-          (s.rows || []).forEach(r => {
-            const meta = getCatalogByName(r.exercise);
-            const v = Number(r.volume) || 0;
-            const mKey = muscleVols.hasOwnProperty(meta.muscle) ? meta.muscle : "Dos";
-            muscleVols[mKey] += v;
-            (meta.primary || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + v; });
-            (meta.synergists || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + Math.round(v * 0.35); });
-          });
+      const muscleVols = { Pectoraux: 0, Dos: 0, Épaules: 0, Biceps: 0, Triceps: 0, Jambes: 0, Abdos: 0 };
+      const zoneVols = {};
+      state.history.forEach(s => {
+        (s.rows || []).forEach(r => {
+          const meta = getCatalogByName(r.exercise);
+          const v = Number(r.volume) || 0;
+          const mKey = Object.prototype.hasOwnProperty.call(muscleVols, meta.muscle) ? meta.muscle : "Dos";
+          muscleVols[mKey] += v;
+          (meta.primary || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + v; });
+          (meta.synergists || []).forEach(z => { zoneVols[z] = (zoneVols[z] || 0) + Math.round(v * 0.35); });
         });
-
-        const sortedZones = Object.entries(zoneVols).sort((a, b) => b[1] - a[1]);
-        const topPrimary = sortedZones.slice(0, 3).map(z => z[0]);
-        const topSyn = sortedZones.slice(3, 6).map(z => z[0]);
-        const sumAllMuscles = Object.values(muscleVols).reduce((a, b) => a + b, 0) || 1;
-
-        const barsHtml = Object.entries(muscleVols)
-          .sort((a, b) => b[1] - a[1])
-          .map(([mName, vol]) => {
-            const pct = Math.round((vol / sumAllMuscles) * 100);
-            const barColor = vol >= 1500 ? "var(--mc-redstone)" : vol >= 500 ? "var(--mc-lava)" : vol > 0 ? "var(--mc-gold)" : "#374151";
-            return `
-              <div style="margin-top:6px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.73rem; font-weight:800;">
-                  <span>${mName}</span>
-                  <span style="color:var(--mc-diamond);">${vol.toLocaleString("fr-FR")} kg (${pct}%)</span>
-                </div>
-                <div class="xp-bar-bg" style="height:6px; margin-top:2px;">
-                  <div class="xp-bar-fill" style="width:${Math.max(vol > 0 ? 4 : 0, pct)}%; background:${barColor};"></div>
-                </div>
-              </div>
-            `;
-          }).join("");
-
-        const hmEl = document.getElementById("heatmapGolemContainer");
-        if (!hmEl) return;
+      });
+      const sortedZones = Object.entries(zoneVols).sort((a, b) => b[1] - a[1]);
+      const sumAll = Object.values(muscleVols).reduce((a, b) => a + b, 0) || 1;
+      const hmEl = document.getElementById("heatmapGolemContainer");
+      if (hmEl) {
         hmEl.innerHTML = `
-          ${renderGolemFrontAndBackSVG(topPrimary, topSyn, "heat", "")}
+          ${renderGolemFrontAndBackSVG(sortedZones.slice(0, 3).map(z => z[0]), sortedZones.slice(3, 6).map(z => z[0]), "heat", "")}
           <div class="legend-row">
             <span><i class="dot-pri"></i>Zones dominantes</span>
             <span><i class="dot-syn"></i>Zones secondaires</span>
           </div>
-          <div style="margin-top:8px;">${barsHtml}</div>
+          <div style="margin-top:8px;">
+            ${Object.entries(muscleVols).sort((a, b) => b[1] - a[1]).map(([mName, vol]) => {
+              const pct = Math.round((vol / sumAll) * 100);
+              const barColor = vol >= 1500 ? "var(--mc-redstone)" : vol >= 500 ? "var(--mc-lava)" : vol > 0 ? "var(--mc-gold)" : "#374151";
+              return `
+                <div style="margin-top:6px;">
+                  <div style="display:flex; justify-content:space-between; font-size:0.73rem; font-weight:800;">
+                    <span>${mName}</span>
+                    <span style="color:var(--mc-diamond);">${vol.toLocaleString("fr-FR")} kg (${pct}%)</span>
+                  </div>
+                  <div class="xp-bar-bg" style="height:6px; margin-top:2px;">
+                    <div class="xp-bar-fill" style="width:${Math.max(vol > 0 ? 4 : 0, pct)}%; background:${barColor};"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         `;
-      });
+      }
 
-      safeRender("ChartSelector", () => {
-        const sel = document.getElementById("chartExoSelect");
-        if (!sel) return;
+      const sel = document.getElementById("chartExoSelect");
+      if (sel) {
         const prevChoice = sel.value;
-
         const practiced = new Set();
         state.history.forEach(s => (s.rows || []).forEach(r => practiced.add(r.exercise)));
-
         const programOptions = [
           `<option value="__ALL__">📊 Programme global (Toutes séances)</option>`,
-          ...state.routines.map(r =>
-            `<option value="__SESSION__:${r.name.replace(/"/g, "&quot;")}">📋 Session : ${r.name} (${r.dayLabel})</option>`
-          )
+          ...state.routines.map(r => `<option value="__SESSION__:${r.name.replace(/"/g, "&quot;")}">📋 Session : ${r.name} (${r.dayLabel})</option>`)
         ].join("");
-
         const practicedList = [...practiced].sort((a, b) => a.localeCompare(b, "fr"));
-        const practicedOptions = practicedList
-          .map(name => `<option value="${name.replace(/"/g, "&quot;")}">✅ ${name}</option>`)
-          .join("");
-
-        const otherCatalog = CATALOG
-          .map(c => c.name)
-          .filter(name => !practiced.has(name))
-          .sort((a, b) => a.localeCompare(b, "fr"));
-        const otherOptions = otherCatalog
-          .map(name => `<option value="${name.replace(/"/g, "&quot;")}">${name}</option>`)
-          .join("");
-
+        const otherCatalog = CATALOG.map(c => c.name).filter(n => !practiced.has(n)).sort((a, b) => a.localeCompare(b, "fr"));
         sel.innerHTML = `
-          <optgroup label="━━ MON PROGRAMME (${state.programName || "PPL 3 mois"}) ━━">
-            ${programOptions}
-          </optgroup>
-          ${practicedList.length ? `
-          <optgroup label="━━ EXERCICES PRATIQUÉS (${practicedList.length}) ━━">
-            ${practicedOptions}
-          </optgroup>` : ""}
-          <optgroup label="━━ AUTRES EXERCICES DU CATALOGUE (${otherCatalog.length}) ━━">
-            ${otherOptions}
-          </optgroup>
+          <optgroup label="━━ MON PROGRAMME (${state.programName || "PPL 3 mois"}) ━━">${programOptions}</optgroup>
+          ${practicedList.length ? `<optgroup label="━━ EXERCICES PRATIQUÉS (${practicedList.length}) ━━">${practicedList.map(n => `<option value="${n.replace(/"/g, "&quot;")}">✅ ${n}</option>`).join("")}</optgroup>` : ""}
+          <optgroup label="━━ AUTRES EXERCICES (${otherCatalog.length}) ━━">${otherCatalog.map(n => `<option value="${n.replace(/"/g, "&quot;")}">${n}</option>`).join("")}</optgroup>
         `;
-
-        if (prevChoice && Array.from(sel.options).some(o => o.value === prevChoice)) {
-          sel.value = prevChoice;
-        } else {
-          sel.value = "__ALL__";
-        }
+        sel.value = prevChoice && Array.from(sel.options).some(o => o.value === prevChoice) ? prevChoice : "__ALL__";
         renderExerciseChart();
-      });
+      }
 
-      safeRender("ProgressionAlerts", () => {
-        const box = document.getElementById("progressionAlertsBox");
-        if (!box) return;
+      const alertsBox = document.getElementById("progressionAlertsBox");
+      if (alertsBox) {
         const entries = Object.entries(state.targets || {});
-        if (!entries.length) {
-          box.innerHTML = `<div>Aucune cible enregistrée.</div>`;
-          return;
-        }
-        box.innerHTML = entries.map(([exoName, info]) => {
+        alertsBox.innerHTML = entries.length ? entries.map(([exoName, info]) => {
           const isUpgrade = String(info.note || "").includes("🚀");
           return `
             <div style="padding:6px 0; border-bottom:1px solid #22252D;">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                 <strong style="font-size:0.8rem;">${exoName}</strong>
-                <span style="font-size:0.7rem; font-weight:900; color:${isUpgrade ? "var(--mc-emerald)" : "var(--mc-gold)"};">
-                  ${info.weight === 0 ? "PDC" : info.weight + " kg"} · ${(info.reps || []).join("-")}
-                </span>
+                <span style="font-size:0.7rem; font-weight:900; color:${isUpgrade ? "var(--mc-emerald)" : "var(--mc-gold)"};">${info.weight === 0 ? "PDC" : info.weight + " kg"} · ${(info.reps || []).join("-")}</span>
               </div>
               <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${info.note || ""}</div>
             </div>
           `;
-        }).join("");
-      });
+        }).join("") : `<div>Aucune cible enregistrée.</div>`;
+      }
 
-      safeRender("SessionHistory", () => {
-        const titleEl = document.getElementById("historyDrawerSummaryTitle");
-        if (titleEl) titleEl.textContent = `📜 Historique des Séances (${state.history.length})`;
-
-        const histEl = document.getElementById("sessionHistoryContainer");
-        if (!histEl) return;
-        const totalHistCount = state.history.length;
-        const reversed = [...state.history].reverse();
-        histEl.innerHTML = reversed.map((s, revIdx) => {
-          const origIdx = totalHistCount - 1 - revIdx;
-          const matchedRoutine = state.routines.find(r => r.name.toLowerCase() === String(s.sessionName || "").toLowerCase());
+      const titleEl = document.getElementById("historyDrawerSummaryTitle");
+      if (titleEl) titleEl.textContent = `📜 Historique des Séances (${state.history.length})`;
+      const histEl = document.getElementById("sessionHistoryContainer");
+      if (histEl) {
+        histEl.innerHTML = [...state.history].reverse().map(s => {
           const rowsDetail = (s.rows || []).map(r => `
             <div style="padding:5px 0; border-bottom:1px solid #22252D; font-size:0.74rem;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -3603,7 +2946,6 @@
               </div>
             </div>
           `).join("");
-
           return `
             <details style="background:#1F222A; border:1px solid #353945; border-radius:4px; padding:8px; margin-bottom:7px;">
               <summary style="cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -3616,596 +2958,224 @@
                   <div style="font-size:0.68rem; color:var(--text-muted);">${s.totalReps || 0} reps ▾</div>
                 </div>
               </summary>
-              <div style="margin-top:8px; border-top:1px solid #3A3F4B; padding-top:4px;">
-                ${rowsDetail}
-                <div style="display:grid; grid-template-columns:${matchedRoutine ? "1.6fr 1fr" : "1fr"}; gap:6px; margin-top:8px;">
-                  ${matchedRoutine ? `
-                    <button class="mc-btn mc-btn-sm mc-btn-emerald" type="button"
-                      onclick="switchTab('tab-workout'); launchWorkout('${matchedRoutine.id}', false);">
-                      🔄 Refaire (${matchedRoutine.name})
-                    </button>
-                  ` : ""}
-                  <button class="mc-btn mc-btn-sm mc-btn-red" type="button" onclick="askDeleteHistoryEntry(${origIdx})">
-                    🗑️ Supprimer
-                  </button>
-                </div>
-              </div>
+              <div style="margin-top:8px; border-top:1px solid #3A3F4B; padding-top:4px;">${rowsDetail}</div>
             </details>
           `;
         }).join("");
-      });
-    }
-
-    function askDeleteHistoryEntry(origIdx) {
-      const s = state.history[origIdx];
-      if (!s) return;
-      document.getElementById("pickerModalTitle").textContent = "🗑️ Supprimer de l'historique ?";
-      document.getElementById("pickerModalBody").innerHTML = `
-        <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-main);">
-          Supprimer définitivement <strong>${s.sessionName}</strong> du <strong>${formatDateFR(s.date)}</strong> (${Number(s.totalVolume || 0).toLocaleString("fr-FR")} kg) de votre historique ?
-        </p>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-          <button class="mc-btn" type="button" onclick="closePickerModal()">Annuler</button>
-          <button class="mc-btn mc-btn-red" type="button" onclick="confirmDeleteHistoryEntry(${origIdx})">🗑️ Supprimer</button>
-        </div>
-      `;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    function confirmDeleteHistoryEntry(origIdx) {
-      const s = state.history[origIdx];
-      if (s) {
-        const key = `${formatDateFR(s.date)}_${s.sessionName}`;
-        if (!Array.isArray(state.deletedHistoryKeys)) state.deletedHistoryKeys = [];
-        if (!state.deletedHistoryKeys.includes(key)) state.deletedHistoryKeys.push(key);
-        state.history.splice(origIdx, 1);
-        persistState();
       }
-      closePickerModal();
-      renderAllViews();
     }
 
     function renderExerciseChart() {
-      safeRender("ExerciseChart", () => {
-        const sel = document.getElementById("chartExoSelect");
-        const box = document.getElementById("exerciseChartBox");
-        if (!sel || !box) return;
-        const selected = sel.value || "__ALL__";
-        const points = [];
-        let emptyLabel = "Aucune donnée enregistrée pour cet exercice.";
-        let subtitleLeft = "Record";
+      const sel = document.getElementById("chartExoSelect");
+      const box = document.getElementById("exerciseChartBox");
+      if (!sel || !box) return;
+      const selected = sel.value || "__ALL__";
+      const points = [];
+      let emptyLabel = "Aucune donnée enregistrée pour cet exercice.";
+      let subtitleLeft = "Record";
 
-        if (selected === "__ALL__") {
-          subtitleLeft = "Séance record";
-          emptyLabel = "Termine ta première séance pour tracer la courbe globale du programme.";
-          state.history.forEach(s => {
-            points.push({
-              date: formatDateFR(s.date).slice(0, 5),
-              vol: Number(s.totalVolume) || 0,
-              weight: s.totalReps || 0,
-              reps: `${(s.rows || []).length} exos`,
-              meta: s.sessionName || "Séance"
-            });
-          });
-        } else if (selected.startsWith("__SESSION__:")) {
-          const targetSession = selected.replace("__SESSION__:", "").toLowerCase();
-          subtitleLeft = "Record session";
-          emptyLabel = `Aucune séance « ${selected.replace("__SESSION__:", "")} » enregistrée pour le moment.`;
-          state.history.forEach(s => {
-            const sName = String(s.sessionName || "").toLowerCase();
-            if (sName === targetSession || sName.includes(targetSession)) {
-              points.push({
-                date: formatDateFR(s.date).slice(0, 5),
-                vol: Number(s.totalVolume) || 0,
-                weight: s.totalReps || 0,
-                reps: `${(s.rows || []).length} exos`,
-                meta: s.sessionName
-              });
-            }
-          });
-        } else {
-          state.history.forEach(s => {
-            (s.rows || []).forEach(r => {
-              if (r.exercise === selected) {
-                points.push({
-                  date: formatDateFR(s.date).slice(0, 5),
-                  vol: Number(r.volume) || 0,
-                  weight: Number(r.weight) || 0,
-                  reps: (r.reps || []).join("-"),
-                  meta: s.sessionName || ""
-                });
-              }
-            });
-          });
-        }
-
-        if (!points.length) {
-          box.innerHTML = `<div style="font-size:0.76rem; color:var(--text-muted); padding:8px 0;">${emptyLabel}</div>`;
-          return;
-        }
-
-        const maxVol = Math.max(...points.map(p => p.vol), 1);
-        const w = 320;
-        const h = 114;
-        const padX = 24;
-        const padY = 18;
-
-        const coords = points.map((p, i) => {
-          const x = points.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (points.length - 1);
-          const y = h - padY - ((p.vol / maxVol) * (h - padY * 2));
-          return { x: Math.round(x), y: Math.round(y), ...p };
+      if (selected === "__ALL__") {
+        subtitleLeft = "Séance record";
+        emptyLabel = "Termine ta première séance pour tracer la courbe globale.";
+        state.history.forEach(s => points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(s.totalVolume) || 0, weight: s.totalReps || 0, reps: `${(s.rows || []).length} exos`, meta: s.sessionName || "Séance" }));
+      } else if (selected.startsWith("__SESSION__:")) {
+        const targetSession = selected.replace("__SESSION__:", "").toLowerCase();
+        subtitleLeft = "Record session";
+        state.history.forEach(s => {
+          if (String(s.sessionName || "").toLowerCase().includes(targetSession)) {
+            points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(s.totalVolume) || 0, weight: s.totalReps || 0, reps: `${(s.rows || []).length} exos`, meta: s.sessionName });
+          }
         });
-
-        const polyline = coords.map(c => `${c.x},${c.y}`).join(" ");
-        const dotsSvg = coords.map(c => `
-          <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#17DD62" stroke="#000" stroke-width="1.5"/>
-          <text x="${c.x}" y="${c.y - 7}" text-anchor="middle" fill="#FACC15" font-size="8.5" font-weight="bold" font-family="monospace">${c.vol}kg</text>
-          <text x="${c.x}" y="${h - 3}" text-anchor="middle" fill="#9CA3AF" font-size="7.5" font-family="sans-serif">${c.date}</text>
-        `).join("");
-
-        const bestPt = points.reduce((best, cur) => (cur.vol >= best.vol ? cur : best), points[0]);
-        const detailText = (selected === "__ALL__" || selected.startsWith("__SESSION__:"))
-          ? `${bestPt.meta} · ${bestPt.weight} reps`
-          : `${bestPt.weight} kg · ${bestPt.reps}`;
-
-        box.innerHTML = `
-          <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:6px;">
-            <svg viewBox="0 0 ${w} ${h}" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
-              <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#374151" stroke-width="1"/>
-              ${coords.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${polyline}"/>` : ""}
-              ${dotsSvg}
-            </svg>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:5px;">
-            <span>${subtitleLeft} : <strong style="color:var(--mc-gold);">${bestPt.vol} kg</strong> (${detailText})</span>
-            <span>${points.length} séance(s)</span>
-          </div>
-        `;
-      });
-    }
-
-    /* ==========================================================================
-       11. ONGLET 4 : MATOS, COFFRE 64 BLOCS PIXEL-ART & SIMULATEUR KIT 9 KG
-       ========================================================================== */
-    function renderBlockPixelSVG(b) {
-      const c1 = b.c1 || "#64748B";
-      const c2 = b.c2 || "#334155";
-      const c3 = b.c3 || "#94A3B8";
-      let pattern = `
-        <rect x="0" y="0" width="16" height="16" fill="${c1}"/>
-        <rect x="0" y="0" width="16" height="1" fill="${c3}" opacity="0.65"/>
-        <rect x="0" y="0" width="1" height="16" fill="${c3}" opacity="0.65"/>
-        <rect x="0" y="15" width="16" height="1" fill="${c2}"/>
-        <rect x="15" y="0" width="1" height="16" fill="${c2}"/>
-      `;
-
-      if (b.type === "ore") {
-        pattern += `
-          <rect x="3" y="3" width="3" height="2" fill="${c2}"/><rect x="4" y="2" width="2" height="1" fill="${c3}"/>
-          <rect x="10" y="4" width="3" height="3" fill="${c2}"/><rect x="11" y="4" width="1" height="1" fill="${c3}"/>
-          <rect x="4" y="10" width="4" height="2" fill="${c2}"/><rect x="5" y="10" width="2" height="1" fill="${c3}"/>
-          <rect x="10" y="11" width="3" height="2" fill="${c2}"/>
-        `;
-      } else if (b.type === "log") {
-        pattern += `
-          <rect x="2" y="1" width="2" height="14" fill="${c2}"/>
-          <rect x="6" y="1" width="1" height="14" fill="${c2}"/>
-          <rect x="10" y="1" width="2" height="14" fill="${c2}"/>
-          <rect x="13" y="1" width="1" height="14" fill="${c3}"/>
-        `;
-      } else if (b.type === "bricks") {
-        pattern += `
-          <rect x="1" y="4" width="14" height="1" fill="${c2}"/>
-          <rect x="1" y="9" width="14" height="1" fill="${c2}"/>
-          <rect x="1" y="14" width="14" height="1" fill="${c2}"/>
-          <rect x="7" y="1" width="1" height="3" fill="${c2}"/>
-          <rect x="3" y="5" width="1" height="4" fill="${c2}"/>
-          <rect x="11" y="5" width="1" height="4" fill="${c2}"/>
-          <rect x="8" y="10" width="1" height="4" fill="${c2}"/>
-        `;
-      } else if (b.type === "face") {
-        pattern += `
-          <rect x="3" y="4" width="3" height="3" fill="${c2}"/>
-          <rect x="10" y="4" width="3" height="3" fill="${c2}"/>
-          <rect x="4" y="10" width="8" height="2" fill="${c2}"/>
-        `;
-      } else if (b.type === "books") {
-        pattern += `
-          <rect x="1" y="2" width="14" height="5" fill="#1F2937"/>
-          <rect x="2" y="3" width="2" height="4" fill="${c2}"/>
-          <rect x="5" y="3" width="2" height="4" fill="#17DD62"/>
-          <rect x="8" y="3" width="2" height="4" fill="${c3}"/>
-          <rect x="11" y="3" width="3" height="4" fill="#FACC15"/>
-          <rect x="1" y="9" width="14" height="5" fill="#1F2937"/>
-          <rect x="2" y="10" width="3" height="4" fill="${c3}"/>
-          <rect x="6" y="10" width="2" height="4" fill="${c2}"/>
-          <rect x="10" y="10" width="4" height="4" fill="#A855F7"/>
-        `;
-      } else if (b.type === "enchant") {
-        pattern += `
-          <rect x="2" y="2" width="12" height="12" fill="${c3}"/>
-          <rect x="4" y="4" width="8" height="8" fill="${c2}"/>
-          <rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/>
-        `;
-      } else if (b.type === "target") {
-        pattern += `
-          <rect x="2" y="2" width="12" height="12" fill="${c2}"/>
-          <rect x="4" y="4" width="8" height="8" fill="${c1}"/>
-          <rect x="6" y="6" width="4" height="4" fill="${c2}"/>
-        `;
       } else {
-        pattern += `
-          <rect x="3" y="3" width="10" height="10" fill="${c3}" opacity="0.35"/>
-          <rect x="4" y="4" width="3" height="3" fill="${c3}"/>
-          <rect x="5" y="9" width="6" height="2" fill="${c2}" opacity="0.65"/>
-        `;
+        state.history.forEach(s => (s.rows || []).forEach(r => {
+          if (r.exercise === selected) points.push({ date: formatDateFR(s.date).slice(0, 5), vol: Number(r.volume) || 0, weight: Number(r.weight) || 0, reps: (r.reps || []).join("-"), meta: s.sessionName || "" });
+        }));
       }
 
+      if (!points.length) { box.innerHTML = `<div style="font-size:0.76rem; color:var(--text-muted); padding:8px 0;">${emptyLabel}</div>`; return; }
+
+      const maxVol = Math.max(...points.map(p => p.vol), 1);
+      const w = 320, h = 114, padX = 24, padY = 18;
+      const coords = points.map((p, i) => ({ x: Math.round(points.length === 1 ? w / 2 : padX + (i * (w - padX * 2)) / (points.length - 1)), y: Math.round(h - padY - ((p.vol / maxVol) * (h - padY * 2))), ...p }));
+      const polyline = coords.map(c => `${c.x},${c.y}`).join(" ");
+      const dotsSvg = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#17DD62" stroke="#000" stroke-width="1.5"/><text x="${c.x}" y="${c.y - 7}" text-anchor="middle" fill="#FACC15" font-size="8.5" font-weight="bold" font-family="monospace">${c.vol}kg</text><text x="${c.x}" y="${h - 3}" text-anchor="middle" fill="#9CA3AF" font-size="7.5" font-family="sans-serif">${c.date}</text>`).join("");
+      const bestPt = points.reduce((b, c) => (c.vol >= b.vol ? c : b), points[0]);
+      const detailText = (selected === "__ALL__" || selected.startsWith("__SESSION__:")) ? `${bestPt.meta} · ${bestPt.weight} reps` : `${bestPt.weight} kg · ${bestPt.reps}`;
+
+      box.innerHTML = `
+        <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:6px;">
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
+            <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#374151" stroke-width="1"/>
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${polyline}"/>` : ""}
+            ${dotsSvg}
+          </svg>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:5px;">
+          <span>${subtitleLeft} : <strong style="color:var(--mc-gold);">${bestPt.vol} kg</strong> (${detailText})</span>
+          <span>${points.length} séance(s)</span>
+        </div>
+      `;
+    }
+
+    function renderBlockPixelSVG(b) {
+      const c1 = b.c1 || "#64748B", c2 = b.c2 || "#334155", c3 = b.c3 || "#94A3B8";
+      let pattern = `<rect x="0" y="0" width="16" height="16" fill="${c1}"/><rect x="0" y="0" width="16" height="1" fill="${c3}" opacity="0.65"/><rect x="0" y="0" width="1" height="16" fill="${c3}" opacity="0.65"/><rect x="0" y="15" width="16" height="1" fill="${c2}"/><rect x="15" y="0" width="1" height="16" fill="${c2}"/>`;
+      if (b.type === "ore") {
+        pattern += `<rect x="3" y="3" width="3" height="2" fill="${c2}"/><rect x="4" y="2" width="2" height="1" fill="${c3}"/><rect x="10" y="4" width="3" height="3" fill="${c2}"/><rect x="11" y="4" width="1" height="1" fill="${c3}"/><rect x="4" y="10" width="4" height="2" fill="${c2}"/><rect x="5" y="10" width="2" height="1" fill="${c3}"/><rect x="10" y="11" width="3" height="2" fill="${c2}"/>`;
+      } else if (b.type === "log") {
+        pattern += `<rect x="2" y="1" width="2" height="14" fill="${c2}"/><rect x="6" y="1" width="1" height="14" fill="${c2}"/><rect x="10" y="1" width="2" height="14" fill="${c2}"/><rect x="13" y="1" width="1" height="14" fill="${c3}"/>`;
+      } else if (b.type === "bricks") {
+        pattern += `<rect x="1" y="4" width="14" height="1" fill="${c2}"/><rect x="1" y="9" width="14" height="1" fill="${c2}"/><rect x="1" y="14" width="14" height="1" fill="${c2}"/><rect x="7" y="1" width="1" height="3" fill="${c2}"/><rect x="3" y="5" width="1" height="4" fill="${c2}"/><rect x="11" y="5" width="1" height="4" fill="${c2}"/><rect x="8" y="10" width="1" height="4" fill="${c2}"/>`;
+      } else if (b.type === "face") {
+        pattern += `<rect x="3" y="4" width="3" height="3" fill="${c2}"/><rect x="10" y="4" width="3" height="3" fill="${c2}"/><rect x="4" y="10" width="8" height="2" fill="${c2}"/>`;
+      } else if (b.type === "books") {
+        pattern += `<rect x="1" y="2" width="14" height="5" fill="#1F2937"/><rect x="2" y="3" width="2" height="4" fill="${c2}"/><rect x="5" y="3" width="2" height="4" fill="#17DD62"/><rect x="8" y="3" width="2" height="4" fill="${c3}"/><rect x="11" y="3" width="3" height="4" fill="#FACC15"/><rect x="1" y="9" width="14" height="5" fill="#1F2937"/><rect x="2" y="10" width="3" height="4" fill="${c3}"/><rect x="6" y="10" width="2" height="4" fill="${c2}"/><rect x="10" y="10" width="4" height="4" fill="#A855F7"/>`;
+      } else if (b.type === "enchant") {
+        pattern += `<rect x="2" y="2" width="12" height="12" fill="${c3}"/><rect x="4" y="4" width="8" height="8" fill="${c2}"/><rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/>`;
+      } else if (b.type === "target") {
+        pattern += `<rect x="2" y="2" width="12" height="12" fill="${c2}"/><rect x="4" y="4" width="8" height="8" fill="${c1}"/><rect x="6" y="6" width="4" height="4" fill="${c2}"/>`;
+      } else {
+        pattern += `<rect x="3" y="3" width="10" height="10" fill="${c3}" opacity="0.35"/><rect x="4" y="4" width="3" height="3" fill="${c3}"/><rect x="5" y="9" width="6" height="2" fill="${c2}" opacity="0.65"/>`;
+      }
       return `<svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges" style="display:block;" xmlns="http://www.w3.org/2000/svg">${pattern}</svg>`;
     }
 
-    function setChestFilter(mode) {
-      state.chestFilter = mode;
-      persistState();
-      renderGearAndChestPage();
-    }
-
+    function setChestFilter(mode) { state.chestFilter = mode; persistState(); renderGearAndChestPage(); }
     function inspectChestBlock(blockId) {
       const b = MC_BLOCKS_64.find(item => item.id === blockId);
       if (!b) return;
       const unlocked = (state.unlockedBlocks || []).find(u => u.blockId === blockId);
       const tip = document.getElementById("chestTooltipBox");
       if (!tip) return;
-
-      const bigPreview = `
-        <div style="width:48px; height:48px; flex-shrink:0; border:2px solid #5000FF; background:#181A20; padding:3px; ${unlocked ? "" : "opacity:0.35; filter:grayscale(1);"}">
-          ${renderBlockPixelSVG(b)}
-        </div>
-      `;
-
+      const bigPreview = `<div style="width:48px; height:48px; flex-shrink:0; border:2px solid #5000FF; background:#181A20; padding:3px; ${unlocked ? "" : "opacity:0.35; filter:grayscale(1);"}">${renderBlockPixelSVG(b)}</div>`;
       if (!unlocked) {
-        tip.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px;">
-            ${bigPreview}
-            <div>
-              <strong>🔒 Bloc #${b.id} verrouillé</strong> · Rareté : <span style="color:var(--mc-gold);">${b.rarity}</span><br/>
-              <span style="color:var(--text-muted);">Termine une prochaine séance pour débloquer ce bloc !</span>
-            </div>
-          </div>
-        `;
+        tip.innerHTML = `<div style="display:flex; align-items:center; gap:10px;">${bigPreview}<div><strong>🔒 Bloc #${b.id} verrouillé</strong> · Rareté : <span style="color:var(--mc-gold);">${b.rarity}</span><br/><span style="color:var(--text-muted);">Termine une prochaine séance pour débloquer ce bloc !</span></div></div>`;
       } else {
-        tip.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px;">
-            ${bigPreview}
-            <div>
-              <strong style="color:#FFF; font-size:0.86rem;">${b.name}</strong> · <span style="color:var(--mc-gold);">${b.rarity}</span><br/>
-              <span style="color:#D8B4FE;">Débloqué le <strong>${formatDateFR(unlocked.date)}</strong> · <em>${unlocked.sessionName}</em></span>
-            </div>
-          </div>
-        `;
+        tip.innerHTML = `<div style="display:flex; align-items:center; gap:10px;">${bigPreview}<div><strong style="color:#FFF; font-size:0.86rem;">${b.name}</strong> · <span style="color:var(--mc-gold);">${b.rarity}</span><br/><span style="color:#D8B4FE;">Débloqué le <strong>${formatDateFR(unlocked.date)}</strong> · <em>${unlocked.sessionName}</em></span></div></div>`;
       }
+    }
+    function renderExerciseChart() {}
+    function setChestFilter(mode) { state.chestFilter = mode; persistState(); renderGearAndChestPage(); }
+    function inspectChestBlock(id) {
+      const b = MC_BLOCKS_64.find(x => x.id === id);
+      const u = (state.unlockedBlocks || []).find(x => x.blockId === id);
+      const tip = document.getElementById("chestTooltipBox");
+      if (tip) tip.innerHTML = u && b ? `<strong>${b.name}</strong> · ${u.sessionName}` : `🔒 Bloc #${id} verrouillé`;
     }
 
     function renderDumbbellKitSVG(weight) {
       const w = Number(weight) || 0;
       const platesByWeight = {
-        0:   [],
-        2:   [{ h: 32, c: "#9CA3AF" }],
+        0: [],
+        2: [{ h: 32, c: "#9CA3AF" }],
         2.5: [{ h: 42, c: "#38BDF8" }],
-        4:   [{ h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
+        4: [{ h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
         4.5: [{ h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }],
-        5:   [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }],
+        5: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }],
         6.5: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }],
-        7:   [{ h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
-        9:   [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }]
+        7: [{ h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }],
+        9: [{ h: 42, c: "#38BDF8" }, { h: 42, c: "#38BDF8" }, { h: 32, c: "#9CA3AF" }, { h: 32, c: "#9CA3AF" }]
       };
       const plates = platesByWeight[w] || [];
       const leftSvg = plates.map((p, i) => `<rect x="${66 - (i + 1) * 11}" y="${42 - p.h / 2}" width="9" height="${p.h}" rx="2" fill="${p.c}" stroke="#000" stroke-width="1.5"/>`).join("");
       const rightSvg = plates.map((p, i) => `<rect x="${134 + i * 11}" y="${42 - p.h / 2}" width="9" height="${p.h}" rx="2" fill="${p.c}" stroke="#000" stroke-width="1.5"/>`).join("");
-
-      return `
-        <svg viewBox="0 0 200 84" width="100%" height="78" xmlns="http://www.w3.org/2000/svg">
-          <rect x="12" y="38" width="176" height="8" rx="2" fill="#64748B" stroke="#000" stroke-width="1.5"/>
-          <rect x="70" y="35" width="60" height="14" rx="2" fill="#1F2937" stroke="#FACC15" stroke-width="1.5"/>
-          <text x="100" y="45" text-anchor="middle" fill="#FACC15" font-size="9" font-weight="bold" font-family="monospace">${w === 0 ? "PDC" : w + " kg"}</text>
-          ${leftSvg}
-          ${rightSvg}
-        </svg>
-      `;
+      return `<svg viewBox="0 0 200 84" width="100%" height="76" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="38" width="176" height="8" rx="2" fill="#64748B" stroke="#000" stroke-width="1.5"/><rect x="70" y="35" width="60" height="14" rx="2" fill="#1F2937" stroke="#FACC15" stroke-width="1.5"/><text x="100" y="45" text-anchor="middle" fill="#FACC15" font-size="9" font-weight="bold" font-family="monospace">${w === 0 ? "PDC" : w + " kg"}</text>${leftSvg}${rightSvg}</svg>`;
     }
 
     function renderAdjustableBenchSVG(deg) {
       const a = Number(deg) || 0;
       const rad = (a * Math.PI) / 180;
-      const px = 92;
-      const py = 58;
-      const len = 62;
+      const px = 92, py = 58, len = 62;
       const ex = Math.round(px + len * Math.cos(rad));
       const ey = Math.round(py - len * Math.sin(rad));
-
-      return `
-        <svg viewBox="0 0 200 84" width="100%" height="78" xmlns="http://www.w3.org/2000/svg">
-          <line x1="20" y1="76" x2="180" y2="76" stroke="#374151" stroke-width="2"/>
-          <line x1="48" y1="58" x2="42" y2="76" stroke="#9CA3AF" stroke-width="4"/>
-          <line x1="134" y1="58" x2="142" y2="76" stroke="#9CA3AF" stroke-width="4"/>
-          <line x1="40" y1="58" x2="88" y2="58" stroke="#F97316" stroke-width="7" stroke-linecap="round"/>
-          <line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#17DD62" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="${px}" cy="${py}" r="4" fill="#FACC15"/>
-          <text x="162" y="22" text-anchor="middle" fill="#17DD62" font-size="13" font-weight="bold" font-family="monospace">${a}°</text>
-        </svg>
-      `;
+      return `<svg viewBox="0 0 200 84" width="100%" height="76" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="76" x2="180" y2="76" stroke="#374151" stroke-width="2"/><line x1="48" y1="58" x2="42" y2="76" stroke="#9CA3AF" stroke-width="4"/><line x1="134" y1="58" x2="142" y2="76" stroke="#9CA3AF" stroke-width="4"/><line x1="40" y1="58" x2="88" y2="58" stroke="#F97316" stroke-width="7" stroke-linecap="round"/><line x1="${px}" y1="${py}" x2="${ex}" y2="${ey}" stroke="#17DD62" stroke-width="7" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="4" fill="#FACC15"/><text x="162" y="22" text-anchor="middle" fill="#17DD62" font-size="13" font-weight="bold" font-family="monospace">${a}°</text></svg>`;
     }
 
     function renderGearAndChestPage() {
-      safeRender("Chest64", () => {
-        const unlockedMap = {};
-        (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
-        const unlockedCount = Object.keys(unlockedMap).length;
-        const lockedCount = 64 - unlockedCount;
-        const pctChest = Math.round((unlockedCount / 64) * 100);
-        const weeksLeft = Math.max(0, Math.ceil(lockedCount / 5));
+      const unlockedMap = {};
+      (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
+      const unlockedCount = Object.keys(unlockedMap).length;
+      const lockedCount = 64 - unlockedCount;
+      const pctChest = Math.round((unlockedCount / 64) * 100);
+      const weeksLeft = Math.max(0, Math.ceil(lockedCount / 5));
 
-        const titleEl = document.getElementById("chestHeaderCounter");
-        if (titleEl) titleEl.textContent = `📦 Coffre aux 64 Blocs (${unlockedCount}/64)`;
+      const titleEl = document.getElementById("chestHeaderCounter");
+      if (titleEl) titleEl.textContent = `📦 Coffre aux 64 Blocs (${unlockedCount}/64)`;
+      const fillEl = document.getElementById("chestProgressFill");
+      if (fillEl) fillEl.style.width = `${Math.max(4, pctChest)}%`;
+      const etaEl = document.getElementById("chestEtaLabel");
+      if (etaEl) etaEl.textContent = lockedCount === 0 ? "👑 Stack complet !" : `${lockedCount} restants (~${weeksLeft} sem.)`;
 
-        const fillEl = document.getElementById("chestProgressFill");
-        if (fillEl) fillEl.style.width = `${Math.max(4, pctChest)}%`;
+      const fMode = state.chestFilter || "all";
+      const btnAll = document.getElementById("chestFilterAll");
+      const btnUn = document.getElementById("chestFilterUnlocked");
+      const btnLo = document.getElementById("chestFilterLocked");
+      if (btnAll) { btnAll.textContent = `Tous (64)`; btnAll.classList.toggle("mc-btn-gold", fMode === "all"); }
+      if (btnUn) { btnUn.textContent = `Débloqués (${unlockedCount})`; btnUn.classList.toggle("mc-btn-gold", fMode === "unlocked"); }
+      if (btnLo) { btnLo.textContent = `À découvrir (${lockedCount})`; btnLo.classList.toggle("mc-btn-gold", fMode === "locked"); }
 
-        const etaEl = document.getElementById("chestEtaLabel");
-        if (etaEl) {
-          etaEl.textContent = lockedCount === 0
-            ? "👑 Stack complet !"
-            : `${lockedCount} restants (~${weeksLeft} sem.)`;
-        }
-
-        const fMode = state.chestFilter || "all";
-        const btnAll = document.getElementById("chestFilterAll");
-        const btnUn = document.getElementById("chestFilterUnlocked");
-        const btnLo = document.getElementById("chestFilterLocked");
-        if (btnAll) { btnAll.textContent = `Tous (64)`; btnAll.classList.toggle("mc-btn-gold", fMode === "all"); }
-        if (btnUn) { btnUn.textContent = `Débloqués (${unlockedCount})`; btnUn.classList.toggle("mc-btn-gold", fMode === "unlocked"); }
-        if (btnLo) { btnLo.textContent = `À découvrir (${lockedCount})`; btnLo.classList.toggle("mc-btn-gold", fMode === "locked"); }
-
-        const filteredBlocks = MC_BLOCKS_64.filter(b => {
-          const isUn = Boolean(unlockedMap[b.id]);
-          if (fMode === "unlocked") return isUn;
-          if (fMode === "locked") return !isUn;
-          return true;
-        });
-
-        const gridEl = document.getElementById("chestGrid8x8");
-        if (gridEl) {
-          gridEl.innerHTML = filteredBlocks.map(b => {
-            const isUn = Boolean(unlockedMap[b.id]);
-            return `
-              <div class="chest-cell ${isUn ? "unlocked" : "locked"}" onclick="inspectChestBlock(${b.id})" title="${isUn ? b.name : "Bloc #" + b.id + " verrouillé"}">
-                ${renderBlockPixelSVG(b)}
-              </div>
-            `;
-          }).join("");
-        }
+      const filteredBlocks = MC_BLOCKS_64.filter(b => {
+        const isUn = Boolean(unlockedMap[b.id]);
+        if (fMode === "unlocked") return isUn;
+        if (fMode === "locked") return !isUn;
+        return true;
       });
 
-      safeRender("KitSimulator", () => {
-        const simEl = document.getElementById("kitSimulatorCard");
-        if (!simEl) return;
+      const gridEl = document.getElementById("chestGrid8x8");
+      if (gridEl) {
+        gridEl.innerHTML = filteredBlocks.map(b => `
+          <div class="chest-cell ${unlockedMap[b.id] ? "unlocked" : "locked"}" onclick="inspectChestBlock(${b.id})" title="${unlockedMap[b.id] ? b.name : "Bloc #" + b.id + " verrouillé"}">
+            ${renderBlockPixelSVG(b)}
+          </div>
+        `).join("");
+      }
+
+      const simEl = document.getElementById("kitSimulatorCard");
+      if (simEl) {
         const curW = Number(state.selectedKitW) ?? 4.5;
         const curDeg = Number(state.selectedBenchDeg) ?? 35;
         const benchAngles = [
-          { deg: 0, label: "0° · Banc plat (Couché / Rowing)" },
-          { deg: 35, label: "35° · Incliné (Haut Pecs)" },
-          { deg: 60, label: "60° · Incliné haut (Curl incliné)" },
-          { deg: 85, label: "85° · Assis (Développé Épaules)" },
-          { deg: 100, label: "100° · Quasi vertical (Triceps)" }
+          { deg: 0, label: "0° · Banc plat" },
+          { deg: 35, label: "35° · Incliné (Pecs)" },
+          { deg: 60, label: "60° · Incliné haut" },
+          { deg: 85, label: "85° · Assis (Épaules)" },
+          { deg: 100, label: "100° · Vertical" }
         ];
-
         simEl.innerHTML = `
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
               <div style="font-size:0.68rem; font-weight:900; color:var(--mc-gold); text-align:center;">🔩 MONTAGE DISQUES</div>
               ${renderDumbbellKitSVG(curW)}
-              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;"
-                onchange="state.selectedKitW = Number(this.value); persistState(); renderGearAndChestPage();">
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;" onchange="state.selectedKitW = Number(this.value); persistState(); renderGearAndChestPage();">
                 ${KIT_WEIGHTS.map(w => `<option value="${w}" ${curW === w ? "selected" : ""}>${w === 0 ? "0 kg (PDC)" : w + " kg / axe"}</option>`).join("")}
               </select>
-              <div style="font-size:0.68rem; color:var(--mc-diamond); margin-top:4px; line-height:1.25;">
-                ${KIT_MONTAGES[curW] || ""}
-              </div>
+              <div style="font-size:0.68rem; color:var(--mc-diamond); margin-top:4px;">${KIT_MONTAGES[curW] || ""}</div>
             </div>
-
             <div style="background:#14161D; border:1px solid #0B0C0F; border-radius:4px; padding:7px;">
-              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-emerald); text-align:center;">📐 ANGLE BANC (0°→100°)</div>
+              <div style="font-size:0.68rem; font-weight:900; color:var(--mc-emerald); text-align:center;">📐 ANGLE BANC</div>
               ${renderAdjustableBenchSVG(curDeg)}
-              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;"
-                onchange="state.selectedBenchDeg = Number(this.value); persistState(); renderGearAndChestPage();">
+              <select class="form-input" style="padding:5px; font-size:0.74rem; margin-top:4px;" onchange="state.selectedBenchDeg = Number(this.value); persistState(); renderGearAndChestPage();">
                 ${benchAngles.map(a => `<option value="${a.deg}" ${curDeg === a.deg ? "selected" : ""}>${a.label}</option>`).join("")}
               </select>
-              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px; line-height:1.25;">
-                Kit : 4 × 1,25 kg (bleus) + 4 × 1,0 kg (gris)
-              </div>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px;">Kit : 4×1,25 kg + 4×1,0 kg</div>
             </div>
           </div>
         `;
-      });
+      }
 
-      safeRender("SheetAndBackup", () => {
-        const urlInput = document.getElementById("sheetUrlField");
-        const fbText = document.getElementById("sheetFeedbackText");
-        if (urlInput) urlInput.value = state.sheetUrl || DEFAULT_SHEET_URL;
-        if (fbText && !fbText.textContent) {
-          fbText.textContent = state.sheetUrl
-            ? "✅ URL Google Sheet enregistrée — synchronisation automatique active."
-            : "ℹ️ Mode local actif — colle ton URL Apps Script (.../exec) pour synchroniser.";
-        }
-        updateGifDbStats();
-      });
+      const urlInput = document.getElementById("sheetUrlField");
+      if (urlInput) urlInput.value = state.sheetUrl || "";
+      updateGifDbStats();
     }
 
-    let customRoutineDraft = { title: "", day: "Lundi", search: "", muscle: "ALL", selectedNames: [] };
-
-    const WEEK_DAYS_LIST = [
-      "Lundi",
-      "Mardi",
-      "Mercredi",
-      "Jeudi",
-      "Vendredi",
-      "Samedi",
-      "Dimanche",
-      "Rotation libre"
-    ];
-
-    function openRenameProgramModal() {
-      const currentName = state.programName || "PPL 3 mois";
-      document.getElementById("pickerModalTitle").textContent = "✏️ Nom de mon programme";
-      document.getElementById("pickerModalBody").innerHTML = `
-        <p style="margin:0 0 8px; font-size:0.76rem; color:var(--text-muted);">
-          Donne un nom personnalisé à ton programme (ex. <em>PPL 3 mois</em>, <em>Prise de Masse Haut/Bas</em>...) :
-        </p>
-        <input id="programNameInput" class="form-input" type="text" value="${currentName.replace(/"/g, "&quot;")}"
-          placeholder="Ex: PPL 3 mois" style="margin-bottom:9px;" />
-        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmRenameProgram()">
-          ✅ Enregistrer le nom
-        </button>
-      `;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    function confirmRenameProgram() {
-      const val = (document.getElementById("programNameInput")?.value || "").trim();
-      state.programName = val || "PPL 3 mois";
-      persistState();
-      closePickerModal();
-      renderWorkoutLobby();
-    }
-
-    function openCreateRoutineModal() {
-      customRoutineDraft = { title: "", day: "Lundi", search: "", muscle: "ALL", selectedNames: [] };
-      renderCreateRoutineModalBody();
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    function toggleCustomRoutineExo(exoName) {
-      const idx = customRoutineDraft.selectedNames.indexOf(exoName);
-      if (idx >= 0) customRoutineDraft.selectedNames.splice(idx, 1);
-      else customRoutineDraft.selectedNames.push(exoName);
-      renderCreateRoutineModalBody();
-    }
-
-    function renderCreateRoutineModalBody() {
-      document.getElementById("pickerModalTitle").textContent = "➕ Créer une séance sur mesure";
-      const q = customRoutineDraft.search.trim().toLowerCase();
-      const filtered = CATALOG.filter(ex => {
-        if (customRoutineDraft.muscle !== "ALL" && ex.muscle !== customRoutineDraft.muscle) return false;
-        if (q && !ex.name.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      const totalSets = customRoutineDraft.selectedNames.length * 3;
-      const dayOptionsHtml = WEEK_DAYS_LIST.map(d =>
-        `<option value="${d}" ${customRoutineDraft.day === d ? "selected" : ""}>${d}</option>`
-      ).join("");
-
-      document.getElementById("pickerModalBody").innerHTML = `
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:6px; margin-bottom:7px;">
-          <input class="form-input" type="text" value="${customRoutineDraft.title.replace(/"/g, "&quot;")}"
-            oninput="customRoutineDraft.title = this.value" placeholder="Nom (ex: Push A, Pull A...)" />
-          <select class="form-input" onchange="customRoutineDraft.day = this.value">
-            ${dayOptionsHtml}
-          </select>
-        </div>
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:6px; margin-bottom:7px;">
-          <input class="form-input" type="search" value="${customRoutineDraft.search.replace(/"/g, "&quot;")}"
-            oninput="customRoutineDraft.search = this.value; renderCreateRoutineModalBody();" placeholder="🔍 Filtrer..." />
-          <select class="form-input" onchange="customRoutineDraft.muscle = this.value; renderCreateRoutineModalBody();">
-            <option value="ALL" ${customRoutineDraft.muscle === "ALL" ? "selected" : ""}>Tous muscles</option>
-            <option value="Pectoraux" ${customRoutineDraft.muscle === "Pectoraux" ? "selected" : ""}>Pecs</option>
-            <option value="Dos" ${customRoutineDraft.muscle === "Dos" ? "selected" : ""}>Dos</option>
-            <option value="Épaules" ${customRoutineDraft.muscle === "Épaules" ? "selected" : ""}>Épaules</option>
-            <option value="Biceps" ${customRoutineDraft.muscle === "Biceps" ? "selected" : ""}>Biceps</option>
-            <option value="Triceps" ${customRoutineDraft.muscle === "Triceps" ? "selected" : ""}>Triceps</option>
-            <option value="Jambes" ${customRoutineDraft.muscle === "Jambes" ? "selected" : ""}>Jambes</option>
-            <option value="Abdos" ${customRoutineDraft.muscle === "Abdos" ? "selected" : ""}>Abdos</option>
-          </select>
-        </div>
-        <div style="font-size:0.72rem; font-weight:800; color:var(--mc-gold); margin-bottom:6px;">
-          ✅ ${customRoutineDraft.selectedNames.length} exercice(s) sélectionné(s) · ~${totalSets} séries
-        </div>
-        <div style="max-height:220px; overflow-y:auto; margin-bottom:8px;">
-          ${filtered.map(ex => {
-            const checked = customRoutineDraft.selectedNames.includes(ex.name);
-            const tgt = state.targets[ex.name];
-            const w = tgt ? tgt.weight : ex.defaultW;
-            return `
-              <div onclick="toggleCustomRoutineExo('${ex.name.replace(/'/g, "\\'")}')"
-                style="padding:7px 9px; margin-bottom:4px; border-radius:4px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
-                background:${checked ? "rgba(23,221,98,0.16)" : "#1B1D22"}; border:1px solid ${checked ? "var(--mc-emerald)" : "#353945"};">
-                <div>
-                  <strong style="font-size:0.78rem;">${ex.name}</strong>
-                  <div style="font-size:0.68rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${w === 0 ? "PDC" : w + " kg"}</div>
-                </div>
-                <span style="font-weight:900; color:${checked ? "var(--mc-emerald)" : "var(--text-muted)"};">${checked ? "✓" : "+"}</span>
-              </div>
-            `;
-          }).join("")}
-        </div>
-        <button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmCreateCustomRoutine()">
-          ✅ Créer la séance (${customRoutineDraft.selectedNames.length} exos)
-        </button>
-      `;
-    }
-
-    function confirmCreateCustomRoutine() {
-      const nameVal = (customRoutineDraft.title || "").trim() || `Séance Perso (${customRoutineDraft.selectedNames.length} exos)`;
-      if (!customRoutineDraft.selectedNames.length) return;
-      const lowerCount = customRoutineDraft.selectedNames.filter(n => getCatalogByName(n).muscle === "Jambes").length;
-      const isLower = lowerCount > customRoutineDraft.selectedNames.length / 2;
-
-      state.routines.push({
-        id: "custom-" + Date.now(),
-        dayLabel: customRoutineDraft.day,
-        name: nameVal,
-        type: isLower ? "lower" : "upper",
-        accent: "liseret-amethyst",
-        exercises: customRoutineDraft.selectedNames.map(exoName => {
-          const meta = getCatalogByName(exoName);
-          const tgt = state.targets[exoName];
-          return {
-            name: exoName,
-            sets: 3,
-            reps: tgt ? [...tgt.reps] : [meta.min, meta.min, meta.min],
-            weight: tgt ? tgt.weight : meta.defaultW
-          };
-        })
-      });
-      persistState();
-      closePickerModal();
-      renderWorkoutLobby();
-    }
-
-    function openAddExoToRoutineModal(routineId) {
-      document.getElementById("pickerModalTitle").textContent = "➕ Choisir un exercice (45 exos)";
-      document.getElementById("pickerModalBody").innerHTML = CATALOG.map(ex => `
-        <div class="mc-card" style="padding:7px 9px; margin-bottom:5px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"
-          onclick="confirmAddExoToRoutine('${routineId}', '${ex.name.replace(/'/g, "\\'")}')">
-          <div>
-            <strong style="font-size:0.8rem;">${ex.name}</strong>
-            <div style="font-size:0.68rem; color:var(--text-muted);">${ex.ppl} · ${ex.muscle} · ${ex.equip} · ${ex.defaultW === 0 ? "PDC" : ex.defaultW + " kg"}</div>
-          </div>
-          <span style="color:var(--mc-emerald); font-weight:900;">+</span>
-        </div>
-      `).join("");
-      document.getElementById("pickerModal").classList.add("open");
-    }
-
-    /* ==========================================================================
-       12. NAVIGATION & INITIALISATION GLOBALE
-       ========================================================================== */
+    function openRenameProgramModal() {}
+    function openCreateRoutineModal() {}
+    function openAddExoToRoutineModal() {}
     function switchTab(tabId) {
       document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      const page = document.getElementById(tabId);
-      const nav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
-      if (page) page.classList.add("active");
-      if (nav) nav.classList.add("active");
+      document.getElementById(tabId)?.classList.add("active");
+      document.querySelector(`.nav-item[data-tab="${tabId}"]`)?.classList.add("active");
     }
 
     function renderAllViews() {
@@ -4227,71 +3197,21 @@
 
       loadAllGifBlobsFromDB();
       renderAllViews();
+      loadHasaneyldrmDataset();
 
-      // Import Logo Personnalisé (Canva / PNG / JPG)
-      document.getElementById("customLogoInput").addEventListener("change", async e => {
+      document.getElementById("customLogoInput")?.addEventListener("change", async e => {
         const file = e.target.files[0];
         if (!file) return;
-        try {
-          const resizedPng = await resizeLogoFileTo512Png(file);
-          state.customLogoDataUrl = resizedPng;
-          persistState();
-          applyCustomLogoToUI();
-          const fb = document.getElementById("logoStatusFeedback");
-          if (fb) {
-            fb.textContent = "✅ Logo importé ! Clique sur « ⬇️ 2. Télécharger icon-512.png + manifest.json » pour ton Pixel 9.";
-          }
-        } catch (err) {
-          const fb = document.getElementById("logoStatusFeedback");
-          if (fb) fb.textContent = "⚠️ Format d'image non reconnu (utilise PNG ou JPG).";
-        }
+        try { state.customLogoDataUrl = await resizeLogoFileTo512Png(file); persistState(); applyCustomLogoToUI(); } catch (err) {}
         e.target.value = "";
       });
 
-      // Import GIF unique depuis la modale
-      document.getElementById("singleGifFile").addEventListener("change", async e => {
-        const file = e.target.files[0];
-        if (!file || !currentModalExoId) return;
-        await saveGifBlobToDB(currentModalExoId, file);
-        const ex = CATALOG.find(item => item.id === currentModalExoId);
-        if (ex) renderModalGifPreview(ex);
-        renderCatalogPage();
-      });
-
-      // Import GIF en lot depuis l'onglet Exercices
-      document.getElementById("batchGifInput").addEventListener("change", async e => {
-        const files = Array.from(e.target.files || []);
-        let matched = 0;
-        const normStr = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\.[^.]+$/, "").trim();
-        for (const f of files) {
-          const cleanExact = f.name.toLowerCase().replace(/\.[^.]+$/, "").trim();
-          const cleanNorm = normStr(f.name);
-          const found = CATALOG.find(ex => {
-            const exExact = ex.name.toLowerCase().trim();
-            const exNorm = normStr(ex.name);
-            return exExact === cleanExact || exNorm === cleanNorm || exNorm.includes(cleanNorm) || cleanNorm.includes(exNorm);
-          });
-          if (found) {
-            await saveGifBlobToDB(found.id, f);
-            matched++;
-          }
-        }
-        renderCatalogPage();
-        const titleEl = document.getElementById("catalogHeaderTitle");
-        if (titleEl) titleEl.textContent = `✅ ${matched} GIF(s) associé(s) !`;
-      });
-
-      // Import JSON sauvegarde
-      document.getElementById("importJsonInput").addEventListener("change", e => {
+      document.getElementById("importJsonInput")?.addEventListener("change", e => {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
-          try {
-            state = JSON.parse(ev.target.result);
-            persistState();
-            renderAllViews();
-          } catch (err) {}
+          try { state = JSON.parse(ev.target.result); persistState(); renderAllViews(); } catch (err) {}
         };
         reader.readAsText(file);
       });
