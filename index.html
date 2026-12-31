@@ -1821,7 +1821,7 @@
       });
     }
 
-    function initAppState() {
+    function normalizeStateFromRaw(parsed) {
       const defaults = {
         programName: "PPL 3 mois",
         autoRest: true,
@@ -1847,39 +1847,43 @@
           { blockId: 8, date: "21-12-2026", sessionName: "Push A (1 556 kg)" }
         ]
       };
+      if (!parsed || typeof parsed !== "object") return defaults;
+      const deletedSet = new Set(Array.isArray(parsed.deletedHistoryKeys) ? parsed.deletedHistoryKeys : []);
+      const mergedHistory = defaults.history.filter(
+        h => !deletedSet.has(`${formatDateFR(h.date)}_${h.sessionName}`)
+      );
+      if (Array.isArray(parsed.history)) {
+        parsed.history.forEach(s => {
+          const normDate = formatDateFR(s.date);
+          const key = `${normDate}_${s.sessionName}`;
+          if (deletedSet.has(key)) return;
+          if (!mergedHistory.some(h => formatDateFR(h.date) === normDate && h.sessionName === s.sessionName)) {
+            mergedHistory.push({ ...s, date: normDate });
+          }
+        });
+      }
+      mergedHistory.sort((a, b) => (parseDateFR(a.date) || 0) - (parseDateFR(b.date) || 0));
+      return {
+        ...defaults,
+        ...parsed,
+        programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
+        routines: Array.isArray(parsed.routines) ? parsed.routines : defaults.routines,
+        deletedHistoryKeys: [...deletedSet],
+        history: mergedHistory,
+        targets: { ...defaults.targets, ...(parsed.targets || {}) },
+        unlockedBlocks: (parsed.unlockedBlocks && parsed.unlockedBlocks.length >= defaults.unlockedBlocks.length)
+          ? parsed.unlockedBlocks.map(u => ({ ...u, date: formatDateFR(u.date) }))
+          : defaults.unlockedBlocks
+      };
+    }
 
+    function initAppState() {
       try {
         const raw = safeGetStorage(STORAGE_KEY);
-        if (!raw) return defaults;
-        const parsed = JSON.parse(raw);
-        const deletedSet = new Set(Array.isArray(parsed.deletedHistoryKeys) ? parsed.deletedHistoryKeys : []);
-        const mergedHistory = defaults.history.filter(
-          h => !deletedSet.has(`${formatDateFR(h.date)}_${h.sessionName}`)
-        );
-        if (Array.isArray(parsed.history)) {
-          parsed.history.forEach(s => {
-            const normDate = formatDateFR(s.date);
-            const key = `${normDate}_${s.sessionName}`;
-            if (deletedSet.has(key)) return;
-            if (!mergedHistory.some(h => formatDateFR(h.date) === normDate && h.sessionName === s.sessionName)) {
-              mergedHistory.push({ ...s, date: normDate });
-            }
-          });
-        }
-        return {
-          ...defaults,
-          ...parsed,
-          programName: parsed.programName && parsed.programName !== "Mon Programme" ? parsed.programName : defaults.programName,
-          routines: Array.isArray(parsed.routines) ? parsed.routines : defaults.routines,
-          deletedHistoryKeys: [...deletedSet],
-          history: mergedHistory.map(h => ({ ...h, date: formatDateFR(h.date) })),
-          targets: { ...defaults.targets, ...(parsed.targets || {}) },
-          unlockedBlocks: (parsed.unlockedBlocks && parsed.unlockedBlocks.length >= defaults.unlockedBlocks.length)
-            ? parsed.unlockedBlocks.map(u => ({ ...u, date: formatDateFR(u.date) }))
-            : defaults.unlockedBlocks
-        };
+        if (!raw) return normalizeStateFromRaw(null);
+        return normalizeStateFromRaw(JSON.parse(raw));
       } catch (e) {
-        return defaults;
+        return normalizeStateFromRaw(null);
       }
     }
 
@@ -2369,8 +2373,9 @@
       }
 
       const activeSessFilter = sessSel ? sessSel.value : "ALL";
+      const orderedHistory = [...state.history].sort((a, b) => (parseDateFR(b.date) || 0) - (parseDateFR(a.date) || 0));
       const flatRows = [];
-      state.history.forEach(s => {
+      orderedHistory.forEach(s => {
         const dateFR = formatDateFR(s.date);
         const sName = String(s.sessionName || "Séance");
         (s.rows || []).forEach(r => {
@@ -2382,7 +2387,6 @@
           });
         });
       });
-      flatRows.reverse();
 
       const filtered = flatRows.filter(row => {
         if (activeSessFilter !== "ALL" && row.sessionName !== activeSessFilter) return false;
@@ -2736,6 +2740,7 @@
       });
       const sessionObj = { date: dateFR, sessionName: activeSession.name || "Séance", totalVolume, totalReps, rows };
       state.history.push(sessionObj);
+      state.history.sort((a, b) => (parseDateFR(a.date) || 0) - (parseDateFR(b.date) || 0));
       if (!Array.isArray(state.unlockedBlocks)) state.unlockedBlocks = [];
       const ownedIds = new Set(state.unlockedBlocks.map(u => u.blockId));
       const nextBlock = MC_BLOCKS_64.find(b => !ownedIds.has(b.id));
@@ -2905,123 +2910,89 @@
       const sel = document.getElementById("chartExoSelect");
       if (sel) {
         const prev = sel.value;
-        sel.innerHTML = `<option value="__ALL__">📊 Programme global</option>` + CATALOG.map(c => `<option value="${c.name.replace(/"/g, "&quot;")}">${c.name}</option>`).join("");
-        sel.value = prev || "__ALL__";
+        const loggedNames = [...new Set(state.history.flatMap(s => (s.rows || []).map(r => r.exercise).filter(Boolean)))].sort((a, b) => a.localeCompare(b, "fr"));
+        sel.innerHTML = `<option value="__ALL__">📊 Programme global</option>` + loggedNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        sel.value = loggedNames.includes(prev) ? prev : "__ALL__";
         renderExerciseChart();
       }
+      renderHeatmapGolem();
       renderSheetTable();
       document.getElementById("progressionAlertsBox").innerHTML = Object.entries(state.targets || {}).map(([n, info]) => `<div style="padding:5px 0; border-bottom:1px solid #22252D; font-size:0.75rem;"><strong>${n}</strong> · <span style="color:var(--mc-gold);">${info.weight === 0 ? "PDC" : info.weight + " kg"}</span></div>`).join("");
+      const orderedHistory = [...state.history].sort((a, b) => (parseDateFR(b.date) || 0) - (parseDateFR(a.date) || 0));
       document.getElementById("historyDrawerSummaryTitle").textContent = `📜 Historique (${state.history.length})`;
-      document.getElementById("sessionHistoryContainer").innerHTML = [...state.history].reverse().map(s => `<div style="padding:6px 0; border-bottom:1px solid #22252D; font-size:0.78rem;"><strong>${s.sessionName}</strong> · ${formatDateFR(s.date)} · <span style="color:var(--mc-emerald);">${Number(s.totalVolume || 0).toLocaleString("fr-FR")} kg</span></div>`).join("");
+      document.getElementById("sessionHistoryContainer").innerHTML = orderedHistory.map(s => `<div style="padding:6px 0; border-bottom:1px solid #22252D; font-size:0.78rem;"><strong>${escapeHtml(s.sessionName)}</strong> · ${formatDateFR(s.date)} · <span style="color:var(--mc-emerald);">${Number(s.totalVolume || 0).toLocaleString("fr-FR")} kg</span></div>`).join("");
     }
 
     function renderExerciseChart() {
       const sel = document.getElementById("chartExoSelect"), box = document.getElementById("exerciseChartBox");
       if (!sel || !box) return;
-      const points = state.history.map(s => ({ date: formatDateFR(s.date).slice(0, 5), vol: Number(s.totalVolume) || 0 }));
-      if (!points.length) { box.innerHTML = "Aucune donnée."; return; }
-      const maxVol = Math.max(...points.map(p => p.vol), 1), w = 320, h = 90;
-      const coords = points.map((p, i) => ({ x: Math.round(20 + (i * (w - 40)) / Math.max(1, points.length - 1)), y: Math.round(h - 16 - ((p.vol / maxVol) * (h - 32))), ...p }));
-      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="90"><polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="${coords.map(c => `${c.x},${c.y}`).join(" ")}"/>${coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4" fill="#17DD62"/>`).join("")}</svg>`;
-    }
+      const chosen = sel.value || "__ALL__";
+      const points = [];
 
-    function renderBlockPixelSVG(b) {
-      return `<svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="${b.c1 || "#64748B"}"/><rect x="3" y="3" width="10" height="10" fill="${b.c2 || "#334155"}" opacity="0.6"/></svg>`;
-    }
-    function setChestFilter(mode) { state.chestFilter = mode; persistState(); renderGearAndChestPage(); }
-    function inspectChestBlock(blockId) {
-      const b = MC_BLOCKS_64.find(item => item.id === blockId);
-      const unlocked = (state.unlockedBlocks || []).find(u => u.blockId === blockId);
-      const tip = document.getElementById("chestTooltipBox");
-      if (tip && b) tip.innerHTML = unlocked ? `<strong>${b.name}</strong> (${b.rarity}) · ${formatDateFR(unlocked.date)}` : `🔒 Bloc #${b.id} (${b.rarity})`;
-    }
-    function renderGearAndChestPage() {
-      const unlockedMap = {}; (state.unlockedBlocks || []).forEach(u => { unlockedMap[u.blockId] = u; });
-      const count = Object.keys(unlockedMap).length;
-      document.getElementById("chestHeaderCounter").textContent = `📦 Coffre aux 64 Blocs (${count}/64)`;
-      document.getElementById("chestProgressFill").style.width = `${Math.max(4, Math.round((count / 64) * 100))}%`;
-      document.getElementById("chestGrid8x8").innerHTML = MC_BLOCKS_64.map(b => `<div class="chest-cell ${unlockedMap[b.id] ? "unlocked" : "locked"}" onclick="inspectChestBlock(${b.id})">${renderBlockPixelSVG(b)}</div>`).join("");
-      refreshSplashButtons(); updateGifDbStats();
-    }
-
-    function openRenameProgramModal() {
-      document.getElementById("pickerModalTitle").textContent = "✏️ Renommer";
-      document.getElementById("pickerModalBody").innerHTML = `<input id="renameProgInput" class="form-input" value="${(state.programName || "PPL 3 mois").replace(/"/g, "&quot;")}" style="margin-bottom:8px;" /><button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="state.programName=document.getElementById('renameProgInput').value.trim()||state.programName; persistState(); closePickerModal(); renderWorkoutLobby(); renderHomePage();">✅ OK</button>`;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-    function openCreateRoutineModal() {
-      document.getElementById("pickerModalTitle").textContent = "➕ Nouvelle séance";
-      document.getElementById("pickerModalBody").innerHTML = `<input id="newRoutineNameInput" class="form-input" placeholder="Nom..." style="margin-bottom:8px;" /><select id="newRoutineDaySel" class="form-input" style="margin-bottom:8px;"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option><option>Dimanche</option></select><button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="confirmCreateRoutine()">✅ Créer</button>`;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-    function confirmCreateRoutine() {
-      const name = (document.getElementById("newRoutineNameInput")?.value || "").trim();
-      const dayLabel = document.getElementById("newRoutineDaySel")?.value || "Lundi";
-      if (!name) return;
-      state.routines.push({ id: "custom-" + Date.now(), dayLabel, name, type: "upper", accent: "liseret-emerald", exercises: [] });
-      persistState(); closePickerModal(); renderWorkoutLobby(); renderHomePage();
-    }
-    function openAddExoToRoutineModal(routineId) {
-      targetRoutineForAdd = routineId;
-      document.getElementById("pickerModalTitle").textContent = "➕ Ajouter un exercice";
-      document.getElementById("pickerModalBody").innerHTML = `<div style="max-height:55vh; overflow-y:auto;">${buildExoPickerHtml(CATALOG, "addRoutineExoNow")}</div>`;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-    function addRoutineExoNow(name) {
-      const r = state.routines.find(x => x.id === targetRoutineForAdd), c = getCatalogByName(name);
-      if (r) { r.exercises.push({ name: c.name, sets: 3, reps: [c.min, c.min, c.min], weight: c.defaultW }); openRoutineDrawers.add(r.id); persistState(); renderWorkoutLobby(); }
-      closePickerModal();
-    }
-    function openCoachProgramModal() {
-      document.getElementById("pickerModalTitle").textContent = "🧠 Conseiller";
-      document.getElementById("pickerModalBody").innerHTML = `<button class="mc-btn mc-btn-emerald mc-btn-block" type="button" onclick="generateCoachRoutine('push')">🔥 Push Coach</button>`;
-      document.getElementById("pickerModal").classList.add("open");
-    }
-    function generateCoachRoutine() {
-      state.routines.push({ id: "coach-" + Date.now(), dayLabel: "Libre", name: "Push Coach", type: "upper", accent: "liseret-emerald", exercises: [{ name: "Développé couché à la barre", sets: 3, reps: [10, 10, 10], weight: 5.0 }] });
-      persistState(); closePickerModal(); renderWorkoutLobby();
-    }
-
-    function switchTab(tabId) {
-      currentTabId = tabId;
-      document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById(tabId)?.classList.add("active");
-      document.querySelector(`.nav-item[data-tab="${tabId}"]`)?.classList.add("active");
-    }
-
-    function renderAllViews() {
-      refreshHeaderHud(); renderHomePage(); renderWorkoutLobby(); renderCatalogPage(); renderProgressPage(); renderGearAndChestPage();
-    }
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      initSplashScreen();
-      try {
-        const idbStateRaw = await loadStateMirrorIDB();
-        if (!safeGetStorage(STORAGE_KEY) && idbStateRaw) { safeSetStorage(STORAGE_KEY, idbStateRaw); state = initAppState(); }
-      } catch (e) {}
-      loadAllGifBlobsFromDB(); renderAllViews(); loadHasaneyldrmDataset();
-
-      document.getElementById("customLogoInput")?.addEventListener("change", async e => {
-        const file = e.target.files[0]; if (!file) return;
-        try { state.customLogoDataUrl = await resizeLogoFileTo512Png(file); persistState(); applyCustomLogoToUI(); } catch (err) {}
-        e.target.value = "";
+      state.history.forEach(s => {
+        const dateFR = formatDateFR(s.date);
+        if (chosen === "__ALL__") {
+          points.push({ date: dateFR, vol: Number(s.totalVolume) || 0, label: s.sessionName || "" });
+        } else {
+          const rows = (s.rows || []).filter(r => r.exercise === chosen);
+          if (rows.length) {
+            const vol = rows.reduce((acc, r) => acc + (Number(r.volume) || 0), 0);
+            const maxW = Math.max(...rows.map(r => Number(r.weight) || 0));
+            points.push({ date: dateFR, vol, label: maxW > 0 ? `${maxW} kg` : "PDC" });
+          }
+        }
       });
-      document.getElementById("importJsonInput")?.addEventListener("change", e => {
-        const file = e.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => { try { state = JSON.parse(ev.target.result); persistState(); renderAllViews(); } catch (err) {} };
-        reader.readAsText(file); e.target.value = "";
+
+      points.sort((a, b) => (parseDateFR(a.date) || 0) - (parseDateFR(b.date) || 0));
+      if (!points.length) {
+        box.innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted);">Aucune donnée enregistrée pour cette sélection.</div>`;
+        return;
+      }
+
+      const w = 340, h = 115, padL = 40, padR = 14, padT = 16, padB = 24;
+      const maxVol = Math.max(...points.map(p => p.vol), 1);
+      const coords = points.map((p, i) => {
+        const x = points.length === 1
+          ? (padL + w - padR) / 2
+          : padL + (i * (w - padL - padR)) / (points.length - 1);
+        const y = (h - padB) - (p.vol / maxVol) * (h - padT - padB);
+        return { ...p, x: Math.round(x), y: Math.round(y) };
       });
-      document.getElementById("importCsvInput")?.addEventListener("change", e => {
-        const file = e.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try { const added = importJournalCsvText(String(ev.target.result || "")); const fb = document.getElementById("backupStatusFeedback"); if (fb) fb.textContent = added > 0 ? `✅ +${added} séance(s)` : "ℹ️ Aucune nouvelle séance."; } catch (err) {}
-        };
-        reader.readAsText(file, "UTF-8"); e.target.value = "";
+
+      const poly = coords.map(c => `${c.x},${c.y}`).join(" ");
+      const dots = coords.map(c => `
+        <circle cx="${c.x}" cy="${c.y}" r="3.5" fill="#17DD62" stroke="#000" stroke-width="1.2"/>
+        <text x="${c.x}" y="${h - 6}" text-anchor="middle" fill="#9CA3AF" font-size="7">${c.date.slice(0, 5)}</text>
+      `).join("");
+
+      box.innerHTML = `
+        <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">
+          ${chosen === "__ALL__" ? "Volume global par séance" : `Volume — ${escapeHtml(chosen)}`} (max ${maxVol.toLocaleString("fr-FR")} kg)
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="118" style="background:#14161D; border:1px solid #2D3342; border-radius:4px;">
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#353945" stroke-width="1"/>
+          <text x="${padL - 4}" y="${padT + 4}" text-anchor="end" fill="#9CA3AF" font-size="7" font-family="monospace">${maxVol}</text>
+          <text x="${padL - 4}" y="${h - padB}" text-anchor="end" fill="#9CA3AF" font-size="7" font-family="monospace">0</text>
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2.2" points="${poly}"/>` : ""}
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderHeatmapGolem() {
+      const container = document.getElementById("heatmapGolemContainer");
+      if (!container) return;
+      const scores = {};
+      state.history.slice(-6).forEach(s => {
+        (s.rows || []).forEach(r => {
+          const meta = getCatalogByName(r.exercise);
+          const vol = Number(r.volume) || 1;
+          (meta.primary || []).forEach(z => { scores[z] = (scores[z] || 0) + vol; });
+          (meta.synergists || []).forEach(z => { scores[z] = (scores[z] || 0) + vol * 0.4; });
+        });
       });
-    });
-  </script>
-</body>
-</html>
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const pri = sorted.slice(0, 3).map(([z]) => z);
+      const syn = sorted.slice(3, 6).map(([z]) => z);
+
+      container.innerHTML
